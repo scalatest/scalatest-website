@@ -16,11 +16,11 @@
 
 @(selectedStyle: examples.StyleTraitExamples)
 <tr>
-<th colspan="4" class="ataglance"><a name="matchers_scala_java_col"></a>Matchers - Working with Scala and Java collections</th>
+<th colspan="4"><a name="matchers_scala_java_col"></a>Matchers - Working with Scala and Java collections</th>
 </tr>
 
 <tr>
-<td class="ataglance" colspan="4">
+<td colspan="4">
 <pre class="stTight"><span class="stImport">import org.scalatest.Matchers._</span>
 <span class="stType">List</span>.empty[<span class="stType">Int</span>] should be (empty)                         <span class="stExplain">// various ways of checking whether a collection is empty </span>
 <span class="stType">List</span>.empty[<span class="stType">Int</span>] should be (<span class="stType">Nil</span>)
@@ -74,8 +74,6 @@ javaMap.put(1, "Hi")
 javaMap.put(2, "Howdy")
 javaMap.put(3, "Hai")</span>
 javaMap should contain value (<span class="stQuotedString">"Howdy"</span>)                    <span class="stExplain">// Check whether a java.util.Map contains a particular value</span>
-
-
 
 </pre>
 </td>

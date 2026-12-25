@@ -145,15 +145,15 @@ object Application {
   val latestSuperSafeVersion = "1.1.12"
   val supersafeScalaVersion = "2.13.18"
   val milestoneVersion = "3.2.0"
-  val milestoneJar = "https://oss.sonatype.org/content/groups/public/org/scalatest/scalatest_2.11/3.2.0-RC3/scalatest_2.11-3.2.0-RC3.jar"
-  val latestJar = s"https://oss.sonatype.org/content/groups/public/org/scalatest/scalatest-app_3/$latestVersion/scalatest-app_3-$latestVersion.jar"
+  val milestoneJar = "https://repo1.maven.org/maven2/org/scalatest/scalatest_2.11/3.2.0-RC3/scalatest_2.11-3.2.0-RC3.jar"
+  val latestJar = s"https://repo1.maven.org/maven2/org/scalatest/scalatest-app_3/$latestVersion/scalatest-app_3-$latestVersion.jar"
   val milestoneScaladoc = "http://www.artima.com/docs-scalatest-3.2.0-RC3"
   val milestoneScalacticScaladoc = "http://www.artima.com/docs-scalactic-3.2.0-RC3"
   val scaladocsLocation = "https://www.scalatest.org/scaladoc"
   val releasesLocation = "http://www.artima.com/downloadScalaTest"
   val baseScalaVersion = "3.3.7"
   val majorMinorScalaVersion = "3"
-  val latestScaladocFor192 = "http://doc.scalatest.org/1.9.2"
+  val latestScaladocFor192 = "/scaladoc/1.9.2"
   val latestSeleniumVersion = "4-41"
   val latestEasyMockVersion = "5-6"
   val latestJMockVersion = "2-13"
@@ -165,10 +165,11 @@ object Application {
   val latestScalaCheckPlusVersion = "3.2.20.0"
   val latestTestNGVersion = "7-12"
   val quickStartXmlJar = "https://repo1.maven.org/maven2/org/scala-lang/modules/scala-xml_3/2.3.0/scala-xml_3-2.3.0.jar"
-  val latestPlusScalaCheckDoc = "plus-scalacheck-1.19/3.2.20.0"
+  val latestPlusScalaCheckDoc = "plus-scalacheck-1.20/3.2.20.0"
   val latestPlusEasyMockDoc = "plus-easymock-5.6/3.2.20.0"
   val latestPlusJMockDoc = "plus-jmock-2.13/3.2.20.0"
   val latestPlusMockitoDoc = "plus-mockito-5.23/3.2.20.0"
+  val latestPlusSeleniumDoc = "plus-selenium-4.41/3.2.20.0"
 
   def scaladocsPageUrl(file: String, version: String = latestVersion): String = {
     val oldScaladocStyle30Releases = List("3.0.0", "3.0.1", "3.0.2", "3.0.3", "3.0.4")
@@ -180,8 +181,8 @@ object Application {
     routes.Assets.at("/public/scaladoc", filePath).toString
   }
 
-  def plusScalaCheck16ScaladocsPageUrl(file: String, version: String = latestScalaCheckPlusVersion): String = {
-    val filePath = s"plus-scalacheck-1.16/$version/${file.replaceAll("\\.", "/")}.html"
+  def plusScalaCheckScaladocsPageUrl(file: String): String = {
+    val filePath = s"$latestPlusScalaCheckDoc/${file.replaceAll("\\.", "/")}.html"
     routes.Assets.at("/public/scaladoc", filePath).toString
   }
 

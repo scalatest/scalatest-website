@@ -18,7 +18,6 @@
 @import controllers.Application.baseScalaVersion
 
 @userGuidePage("Migrating to 2.0") {
-<div style="text-align: left">
 
 <h1>Migrating from ScalaTest 1.x to 2.0</h1>
 
@@ -52,7 +51,7 @@ These are the points of potential breakage in ScalaTest 2.0, which are described
 
 <p>
 If you have any confusion about how to migrate your ScalaTest 1.x code to ScalaTest 2.0, or encounter other problems, please post your specific issues
-to <a href="http://groups.google.com/group/scalatest-users"><code>scalatest-users</code></a> and we'll be happy to help.
+to <a href="https://groups.google.com/g/scalatest-users"><code>scalatest-users</code></a> and we'll be happy to help.
 </p>
 
 <a name="customReporters"></a>
@@ -64,7 +63,7 @@ extractors, custom <a href='@scaladocsPageUrl("org.scalatest.Reporter")'><code>R
 need to be migrated. You still write custom <code>Reporters</code> in 2.0 the same way as in 1.x: you implement
 <code>apply</code> and handle events, usually by pattern matching on them. In 2.0, however, more events exist, and several of the pre-existing events now have more fields in them
 (though all the old fields still exist and mean the same thing). So if an existing pattern match no longer compiles, look at the event (located in package
-<a href='@scaladocsPageUrl("org.scalatest.events.package")'><code>org.scalatest.events</code></a>) and make necessary changes to your pattern to accomodate the
+<a href='@scaladocsPageUrl("org.scalatest.events.index")'><code>org.scalatest.events</code></a>) and make necessary changes to your pattern to accomodate the
 new structure of the event. You may also want or need to handle events newly added in ScalaTest 2.0. For a nice list of all the 2.0 events, with links to the appropriate
 Scaladoc documentation, see the main documentation for <a href='@scaladocsPageUrl("org.scalatest.Reporter")'><code>Reporter</code></a>.
 </p>
@@ -74,8 +73,8 @@ Scaladoc documentation, see the main documentation for <a href='@scaladocsPageUr
 
 <p>
 In 2.0, the <code>withFixture</code> methods declared in
-<a href='@scaladocsPageUrl("org.scalatest.Suite")'><code>Suite</code></a> and <a href='@scaladocsPageUrl("org.scalatest.fixture.Suite")'><code>fixture.Suite</code></a>, and the
-<a href='@scaladocsPageUrl("org.scalatest.Suite$NoArgTest")'><code>NoArgTest</code></a> and <a href='@scaladocsPageUrl("org.scalatest.fixture.Suite$OneArgTest")'><code>OneArgTest</code></a> functions passed to them, now
+<a href='@scaladocsPageUrl("org.scalatest.Suite")'><code>Suite</code></a> and <a href='@scaladocsPageUrl("org.scalatest.fixture.Suite", "3.0.9")'><code>fixture.Suite</code></a>, and the
+<a href='@scaladocsPageUrl("org.scalatest.Suite$NoArgTest", "2.2.6")'><code>NoArgTest</code></a> and <a href='@scaladocsPageUrl("org.scalatest.fixture.Suite$OneArgTest", "2.2.6")'><code>OneArgTest</code></a> functions passed to them, now
 return an <a href='@scaladocsPageUrl("org.scalatest.Outcome")'><code>Outcome</code></a>. Because <code>withFixture</code> previously
 returned <code>Unit</code>, you will need to insert an <code>=</code> before the open curly brace of your overridden <code>withFixture</code> implementations if you
 didn't already do so, and in some cases, <code>: Outcome =</code>.
@@ -236,7 +235,7 @@ Although ScalaTest's matchers have undergone a major refactor in 2.0, all previo
 the same with one potential exception, which should in practice be extremely rare. The potential breakage is that if you included <code>length</code> or <code>size</code>
 along with custom have-property matchers that you wrote, you'll get a compiler error. To fix such an error, add after
 your <code>length</code> or <code>size</code> invocation an <code>(of [&lt;type&gt;])</code> clause, as
-described in the main <a href='@scaladocsPageUrl("org.scalatest.Matchers@@lengthSizeHavePropertyMatchers")'>Scaladoc documentation for <code>Matchers</code></a>.
+described in the main <a href='@scaladocsPageUrl("org.scalatest.Matchers", "3.0.9")#lengthSizeHavePropertyMatchers'>Scaladoc documentation for <code>Matchers</code></a>.
 </p>
 
 <a name="styleClasses"></a>
@@ -287,5 +286,4 @@ To our knowledge, the only other source of potential breakage in ScalaTest 2.0 i
 conflict with fields and methods in your existing classes and cause a compiler error. Such issues can usually be easily fixed locally with simple renames or refactors.
 </p>
 
-</div>
 }

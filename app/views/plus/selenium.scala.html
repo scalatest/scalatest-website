@@ -14,16 +14,15 @@
  * limitations under the License.
  *@
 
-@import controllers.Application.scaladocsPageUrl
+@import controllers.Application.latestPlusSeleniumDoc
 @import controllers.Application.latestVersion
 @import controllers.Application.latestSeleniumVersion
 
 @plusPage("ScalaTest + Selenium") {
-<div style="text-align: left">
 
 <h1>Using Selenium</h1>
 
-<p>ScalaTest + Selenium includes a domain specific language (DSL) for writing browser-based tests using <a href="http://seleniumhq.org" target="_blank">Selenium</a>.
+<p>ScalaTest + Selenium includes a domain specific language (DSL) for writing browser-based tests using <a href="https://www.selenium.dev" target="_blank">Selenium</a>.
 </p>
 
 <p>To use ScalaTest's Selenium DSL, you'll first need to add ScalaTest + Selenium to your project dependencies. For example,
@@ -43,7 +42,7 @@ libraryDependencies += "org.scalatest" %% "scalatest-flatspec" % "@{latestVersio
 libraryDependencies += "org.scalatest" %% "scalatest-shouldmatchers" % "@{latestVersion}" % "test"
 </pre>
 
-<p>Then mix trait <a href='@scaladocsPageUrl("org.scalatest.selenium.WebBrowser")'><code>WebBrowser</code></a> into your test class. This trait provides the DSL in its
+<p>Then mix trait <a href="@routes.Assets.at("/public/scaladoc", latestPlusSeleniumDoc + "/org/scalatestplus/selenium/WebBrowser.html")"><code>WebBrowser</code></a> into your test class. This trait provides the DSL in its
 entirety except for one missing piece: an implicit <code>org.openqa.selenium.WebDriver</code>. One way to provide the missing
 implicit driver is to declare one as a member of your test class, like this:</p><p>
 <pre class="stHighlighted">
@@ -67,7 +66,7 @@ implicit driver is to declare one as a member of your test class, like this:</p>
 </pre></p><p>For convenience, however, ScalaTest provides a <code>WebBrowser</code> subtrait containing an implicit <code>WebDriver</code> for each
 driver provided by Selenium.
 Thus a simpler way to use the <code>HtmlUnit</code> driver, for example, is to extend
-ScalaTest's <a href='@scaladocsPageUrl("org.scalatest.selenium.HtmlUnit")'><code>HtmlUnit</code></a> trait, like this:</p><p><pre class="stHighlighted")'>
+ScalaTest's <a href="@routes.Assets.at("/public/scaladoc", latestPlusSeleniumDoc + "/org/scalatestplus/selenium/HtmlUnit.html")"><code>HtmlUnit</code></a> trait, like this:</p><p><pre class="stHighlighted">
 <span class="stReserved">import</span> org.scalatest._
 <span class="stReserved">import</span> org.scalatest.matchers._
 <span class="stReserved">import</span> org.scalatestplus.selenium._  
@@ -81,46 +80,46 @@ ScalaTest's <a href='@scaladocsPageUrl("org.scalatest.selenium.HtmlUnit")'><code
     pageTitle should be (<span class="stQuotedString">&quot;Awesome Blog&quot;</span>)
   }
 }
-</pre></p><p>The web driver traits provided by ScalaTest are:</p><p><table style="border-collapse: collapse; border: 1px solid black">
-<tr><th style="background-color: #CCCCCC; border-width: 1px; padding: 3px; text-align: center; border: 1px solid black"><strong>Driver</strong></th><th style="background-color: #CCCCCC; border-width: 1px; padding: 3px; text-align: center; border: 1px solid black"><strong><code>WebBrowser</code> subtrait</strong></th></tr>
+</pre></p><p>The web driver traits provided by ScalaTest are:</p><p><table>
+<tr><th><strong>Driver</strong></th><th><strong><code>WebBrowser</code> subtrait</strong></th></tr>
 <tr>
-<td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: center">
+<td>
 Google Chrome
 </td>
-<td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: center">
-<a href='@scaladocsPageUrl("org.scalatest.selenium.Chrome")'><code>Chrome</code></a>
+<td>
+<a href="@routes.Assets.at("/public/scaladoc", latestPlusSeleniumDoc + "/org/scalatestplus/selenium/Chrome.html")"><code>Chrome</code></a>
 </td>
 </tr>
 <tr>
-<td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: center">
+<td>
 Mozilla Firefox
 </td>
-<td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: center">
-<a href='@scaladocsPageUrl("org.scalatest.selenium.Firefox")'><code>Firefox</code></a>
+<td>
+<a href="@routes.Assets.at("/public/scaladoc", latestPlusSeleniumDoc + "/org/scalatestplus/selenium/Firefox.html")"><code>Firefox</code></a>
 </td>
 </tr>
 <tr>
-<td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: center">
+<td>
 HtmlUnit
 </td>
-<td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: center">
-<a href='@scaladocsPageUrl("org.scalatest.selenium.HtmlUnit")'><code>HtmlUnit</code></a>
+<td>
+<a href="@routes.Assets.at("/public/scaladoc", latestPlusSeleniumDoc + "/org/scalatestplus/selenium/HtmlUnit.html")"><code>HtmlUnit</code></a>
 </td>
 </tr>
 <tr>
-<td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: center">
+<td>
 Microsoft Internet Explorer
 </td>
-<td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: center">
-<a href='@scaladocsPageUrl("org.scalatest.selenium.InternetExplorer")'><code>InternetExplorer</code></a>
+<td>
+<a href="@routes.Assets.at("/public/scaladoc", latestPlusSeleniumDoc + "/org/scalatestplus/selenium/InternetExplorer.html")"><code>InternetExplorer</code></a>
 </td>
 </tr>
 <tr>
-<td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: center">
+<td>
 Apple Safari
 </td>
-<td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: center">
-<a href='@scaladocsPageUrl("org.scalatest.selenium.Safari")'><code>Safari</code></a>
+<td>
+<a href="@routes.Assets.at("/public/scaladoc", latestPlusSeleniumDoc + "/org/scalatestplus/selenium/Safari.html")"><code>Safari</code></a>
 </td>
 </tr>
 </table></p><h4> Navigation </h4><p>You can ask the browser to retrieve a page (go to a URL) like this:</p><p><pre class="stHighlighted">
@@ -332,6 +331,4 @@ quit()
 </pre>
 </p>
 
-
-</div>
 }

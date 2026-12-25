@@ -15,17 +15,17 @@
 *@
 
 @(selectedStyle: examples.StyleTraitExamples)
-@import controllers.Application.milestoneScaladoc
+@import controllers.Application.scaladocsPageUrl
 
 <tr>
-<th class="ataglance" colspan="4"><a name="inside"></a>Inside</th>
+<th colspan="4"><a name="inside"></a>Inside</th>
 </tr>
 
 <tr>
-<td class="ataglance" colspan="4">
+<td colspan="4">
 <pre class="stTight"><span class="stImport">import org.scalatest._
 import Matchers._
-import Inside._</span>                                               <span class="stExplain">// Checking nested object graph using <a href="@{milestoneScaladoc}/index.html#org.scalatest.Inside">Inside</a></span>
+import Inside._</span>                                               <span class="stExplain">// Checking nested object graph using <a href='@scaladocsPageUrl("org.scalatest.Inside")'>Inside</a></span>
 
 <span class="stReserved">case</span> <span class="stReserved">class</span> <span class="stType">Name</span>(first: <span class="stType">String</span>, middle: <span class="stType">String</span>, last: <span class="stType">String</span>)
 

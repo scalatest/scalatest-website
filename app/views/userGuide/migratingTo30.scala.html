@@ -19,7 +19,6 @@
 @import controllers.Application.baseScalaVersion
 
 @userGuidePage("Migrating to 3.0") {
-<div style="text-align: left">
 
 <h1>Migrating from ScalaTest 2.x to 3.0</h1>
 
@@ -57,7 +56,7 @@ These are the points of potential breakage in ScalaTest 3.0, which are described
 
 <p>
 If you have any confusion about how to migrate your ScalaTest 2.x code to ScalaTest 3.0, or encounter other problems, please post your specific issues
-to <a href="http://groups.google.com/group/scalatest-users"><code>scalatest-users</code></a> and we'll be happy to help.
+to <a href="https://groups.google.com/g/scalatest-users"><code>scalatest-users</code></a> and we'll be happy to help.
 </p>
 
 <a name="goodAndBadTypeParam"></a>
@@ -79,7 +78,7 @@ Because we started using <a href='@scalacticScaladocsPageUrl("org.scalactic.Pret
 <code>Any</code> to <code>String</code>). It is unlikely anyone was actually using <code>Prettifier</code> as a <code>Function1</code>,
 but if so, that will no longer compile and you'll need to convert it to <code>Any =&gt; String</code> explicitly.)
 Furthermore, since <code>Prettifier</code> was now being used as an implicit itself, we changed <a href='@scalacticScaladocsPageUrl("org.scalactic.PrettyMethods")'><code>PrettyMethods</code></a> to 
-require an implicit <code>Prettifier</code> instead of a <a href="http://doc.scalatest.org/2.2.6/index.html#org.scalactic.PrettyMethods$PrettifierConfig"><code>PrettifierConfig</code></a>. Thus if you defined an overridden implicit <code>PrettifierConfig</code>, that will no longer compile, and you'll need to replace
+require an implicit <code>Prettifier</code> instead of a <a href="/scaladoc/2.2.6/index.html#org.scalactic.PrettyMethods$PrettifierConfig"><code>PrettifierConfig</code></a>. Thus if you defined an overridden implicit <code>PrettifierConfig</code>, that will no longer compile, and you'll need to replace
 it with an implicit <code>Prettifier</code> instead. For a quick fix, we left the old <code>PrettyMethods</code> behavior in
 under the name <code>DeprecatedPrettyMethods</code>. If you just change <code>PrettyMethods</code> to <a href='@scalacticScaladocsPageUrl("org.scalactic.DeprecatedPrettyMethods")'><code>DeprecatedPrettyMethods</code></a>,
 that will get your <code>PrettifierConfig</code> code compiling and working again, but you'll receive a deprecation warning until you
@@ -91,8 +90,8 @@ replace the <code>PrettifierConfig</code> with <code>Prettifier</code>, and <cod
 
 <p>
 In ScalaTest, one potentially breaking change is in <a href='@scaladocsPageUrl("org.scalatest.concurrent.TimeLimitedTests")'><code>TimeLimitedTests</code></a>, which now uses an implicit <a href='@scaladocsPageUrl("org.scalatest.concurrent.Signaler")'>><code>Signaler</code></a> instead
-of an implicit <a href='@scaladocsPageUrl("org.scalatest.concurrent.Interruptor")'><code>Interruptor</code></a>. Whereas the default <code>Interruptor</code> in <code>TimeLimitedTests</code> prior to 3.0 was
-a <a href='@scaladocsPageUrl("org.scalatest.concurrent.ThreadInterruptor$")'><code>ThreadInterruptor</code></a>, the default signaler is <a href='@scaladocsPageUrl("org.scalatest.concurrent.DoNotSignal$")'>><code>DoNotSignal</code></a>. This default makes more sense with the advent of
+of an implicit <a href='@scaladocsPageUrl("org.scalatest.concurrent.Interruptor", "3.0.9")'><code>Interruptor</code></a>. Whereas the default <code>Interruptor</code> in <code>TimeLimitedTests</code> prior to 3.0 was
+a <a href='@scaladocsPageUrl("org.scalatest.concurrent.ThreadInterruptor$", "3.0.9")'><code>ThreadInterruptor</code></a>, the default signaler is <a href='@scaladocsPageUrl("org.scalatest.concurrent.DoNotSignal$")'>><code>DoNotSignal</code></a>. This default makes more sense with the advent of
 ScalaTest 3.0's support for Scala.js and async testing styles. If you were relying on the default behavior of interrupting a thread on
 the JVM in ScalaTest 2.2.x, you'll need to define an implicit <code>val</code> referring to a <a href='@scaladocsPageUrl("org.scalatest.concurrent.ThreadSignaler$")'><code>ThreadSignaler</code></a>. If you had alreday overriden
 the default <code>Interuptor</code> (referenced from <code>defaultInterruptor</code>) you'll need to define a corresponding <code>Signaler</code> instead
@@ -189,5 +188,4 @@ To our knowledge, the only other source of potential breakage in ScalaTest 2.0 i
 conflict with fields and methods in your existing classes and cause a compiler error. Such issues can usually be easily fixed locally with simple renames or refactors.
 </p>
 
-</div>
 }

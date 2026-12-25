@@ -15,10 +15,9 @@
  *@
 
 @import controllers.Application.scaladocsPageUrl
-@import controllers.Application.plusScalaCheck16ScaladocsPageUrl
+@import controllers.Application.plusScalaCheckScaladocsPageUrl
 
 @userGuidePage("Writing ScalaCheck-style properties") {
-<div style="text-align: left">
 
 <h1>Writing ScalaCheck-style properties</h1>
 
@@ -29,8 +28,8 @@ when tests are run. This page describes the ScalaCheck style.
 </p>
 
 <p>
-To write properties in the ScalaCheck style, mix in trait <a href='@plusScalaCheck16ScaladocsPageUrl("org.scalatestplus.scalacheck.Checkers")'><code>Checkers</code></a> or
-import the members of its <a href='@plusScalaCheck16ScaladocsPageUrl("org.scalatestplus.scalacheck.Checkers$")'>companion object</a>. Trait <code>Checkers</code>
+To write properties in the ScalaCheck style, mix in trait <a href='@plusScalaCheckScaladocsPageUrl("org.scalatestplus.scalacheck.Checkers")'><code>Checkers</code></a> or
+import the members of its <a href='@plusScalaCheckScaladocsPageUrl("org.scalatestplus.scalacheck.Checkers$")'>companion object</a>. Trait <code>Checkers</code>
 contains several <code>check</code> methods that perform ScalaCheck property checks. If ScalaCheck finds a test case for which a property doesn't
 hold, the problem will be reported as a ScalaTest test failure.
 </p>
@@ -76,7 +75,7 @@ contains information about the failure, including the values that cause the prop
 
 <p>
 For more information on using ScalaCheck properties, see the documentation for ScalaCheck, which is available
-from <a href="http://www.scalacheck.org/">http://www.scalacheck.org/</a>.
+from <a href="https://www.scalacheck.org/">https://www.scalacheck.org/</a>.
 </p>
 
 <p>
@@ -91,70 +90,70 @@ provided by supertrait <a href='@scaladocsPageUrl("org.scalatest.prop.Configurat
 default values and meanings are described in the following table:
 </p>
 
-<table style="border-collapse: collapse; border: 1px solid black">
+<table>
 <tr>
-<th style="background-color: #CCCCCC; border-width: 1px; padding: 3px; text-align: center; border: 1px solid black">
+<th>
 <strong>Configuration Parameter</strong>
 </th>
-<th style="background-color: #CCCCCC; border-width: 1px; padding: 3px; text-align: center; border: 1px solid black">
+<th>
 <strong>Default Value</strong>
 </th>
-<th style="background-color: #CCCCCC; border-width: 1px; padding: 3px; text-align: center; border: 1px solid black">
+<th>
 <strong>Meaning</strong>
 </th>
 </tr>
 <tr>
-<td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: center">
+<td>
 minSuccessful
 </td>
-<td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: center">
+<td>
 10
 </td>
-<td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: left">
+<td>
 the minimum number of successful property evaluations required for the property to pass. (Note that this is different from ScalaCheck's default of 100.)
 </td>
 </tr>
 <tr>
-<td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: center">
+<td>
 maxDiscarded
 </td>
-<td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: center">
+<td>
 50
 </td>
-<td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: left">
+<td>
 the maximum number of discarded property evaluations allowed during a property check
 </td>
 </tr>
 <tr>
-<td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: center">
+<td>
 minSize
 </td>
-<td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: center">
+<td>
 0
 </td>
-<td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: left">
+<td>
 the minimum size parameter to provide to ScalaCheck, which it will use when generating objects for which size matters (such as strings or lists)
 </td>
 </tr>
 <tr>
-<td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: center">
+<td>
 maxSize
 </td>
-<td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: center">
+<td>
 100
 </td>
-<td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: left">
+<td>
 the maximum size parameter to provide to ScalaCheck, which it will use when generating objects for which size matters (such as strings or lists)
 </td>
 </tr>
 <tr>
-<td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: center">
+<td>
 workers
 </td>
-<td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: center">
+<td>
 1
 </td>
-<td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: left">
+<td>
 specifies the number of worker threads to use during property evaluation
 </td>
 </tr>
@@ -229,9 +228,9 @@ for supertrait <a href='@scaladocsPageUrl("org.scalatest.prop.Configuration")'><
 
 <p>
 For the ScalaTest style, you mix in
-trait <a href='@plusScalaCheck16ScaladocsPageUrl("org.scalatestplus.scalacheck.ScalaCheckDrivenPropertyChecks")'><code>ScalaCheckDrivenPropertyChecks</code></a> and
+trait <a href='@plusScalaCheckScaladocsPageUrl("org.scalatestplus.scalacheck.ScalaCheckDrivenPropertyChecks")'><code>ScalaCheckDrivenPropertyChecks</code></a> and
 express properties with <code>whenever</code> clauses and matcher expressions. For the ScalaCheck style, you mix in trait
-<a href='@plusScalaCheck16ScaladocsPageUrl("org.scalatestplus.scalacheck.Checkers")'><code>Checkers</code></a> and
+<a href='@plusScalaCheckScaladocsPageUrl("org.scalatestplus.scalacheck.Checkers")'><code>Checkers</code></a> and
 express properties as boolean expressions, using ScalaCheck's native operators such as <code>==&gt;</code>, <code>:|</code>, <code>|:</code>, and so on, as
 needed.  The purpose of the ScalaTest style is to make property-based
 testing more consistent with the other styles of testing that ScalaTest supports.
@@ -313,5 +312,4 @@ This form would also fail indicating the args were (0, 0), giving the line numbe
 Next, learn about <a href="/user_guide/philosophy_and_design">ScalaTest's philosophy and design</a>.
 </p>
 
-</div>
 }

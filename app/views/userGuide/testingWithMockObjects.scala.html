@@ -17,7 +17,6 @@
 @import controllers.Application._
 
 @userGuidePage("Testing with mock objects") {
-<div style="text-align: left">
 
 <h1>Testing with mock objects</h1>
 
@@ -42,10 +41,10 @@ Here are links to the mocking frameworks that can be used with ScalaTest:
 </ul>
 
 <a name="scalamock"></a>
-<h1>Using ScalaMock</h1>
+<h2>Using ScalaMock</h2>
 
 <p>
-<a href="http://www.scalamock.org">ScalaMock</a> is a native, open-source Scala mocking
+<a href="https://scalamock.org">ScalaMock</a> is a native, open-source Scala mocking
     framework written by Paul Butcher that allows you to mock objects and functions.
 ScalaMock supports three different mocking styles:
 </p>
@@ -80,7 +79,7 @@ as in:
 class <span class="stType">ExampleSpec</span> <span class="stReserved">extends<span> <span class="stType">AnyFlatSpec</span> <span class="stReserved">with <span class="stType">MockFactory</span> <span class="stReserved">with ...
 </pre>
 
-<h2>Function mocks</h2>
+<h3>Function mocks</h3>
 
 <p>Function mocks are created with <code>mockFunction</code>. The following, for example, creates a mock
 function taking a single <code>Int</code> argument and returning a <code>String</code>:</p>
@@ -97,7 +96,7 @@ it should return the string <code>&quot;Forty two&quot;</code>:</p>
 m expects (<span class="stLiteral">42</span>) returning <span class="stQuotedString">&quot;Forty two&quot;</span> once
 </pre>
 
-<h2>Proxy mocks</h2>
+<h3>Proxy mocks</h3>
 
 <p>Proxy mocks can only be used to mock Scala traits and Java interfaces. (To mock classes, singleton/companion
 objects <em>etc</em>., please use <a href="#generatedMocks">generated mocks</a>.)
@@ -132,7 +131,7 @@ m stubs 'forward
 </pre>
 
 <a name="generatedMocks"></a>
-<h2>Generated mocks</h2>
+<h3>Generated mocks</h3>
 
 <p>Generated mocks rely on the ScalaMock compiler plugin.
 Classes that are going to be mocked need to be declared with the <code>org.scalamock.annotation.mock</code>
@@ -167,13 +166,13 @@ m.expects.newInstance('blue)
 m.expects.forward(<span class="stLiteral">10.0</span>)
 </pre>
 
-<h2>Expectations</h2>
+<h3>Expectations</h3>
 
 <p>You can specify expectations about the arguments with which a function or method is called and
 how many times it will be called. In addition, you can instruct a mock to return a particular value or throw
 an exception when that expectation is met.</p>
 
-<h3>Arguments</h3>
+<h4>Arguments</h4>
 
 <p>To specify expected arguments for a functional mock, use <code>expects</code>. To specify expected
 arguments for a proxy mock, use <code>withArgs</code> or <code>withArguments</code>.</p>
@@ -190,7 +189,7 @@ m expects (<span class="stQuotedString">&quot;this&quot;</span>, <span class="st
 <p>ScalaMock currently supports two types of generalized matching: <i>wildcards</i> and <i>epsilon
 matching</i>.</p>
 
-<h3>Wildcards</h3>
+<h4>Wildcards</h4>
 
 <p>Wildcard values are specified with an <code>*</code> (asterisk). For example:</p>
 
@@ -206,7 +205,7 @@ m(<span class="stQuotedString">&quot;this&quot;</span>, <span class="stLiteral">
 m(<span class="stQuotedString">&quot;this&quot;</span>, <span class="stLiteral">null</span>)
 </pre>
 
-<h3>Epsilon matching</h3>
+<h4>Epsilon matching</h4>
 
 <p>Epsilon matching is useful when dealing with floating point values. An epsilon match is
 specified with the <code>~</code> (tilde) operator:</p>
@@ -230,7 +229,7 @@ m(<span class="stLiteral">43.0</span>)
 m(<span class="stLiteral">42.1</span>)
 </pre>
 
-<h3>Repeated parameters</h3>
+<h4>Repeated parameters</h4>
 
 <p>If you're using generated mocks, you need do nothing special to set expectations on methods
 that take repeated parameters. If you're using proxy mocks you will need to use
@@ -246,7 +245,7 @@ def takesRepeatedParameter(x: <span class="stType">Int</span>, ys: <span class="
 m expects 'takesRepeatedParameter withArgs(<span class="stLiteral">42</span>, **(&quot;red&quot;, &quot;green&quot;, &quot;blue&quot;))
 </pre>
 
-<h3>Predicate matching</h3>
+<h4>Predicate matching</h4>
 
 <p>More complicated argument matching can be implemented by using <code>where</code> to pass a predicate:</p>
 
@@ -260,7 +259,7 @@ m = mock[<span class="stType">Turtle</span>]
 m expects 'setPosition where { (x: <span class="stType">Double</span>, y: <span class="stType">Double</span>) =&gt; x &lt; y }
 </pre>
 
-<h3>Return value</h3>
+<h4>Return value</h4>
 
 <p>You can instruct a mock to return a specific value with <code>returns</code> or <code>returning</code>:</p>
 
@@ -284,7 +283,7 @@ for such methods. (This restriction may be lifted in the future.)</p>
 m expects (*) onCall { x: <span class="stType">Int</span> =&gt; x + <span class="stLiteral">1</span> }
 </pre>
 
-<h3>Exceptions</h3>
+<h4>Exceptions</h4>
 
 <p>Instead of a return value, a mock can be instructed to throw:</p>
 
@@ -292,7 +291,7 @@ m expects (*) onCall { x: <span class="stType">Int</span> =&gt; x + <span class=
 m expects (<span class="stQuotedString">&quot;this&quot;</span>, <span class="stQuotedString">&quot;that&quot;</span>) throws new RuntimeException(<span class="stQuotedString">&quot;what's that?&quot;</span>)
 </pre>
 
-<h3>Call count</h3>
+<h4>Call count</h4>
 
 <p>By default, mocks expect one or more calls (<em>i.e.</em>, only fail if the function or method is never
 called). An exact number of calls or a range can be set with <code>repeat</code>:</p>
@@ -312,7 +311,7 @@ m3 expects (<span class="stLiteral">42</span>) repeated <span class="stLiteral">
 
 <p>For a full list, see <code>org.scalamock.Expectation</code>.</p>
 
-<h2>Ordering</h2>
+<h3>Ordering</h3>
 
 <p>By default, expectations can be satisfied in any order. For example:</p>
 
@@ -384,7 +383,7 @@ inSequence {
 }
 </pre>
 
-<h2>Debugging</h2>
+<h3>Debugging</h3>
 
 <p>If faced with a difficult to debug failing expectation, consider mixing
 one or both of the <code>org.scalamock.VerboseErrors</code> or <code>org.scalamock.CallLogging</code> traits
@@ -398,5 +397,5 @@ into your test suite:</p>
 <p>
 Next, learn about <a href="/user_guide/property_based_testing">property-based testing</a>.
 </p>
-</div>
+
 }

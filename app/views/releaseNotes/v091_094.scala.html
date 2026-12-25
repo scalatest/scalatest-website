@@ -15,7 +15,6 @@
  *@
 
 @releaseNotesPage("ScalaTest Release Notes") {
-<div style="text-align: left">
 
 <h1>ScalaTest Release Notes</h1>
 
@@ -102,10 +101,10 @@ in <code>Checkers</code> and offer the extra ScalaCheck property-taking methods,
 <code>PropSuite</code> was deprecated, but it is left in the API for the time being to avoid client code breakage. <code>PropSuite</code>
  will go away in a future release. Later, the traits that had the extra property-taking methods were judged not worth their weight, so
 ScalaTest 0.9.4 does not include a <code>Spec</code> in package <code>org.scalatest.prop</code>.
-However because an example using <code>org.scalatest.prop.FunSuite</code> was included in <a href="http://www.artima.com/shop/programming_in_scala"><em>Programming in Scala</em></a>, it was included
+However because an example using <code>org.scalatest.prop.FunSuite</code> was included in <a href="https://www.artima.com/shop/programming_in_scala"><em>Programming in Scala</em></a>, it was included
 in 0.9.4, already deprecated. Both <code>PropSuite</code> and <code>FunSuite</code> will be removed from the <code>org.scalatest.prop</code>
 package in a future ScalaTest release, so please start migrating to use <code>org.scalatest.FunSuite</code>, mixing in <code>Checkers</code>
-and passing properties to ScalaCheck with <code>check</code>, as shown in <a href="#checkers-example">this example</a>.</li>
+and passing properties to ScalaCheck with <code>check</code>, as shown in this example.</li>
 <li>Released <code>SpecDasher</code> trait. This may or may not be a good idea, but 
 an example of the "dashes" style it enables was shown in <em>Programming in Scala</em>, so it was included in 0.9.4, but deprecated. It may stay or go in
 a future release, depending on user feedback. Currently, <code>Spec</code> already mixes <code>SpecDasher</code> in by default, but if
@@ -223,5 +222,4 @@ up new classes in JAR files. But a better alternative is to simply point ScalaTe
 Java compiler. URLClassLoader will not cache these files, so changes to them will be picked up each time you press the Run or Rerun buttons.</li>
 </ol>
 
-</div>
 }

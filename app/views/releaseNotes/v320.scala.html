@@ -18,7 +18,6 @@
 @import controllers.Application.milestoneScaladoc
 
 @combinedReleaseNotesPage("Scalactic/ScalaTest 3.2.0 Release Notes") {
-    <div style="text-align: left">
 
         <h1>ScalaTest/Scalactic 3.2.0 Release Notes</h1>
 
@@ -31,21 +30,11 @@
 
         <p>
             For information on how to include ScalaTest in your project, see the <a href="/install">install page</a>.
-            For information on how to use <a href="http://www.scalactic.org/">Scalactic</a> in your production code,
-            see its <a href="http://www.scalactic.org/install">install page</a>.
+            For information on how to use <a href="https://www.scalactic.org/">Scalactic</a> in your production code,
+            see its <a href="https://www.scalactic.org/install">install page</a>.
         </p>
 
-	<br/>
-
-	<!-- ====================================== SCALA TEST ==================================================== -->
-
-        <hr style="height:3px;border:none;color:#333;background-color:#333;" /> <!-- ############################################### -->
-
-	<div align="center" style="padding-top:0.8rem">
-	<h1>ScalaTest</h1>
-	</div>
-
-	<hr></hr>
+    <h2>ScalaTest</h2>
 
         <p>
         The main change in ScalaTest 3.2.0 is carrying out the modularization that we prepared for in 3.0.8 and 3.1.0. As a result, many deprecated
@@ -69,7 +58,7 @@
         </p>
 
         <a name="scalatest_improvements"></a>
-        <h2>Improvements</h2>
+        <h3>Improvements</h3>
 
         <ul>
             <li>Updates to support Scala.js 1.1.0.</li>
@@ -134,45 +123,45 @@ libraryDependencies ++= Seq(
         The style trait modules are given in the following table.
         </p>
 
-<table class="stTableOverall">
+<table>
   <tr>
-    <th colspan="2" class="stTableHeader">ScalaTest testing style modules</td>
+    <th colspan="2">ScalaTest testing style modules</td>
   </tr>
   <tr>
-    <th class="stTableHeader">Testing style</th>
-    <th class="stTableHeader">artifact name</th> 
+    <th>Testing style</th>
+    <th>artifact name</th> 
   </tr>
   <tr>
-    <td class="stTableData"><code>FunSuite</code></td>
-    <td class="stTableData"><code>scalatest-funsuite</code></td> 
+    <td><code>FunSuite</code></td>
+    <td><code>scalatest-funsuite</code></td> 
   </tr>
   <tr>
-    <td class="stTableData"><code>FlatSpec</code></td>
-    <td class="stTableData"><code>scalatest-flatspec</code></td> 
+    <td><code>FlatSpec</code></td>
+    <td><code>scalatest-flatspec</code></td> 
   </tr>
   <tr>
-    <td class="stTableData"><code>FunSpec</code></td>
-    <td class="stTableData"><code>scalatest-funspec</code></td> 
+    <td><code>FunSpec</code></td>
+    <td><code>scalatest-funspec</code></td> 
   </tr>
   <tr>
-    <td class="stTableData"><code>WordSpec</code></td>
-    <td class="stTableData"><code>scalatest-wordspec</code></td> 
+    <td><code>WordSpec</code></td>
+    <td><code>scalatest-wordspec</code></td> 
   </tr>
   <tr>
-    <td class="stTableData"><code>FreeSpec</code></td>
-    <td class="stTableData"><code>scalatest-freespec</code></td> 
+    <td><code>FreeSpec</code></td>
+    <td><code>scalatest-freespec</code></td> 
   </tr>
   <tr>
-    <td class="stTableData"><code>PropSpec</code></td>
-    <td class="stTableData"><code>scalatest-propspec</code></td> 
+    <td><code>PropSpec</code></td>
+    <td><code>scalatest-propspec</code></td> 
   </tr>
   <tr>
-    <td class="stTableData"><code>FeatureSpec</code></td>
-    <td class="stTableData"><code>scalatest-featurespec</code></td> 
+    <td><code>FeatureSpec</code></td>
+    <td><code>scalatest-featurespec</code></td> 
   </tr>
   <tr>
-    <td class="stTableData"><code>RefSpec</code></td>
-    <td class="stTableData"><code>scalatest-refspec</code></td> 
+    <td><code>RefSpec</code></td>
+    <td><code>scalatest-refspec</code></td> 
   </tr>
 </table>
 
@@ -180,35 +169,35 @@ libraryDependencies ++= Seq(
         The assertion modules are given in the following table.
         </p>
 
-<table class="stTableOverall">
+<table>
   <tr>
-    <th colspan="2" class="stTableHeader">ScalaTest assertion style modules</td>
+    <th colspan="2">ScalaTest assertion style modules</td>
   </tr>
   <tr>
-    <th class="stTableHeader">Assertion style</th>
-    <th class="stTableHeader">artifact name</th> 
+    <th>Assertion style</th>
+    <th>artifact name</th> 
   </tr>
   <tr>
-    <td class="stTableData"><code>Diagrams</code></td>
-    <td class="stTableData"><code>scalatest-diagrams</code></td> 
+    <td><code>Diagrams</code></td>
+    <td><code>scalatest-diagrams</code></td> 
   </tr>
   <tr>
-    <td class="stTableData"><code>should.Matchers</code></td>
-    <td class="stTableData"><code>scalatest-shouldmatchers</code></td> 
+    <td><code>should.Matchers</code></td>
+    <td><code>scalatest-shouldmatchers</code></td> 
   </tr>
   <tr>
-    <td class="stTableData"><code>must.Matchers</code></td>
-    <td class="stTableData"><code>scalatest-mustmatchers</code></td> 
+    <td><code>must.Matchers</code></td>
+    <td><code>scalatest-mustmatchers</code></td> 
   </tr>
 </table>
 
         <a name="scalatest_deprecations"></a>
-        <h2>Deprecations</h2>
+        <h3>Deprecations</h3>
 
         <p>ScalaTest 3.2.0 contains no new deprecations.</p>
 
         <a name="expiredDeprecations"></a>
-        <h2>Deprecation Expirations</h2>
+        <h3>Deprecation Expirations</h3>
 
         <ul>
             <li>Removed the style traits and classes that were renamed and deprecated in 3.1.0 to prepare the way for modularization of
@@ -252,325 +241,325 @@ libraryDependencies ++= Seq(
                 Here are the details:
                 </p>
 
-<table class="stTableOverall">
+<table>
   <tr>
-    <th colspan="2" class="stTableHeader">FunSuite style (scalatest-funsuite module)</td>
+    <th colspan="2">FunSuite style (scalatest-funsuite module)</td>
   </tr>
   <tr>
-    <th class="stTableHeader">removed in 3.2.0</th>
-    <th class="stTableHeader">new name</th> 
+    <th>removed in 3.2.0</th>
+    <th>new name</th> 
   </tr>
   <tr>
-    <td class="stTableData"><code>org.scalatest.FunSuite</code></td>
-    <td class="stTableData"><code>org.scalatest.funsuite.AnyFunSuite</code></td> 
+    <td><code>org.scalatest.FunSuite</code></td>
+    <td><code>org.scalatest.funsuite.AnyFunSuite</code></td> 
   </tr>
   <tr>
-    <td class="stTableData"><code>org.scalatest.FunSuiteLike</code></td>
-    <td class="stTableData"><code>org.scalatest.funsuite.AnyFunSuiteLike</code></td> 
+    <td><code>org.scalatest.FunSuiteLike</code></td>
+    <td><code>org.scalatest.funsuite.AnyFunSuiteLike</code></td> 
   </tr>
   <tr>
-    <td class="stTableData"><code>org.scalatest.AsyncFunSuite</code></td>
-    <td class="stTableData"><code>org.scalatest.funsuite.AsyncFunSuite</code></td> 
+    <td><code>org.scalatest.AsyncFunSuite</code></td>
+    <td><code>org.scalatest.funsuite.AsyncFunSuite</code></td> 
   </tr>
   <tr>
-    <td class="stTableData"><code>org.scalatest.AsyncFunSuiteLike</code></td>
-    <td class="stTableData"><code>org.scalatest.funsuite.AsyncFunSuiteLike</code></td> 
+    <td><code>org.scalatest.AsyncFunSuiteLike</code></td>
+    <td><code>org.scalatest.funsuite.AsyncFunSuiteLike</code></td> 
   </tr>
   <tr>
-    <td class="stTableData"><code>org.scalatest.fixture.FunSuite</code></td>
-    <td class="stTableData"><code>org.scalatest.funsuite.FixtureAnyFunSuite</code></td> 
+    <td><code>org.scalatest.fixture.FunSuite</code></td>
+    <td><code>org.scalatest.funsuite.FixtureAnyFunSuite</code></td> 
   </tr>
   <tr>
-    <td class="stTableData"><code>org.scalatest.fixture.FunSuiteLike</code></td>
-    <td class="stTableData"><code>org.scalatest.funsuite.FixtureAnyFunSuiteLike</code></td> 
+    <td><code>org.scalatest.fixture.FunSuiteLike</code></td>
+    <td><code>org.scalatest.funsuite.FixtureAnyFunSuiteLike</code></td> 
   </tr>
   <tr>
-    <td class="stTableData"><code>org.scalatest.fixture.AsyncFunSuite</code></td>
-    <td class="stTableData"><code>org.scalatest.funsuite.FixtureAsyncFunSuite</code></td> 
+    <td><code>org.scalatest.fixture.AsyncFunSuite</code></td>
+    <td><code>org.scalatest.funsuite.FixtureAsyncFunSuite</code></td> 
   </tr>
   <tr>
-    <td class="stTableData"><code>org.scalatest.fixture.AsyncFunSuiteLike</code></td>
-    <td class="stTableData"><code>org.scalatest.funsuite.FixtureAsyncFunSuiteLike</code></td> 
-  </tr>
-</table>
-
-<br/>
-
-<table class="stTableOverall">
-  <tr>
-    <th colspan="2" class="stTableHeader">FlatSpec style (scalatest-flatspec module)</td>
-  </tr>
-  <tr>
-    <th class="stTableHeader">removed in 3.2.0</th>
-    <th class="stTableHeader">new name</th> 
-  </tr>
-  <tr>
-    <td class="stTableData"><code>org.scalatest.FlatSpec</code></td>
-    <td class="stTableData"><code>org.scalatest.flatspec.AnyFlatSpec</code></td> 
-  </tr>
-  <tr>
-    <td class="stTableData"><code>org.scalatest.FlatSpecLike</code></td>
-    <td class="stTableData"><code>org.scalatest.flatspec.AnyFlatSpecLike</code></td> 
-  </tr>
-  <tr>
-    <td class="stTableData"><code>org.scalatest.AsyncFlatSpec</code></td>
-    <td class="stTableData"><code>org.scalatest.flatspec.AsyncFlatSpec</code></td> 
-  </tr>
-  <tr>
-    <td class="stTableData"><code>org.scalatest.AsyncFlatSpecLike</code></td>
-    <td class="stTableData"><code>org.scalatest.flatspec.AsyncFlatSpecLike</code></td> 
-  </tr>
-  <tr>
-    <td class="stTableData"><code>org.scalatest.fixture.FlatSpec</code></td>
-    <td class="stTableData"><code>org.scalatest.flatspec.FixtureAnyFlatSpec</code></td> 
-  </tr>
-  <tr>
-    <td class="stTableData"><code>org.scalatest.fixture.FlatSpecLike</code></td>
-    <td class="stTableData"><code>org.scalatest.flatspec.FixtureAnyFlatSpecLike</code></td> 
-  </tr>
-  <tr>
-    <td class="stTableData"><code>org.scalatest.fixture.AsyncFlatSpec</code></td>
-    <td class="stTableData"><code>org.scalatest.flatspec.FixtureAsyncFlatSpec</code></td> 
-  </tr>
-  <tr>
-    <td class="stTableData"><code>org.scalatest.fixture.AsyncFlatSpecLike</code></td>
-    <td class="stTableData"><code>org.scalatest.flatspec.FixtureAsyncFlatSpecLike</code></td> 
+    <td><code>org.scalatest.fixture.AsyncFunSuiteLike</code></td>
+    <td><code>org.scalatest.funsuite.FixtureAsyncFunSuiteLike</code></td> 
   </tr>
 </table>
 
 <br/>
 
-<table class="stTableOverall">
+<table>
   <tr>
-    <th colspan="2" class="stTableHeader">FunSpec style (scalatest-funspec module)</td>
+    <th colspan="2">FlatSpec style (scalatest-flatspec module)</td>
   </tr>
   <tr>
-    <th class="stTableHeader">removed in 3.2.0</th>
-    <th class="stTableHeader">new name</th> 
+    <th>removed in 3.2.0</th>
+    <th>new name</th> 
   </tr>
   <tr>
-    <td class="stTableData"><code>org.scalatest.FunSpec</code></td>
-    <td class="stTableData"><code>org.scalatest.funspec.AnyFunSpec</code></td> 
+    <td><code>org.scalatest.FlatSpec</code></td>
+    <td><code>org.scalatest.flatspec.AnyFlatSpec</code></td> 
   </tr>
   <tr>
-    <td class="stTableData"><code>org.scalatest.FunSpecLike</code></td>
-    <td class="stTableData"><code>org.scalatest.funspec.AnyFunSpecLike</code></td> 
+    <td><code>org.scalatest.FlatSpecLike</code></td>
+    <td><code>org.scalatest.flatspec.AnyFlatSpecLike</code></td> 
   </tr>
   <tr>
-    <td class="stTableData"><code>org.scalatest.AsyncFunSpec</code></td>
-    <td class="stTableData"><code>org.scalatest.funspec.AsyncFunSpec</code></td> 
+    <td><code>org.scalatest.AsyncFlatSpec</code></td>
+    <td><code>org.scalatest.flatspec.AsyncFlatSpec</code></td> 
   </tr>
   <tr>
-    <td class="stTableData"><code>org.scalatest.AsyncFunSpecLike</code></td>
-    <td class="stTableData"><code>org.scalatest.funspec.AsyncFunSpecLike</code></td> 
+    <td><code>org.scalatest.AsyncFlatSpecLike</code></td>
+    <td><code>org.scalatest.flatspec.AsyncFlatSpecLike</code></td> 
   </tr>
   <tr>
-    <td class="stTableData"><code>org.scalatest.fixture.FunSpec</code></td>
-    <td class="stTableData"><code>org.scalatest.funspec.FixtureAnyFunSpec</code></td> 
+    <td><code>org.scalatest.fixture.FlatSpec</code></td>
+    <td><code>org.scalatest.flatspec.FixtureAnyFlatSpec</code></td> 
   </tr>
   <tr>
-    <td class="stTableData"><code>org.scalatest.fixture.FunSpecLike</code></td>
-    <td class="stTableData"><code>org.scalatest.funspec.FixtureAnyFunSpecLike</code></td> 
+    <td><code>org.scalatest.fixture.FlatSpecLike</code></td>
+    <td><code>org.scalatest.flatspec.FixtureAnyFlatSpecLike</code></td> 
   </tr>
   <tr>
-    <td class="stTableData"><code>org.scalatest.fixture.AsyncFunSpec</code></td>
-    <td class="stTableData"><code>org.scalatest.funspec.FixtureAsyncFunSpec</code></td> 
+    <td><code>org.scalatest.fixture.AsyncFlatSpec</code></td>
+    <td><code>org.scalatest.flatspec.FixtureAsyncFlatSpec</code></td> 
   </tr>
   <tr>
-    <td class="stTableData"><code>org.scalatest.fixture.AsyncFunSpecLike</code></td>
-    <td class="stTableData"><code>org.scalatest.funspec.FixtureAsyncFunSpecLike</code></td> 
-  </tr>
-  <tr>
-    <td class="stTableData"><code>org.scalatest.path.FunSpec</code></td>
-    <td class="stTableData"><code>org.scalatest.funspec.PathAnyFunSpec</code></td> 
-  </tr>
-  <tr>
-    <td class="stTableData"><code>org.scalatest.path.FunSpecLike</code></td>
-    <td class="stTableData"><code>org.scalatest.funspec.PathAnyFunSpecLike</code></td> 
+    <td><code>org.scalatest.fixture.AsyncFlatSpecLike</code></td>
+    <td><code>org.scalatest.flatspec.FixtureAsyncFlatSpecLike</code></td> 
   </tr>
 </table>
 
 <br/>
 
-<table class="stTableOverall">
+<table>
   <tr>
-    <th colspan="2" class="stTableHeader">WordSpec style (scalatest-wordspec module)</td>
+    <th colspan="2">FunSpec style (scalatest-funspec module)</td>
   </tr>
   <tr>
-    <th class="stTableHeader">removed in 3.2.0</th>
-    <th class="stTableHeader">new name</th> 
+    <th>removed in 3.2.0</th>
+    <th>new name</th> 
   </tr>
   <tr>
-    <td class="stTableData"><code>org.scalatest.WordSpec</code></td>
-    <td class="stTableData"><code>org.scalatest.wordspec.AnyWordSpec</code></td> 
+    <td><code>org.scalatest.FunSpec</code></td>
+    <td><code>org.scalatest.funspec.AnyFunSpec</code></td> 
   </tr>
   <tr>
-    <td class="stTableData"><code>org.scalatest.WordSpecLike</code></td>
-    <td class="stTableData"><code>org.scalatest.wordspec.AnyWordSpecLike</code></td> 
+    <td><code>org.scalatest.FunSpecLike</code></td>
+    <td><code>org.scalatest.funspec.AnyFunSpecLike</code></td> 
   </tr>
   <tr>
-    <td class="stTableData"><code>org.scalatest.AsyncWordSpec</code></td>
-    <td class="stTableData"><code>org.scalatest.wordspec.AsyncWordSpec</code></td> 
+    <td><code>org.scalatest.AsyncFunSpec</code></td>
+    <td><code>org.scalatest.funspec.AsyncFunSpec</code></td> 
   </tr>
   <tr>
-    <td class="stTableData"><code>org.scalatest.AsyncWordSpecLike</code></td>
-    <td class="stTableData"><code>org.scalatest.wordspec.AsyncWordSpecLike</code></td> 
+    <td><code>org.scalatest.AsyncFunSpecLike</code></td>
+    <td><code>org.scalatest.funspec.AsyncFunSpecLike</code></td> 
   </tr>
   <tr>
-    <td class="stTableData"><code>org.scalatest.fixture.WordSpec</code></td>
-    <td class="stTableData"><code>org.scalatest.wordspec.FixtureAnyWordSpec</code></td> 
+    <td><code>org.scalatest.fixture.FunSpec</code></td>
+    <td><code>org.scalatest.funspec.FixtureAnyFunSpec</code></td> 
   </tr>
   <tr>
-    <td class="stTableData"><code>org.scalatest.fixture.WordSpecLike</code></td>
-    <td class="stTableData"><code>org.scalatest.wordspec.FixtureAnyWordSpecLike</code></td> 
+    <td><code>org.scalatest.fixture.FunSpecLike</code></td>
+    <td><code>org.scalatest.funspec.FixtureAnyFunSpecLike</code></td> 
   </tr>
   <tr>
-    <td class="stTableData"><code>org.scalatest.fixture.AsyncWordSpec</code></td>
-    <td class="stTableData"><code>org.scalatest.wordspec.FixtureAsyncWordSpec</code></td> 
+    <td><code>org.scalatest.fixture.AsyncFunSpec</code></td>
+    <td><code>org.scalatest.funspec.FixtureAsyncFunSpec</code></td> 
   </tr>
   <tr>
-    <td class="stTableData"><code>org.scalatest.fixture.AsyncWordSpecLike</code></td>
-    <td class="stTableData"><code>org.scalatest.wordspec.FixtureAsyncWordSpecLike</code></td> 
-  </tr>
-</table>
-
-<br/>
-
-<table class="stTableOverall">
-  <tr>
-    <th colspan="2" class="stTableHeader">FreeSpec style (scalatest-freespec module)</td>
+    <td><code>org.scalatest.fixture.AsyncFunSpecLike</code></td>
+    <td><code>org.scalatest.funspec.FixtureAsyncFunSpecLike</code></td> 
   </tr>
   <tr>
-    <th class="stTableHeader">removed in 3.2.0</th>
-    <th class="stTableHeader">new name</th> 
+    <td><code>org.scalatest.path.FunSpec</code></td>
+    <td><code>org.scalatest.funspec.PathAnyFunSpec</code></td> 
   </tr>
   <tr>
-    <td class="stTableData"><code>org.scalatest.FreeSpec</code></td>
-    <td class="stTableData"><code>org.scalatest.freespec.AnyFreeSpec</code></td> 
-  </tr>
-  <tr>
-    <td class="stTableData"><code>org.scalatest.FreeSpecLike</code></td>
-    <td class="stTableData"><code>org.scalatest.freespec.AnyFreeSpecLike</code></td> 
-  </tr>
-  <tr>
-    <td class="stTableData"><code>org.scalatest.AsyncFreeSpec</code></td>
-    <td class="stTableData"><code>org.scalatest.freespec.AsyncFreeSpec</code></td> 
-  </tr>
-  <tr>
-    <td class="stTableData"><code>org.scalatest.AsyncFreeSpecLike</code></td>
-    <td class="stTableData"><code>org.scalatest.freespec.AsyncFreeSpecLike</code></td> 
-  </tr>
-  <tr>
-    <td class="stTableData"><code>org.scalatest.fixture.FreeSpec</code></td>
-    <td class="stTableData"><code>org.scalatest.freespec.FixtureAnyFreeSpec</code></td> 
-  </tr>
-  <tr>
-    <td class="stTableData"><code>org.scalatest.fixture.FreeSpecLike</code></td>
-    <td class="stTableData"><code>org.scalatest.freespec.FixtureAnyFreeSpecLike</code></td> 
-  </tr>
-  <tr>
-    <td class="stTableData"><code>org.scalatest.fixture.AsyncFreeSpec</code></td>
-    <td class="stTableData"><code>org.scalatest.freespec.FixtureAsyncFreeSpec</code></td> 
-  </tr>
-  <tr>
-    <td class="stTableData"><code>org.scalatest.fixture.AsyncFreeSpecLike</code></td>
-    <td class="stTableData"><code>org.scalatest.freespec.FixtureAsyncFreeSpecLike</code></td> 
-  </tr>
-  <tr>
-    <td class="stTableData"><code>org.scalatest.path.FreeSpec</code></td>
-    <td class="stTableData"><code>org.scalatest.freespec.PathAnyFreeSpec</code></td> 
-  </tr>
-  <tr>
-    <td class="stTableData"><code>org.scalatest.path.FreeSpecLike</code></td>
-    <td class="stTableData"><code>org.scalatest.freespec.PathAnyFreeSpecLike</code></td> 
+    <td><code>org.scalatest.path.FunSpecLike</code></td>
+    <td><code>org.scalatest.funspec.PathAnyFunSpecLike</code></td> 
   </tr>
 </table>
 
 <br/>
 
-<table class="stTableOverall">
+<table>
   <tr>
-    <th colspan="2" class="stTableHeader">PropSpec style (scalatest-propspec module)</td>
+    <th colspan="2">WordSpec style (scalatest-wordspec module)</td>
   </tr>
   <tr>
-    <th class="stTableHeader">removed in 3.2.0</th>
-    <th class="stTableHeader">new name</th> 
+    <th>removed in 3.2.0</th>
+    <th>new name</th> 
   </tr>
   <tr>
-    <td class="stTableData"><code>org.scalatest.PropSpec</code></td>
-    <td class="stTableData"><code>org.scalatest.propspec.AnyPropSpec</code></td> 
+    <td><code>org.scalatest.WordSpec</code></td>
+    <td><code>org.scalatest.wordspec.AnyWordSpec</code></td> 
   </tr>
   <tr>
-    <td class="stTableData"><code>org.scalatest.PropSpecLike</code></td>
-    <td class="stTableData"><code>org.scalatest.propspec.AnyPropSpecLike</code></td> 
+    <td><code>org.scalatest.WordSpecLike</code></td>
+    <td><code>org.scalatest.wordspec.AnyWordSpecLike</code></td> 
   </tr>
   <tr>
-    <td class="stTableData"><code>org.scalatest.AsyncPropSpec</code></td>
-    <td class="stTableData"><code>org.scalatest.propspec.AsyncPropSpec</code></td> 
+    <td><code>org.scalatest.AsyncWordSpec</code></td>
+    <td><code>org.scalatest.wordspec.AsyncWordSpec</code></td> 
   </tr>
   <tr>
-    <td class="stTableData"><code>org.scalatest.AsyncPropSpecLike</code></td>
-    <td class="stTableData"><code>org.scalatest.propspec.AsyncPropSpecLike</code></td> 
+    <td><code>org.scalatest.AsyncWordSpecLike</code></td>
+    <td><code>org.scalatest.wordspec.AsyncWordSpecLike</code></td> 
   </tr>
   <tr>
-    <td class="stTableData"><code>org.scalatest.fixture.PropSpec</code></td>
-    <td class="stTableData"><code>org.scalatest.propspec.FixtureAnyPropSpec</code></td> 
+    <td><code>org.scalatest.fixture.WordSpec</code></td>
+    <td><code>org.scalatest.wordspec.FixtureAnyWordSpec</code></td> 
   </tr>
   <tr>
-    <td class="stTableData"><code>org.scalatest.fixture.PropSpecLike</code></td>
-    <td class="stTableData"><code>org.scalatest.propspec.FixtureAnyPropSpecLike</code></td> 
+    <td><code>org.scalatest.fixture.WordSpecLike</code></td>
+    <td><code>org.scalatest.wordspec.FixtureAnyWordSpecLike</code></td> 
   </tr>
   <tr>
-    <td class="stTableData"><code>org.scalatest.fixture.AsyncPropSpec</code></td>
-    <td class="stTableData"><code>org.scalatest.propspec.FixtureAsyncPropSpec</code></td> 
+    <td><code>org.scalatest.fixture.AsyncWordSpec</code></td>
+    <td><code>org.scalatest.wordspec.FixtureAsyncWordSpec</code></td> 
   </tr>
   <tr>
-    <td class="stTableData"><code>org.scalatest.fixture.AsyncPropSpecLike</code></td>
-    <td class="stTableData"><code>org.scalatest.propspec.FixtureAsyncPropSpecLike</code></td> 
+    <td><code>org.scalatest.fixture.AsyncWordSpecLike</code></td>
+    <td><code>org.scalatest.wordspec.FixtureAsyncWordSpecLike</code></td> 
   </tr>
 </table>
 
 <br/>
 
-<table class="stTableOverall">
+<table>
   <tr>
-    <th colspan="2" class="stTableHeader">FeatureSpec style (scalatest-featurespec module)</td>
+    <th colspan="2">FreeSpec style (scalatest-freespec module)</td>
   </tr>
   <tr>
-    <th class="stTableHeader">removed in 3.2.0</th>
-    <th class="stTableHeader">new name</th> 
+    <th>removed in 3.2.0</th>
+    <th>new name</th> 
   </tr>
   <tr>
-    <td class="stTableData"><code>org.scalatest.FeatureSpec</code></td>
-    <td class="stTableData"><code>org.scalatest.featurespec.AnyFeatureSpec</code></td> 
+    <td><code>org.scalatest.FreeSpec</code></td>
+    <td><code>org.scalatest.freespec.AnyFreeSpec</code></td> 
   </tr>
   <tr>
-    <td class="stTableData"><code>org.scalatest.FeatureSpecLike</code></td>
-    <td class="stTableData"><code>org.scalatest.featurespec.AnyFeatureSpecLike</code></td> 
+    <td><code>org.scalatest.FreeSpecLike</code></td>
+    <td><code>org.scalatest.freespec.AnyFreeSpecLike</code></td> 
   </tr>
   <tr>
-    <td class="stTableData"><code>org.scalatest.AsyncFeatureSpec</code></td>
-    <td class="stTableData"><code>org.scalatest.featurespec.AsyncFeatureSpec</code></td> 
+    <td><code>org.scalatest.AsyncFreeSpec</code></td>
+    <td><code>org.scalatest.freespec.AsyncFreeSpec</code></td> 
   </tr>
   <tr>
-    <td class="stTableData"><code>org.scalatest.AsyncFeatureSpecLike</code></td>
-    <td class="stTableData"><code>org.scalatest.featurespec.AsyncFeatureSpecLike</code></td> 
+    <td><code>org.scalatest.AsyncFreeSpecLike</code></td>
+    <td><code>org.scalatest.freespec.AsyncFreeSpecLike</code></td> 
   </tr>
   <tr>
-    <td class="stTableData"><code>org.scalatest.fixture.FeatureSpec</code></td>
-    <td class="stTableData"><code>org.scalatest.featurespec.FixtureAnyFeatureSpec</code></td> 
+    <td><code>org.scalatest.fixture.FreeSpec</code></td>
+    <td><code>org.scalatest.freespec.FixtureAnyFreeSpec</code></td> 
   </tr>
   <tr>
-    <td class="stTableData"><code>org.scalatest.fixture.FeatureSpecLike</code></td>
-    <td class="stTableData"><code>org.scalatest.featurespec.FixtureAnyFeatureSpecLike</code></td> 
+    <td><code>org.scalatest.fixture.FreeSpecLike</code></td>
+    <td><code>org.scalatest.freespec.FixtureAnyFreeSpecLike</code></td> 
   </tr>
   <tr>
-    <td class="stTableData"><code>org.scalatest.fixture.AsyncFeatureSpec</code></td>
-    <td class="stTableData"><code>org.scalatest.featurespec.FixtureAsyncFeatureSpec</code></td> 
+    <td><code>org.scalatest.fixture.AsyncFreeSpec</code></td>
+    <td><code>org.scalatest.freespec.FixtureAsyncFreeSpec</code></td> 
   </tr>
   <tr>
-    <td class="stTableData"><code>org.scalatest.fixture.AsyncFeatureSpecLike</code></td>
-    <td class="stTableData"><code>org.scalatest.featurespec.FixtureAsyncFeatureSpecLike</code></td> 
+    <td><code>org.scalatest.fixture.AsyncFreeSpecLike</code></td>
+    <td><code>org.scalatest.freespec.FixtureAsyncFreeSpecLike</code></td> 
+  </tr>
+  <tr>
+    <td><code>org.scalatest.path.FreeSpec</code></td>
+    <td><code>org.scalatest.freespec.PathAnyFreeSpec</code></td> 
+  </tr>
+  <tr>
+    <td><code>org.scalatest.path.FreeSpecLike</code></td>
+    <td><code>org.scalatest.freespec.PathAnyFreeSpecLike</code></td> 
+  </tr>
+</table>
+
+<br/>
+
+<table>
+  <tr>
+    <th colspan="2">PropSpec style (scalatest-propspec module)</td>
+  </tr>
+  <tr>
+    <th>removed in 3.2.0</th>
+    <th>new name</th> 
+  </tr>
+  <tr>
+    <td><code>org.scalatest.PropSpec</code></td>
+    <td><code>org.scalatest.propspec.AnyPropSpec</code></td> 
+  </tr>
+  <tr>
+    <td><code>org.scalatest.PropSpecLike</code></td>
+    <td><code>org.scalatest.propspec.AnyPropSpecLike</code></td> 
+  </tr>
+  <tr>
+    <td><code>org.scalatest.AsyncPropSpec</code></td>
+    <td><code>org.scalatest.propspec.AsyncPropSpec</code></td> 
+  </tr>
+  <tr>
+    <td><code>org.scalatest.AsyncPropSpecLike</code></td>
+    <td><code>org.scalatest.propspec.AsyncPropSpecLike</code></td> 
+  </tr>
+  <tr>
+    <td><code>org.scalatest.fixture.PropSpec</code></td>
+    <td><code>org.scalatest.propspec.FixtureAnyPropSpec</code></td> 
+  </tr>
+  <tr>
+    <td><code>org.scalatest.fixture.PropSpecLike</code></td>
+    <td><code>org.scalatest.propspec.FixtureAnyPropSpecLike</code></td> 
+  </tr>
+  <tr>
+    <td><code>org.scalatest.fixture.AsyncPropSpec</code></td>
+    <td><code>org.scalatest.propspec.FixtureAsyncPropSpec</code></td> 
+  </tr>
+  <tr>
+    <td><code>org.scalatest.fixture.AsyncPropSpecLike</code></td>
+    <td><code>org.scalatest.propspec.FixtureAsyncPropSpecLike</code></td> 
+  </tr>
+</table>
+
+<br/>
+
+<table>
+  <tr>
+    <th colspan="2">FeatureSpec style (scalatest-featurespec module)</td>
+  </tr>
+  <tr>
+    <th>removed in 3.2.0</th>
+    <th>new name</th> 
+  </tr>
+  <tr>
+    <td><code>org.scalatest.FeatureSpec</code></td>
+    <td><code>org.scalatest.featurespec.AnyFeatureSpec</code></td> 
+  </tr>
+  <tr>
+    <td><code>org.scalatest.FeatureSpecLike</code></td>
+    <td><code>org.scalatest.featurespec.AnyFeatureSpecLike</code></td> 
+  </tr>
+  <tr>
+    <td><code>org.scalatest.AsyncFeatureSpec</code></td>
+    <td><code>org.scalatest.featurespec.AsyncFeatureSpec</code></td> 
+  </tr>
+  <tr>
+    <td><code>org.scalatest.AsyncFeatureSpecLike</code></td>
+    <td><code>org.scalatest.featurespec.AsyncFeatureSpecLike</code></td> 
+  </tr>
+  <tr>
+    <td><code>org.scalatest.fixture.FeatureSpec</code></td>
+    <td><code>org.scalatest.featurespec.FixtureAnyFeatureSpec</code></td> 
+  </tr>
+  <tr>
+    <td><code>org.scalatest.fixture.FeatureSpecLike</code></td>
+    <td><code>org.scalatest.featurespec.FixtureAnyFeatureSpecLike</code></td> 
+  </tr>
+  <tr>
+    <td><code>org.scalatest.fixture.AsyncFeatureSpec</code></td>
+    <td><code>org.scalatest.featurespec.FixtureAsyncFeatureSpec</code></td> 
+  </tr>
+  <tr>
+    <td><code>org.scalatest.fixture.AsyncFeatureSpecLike</code></td>
+    <td><code>org.scalatest.featurespec.FixtureAsyncFeatureSpecLike</code></td> 
   </tr>
 </table>
 <br/>
@@ -584,33 +573,33 @@ libraryDependencies ++= Seq(
 <br/>
 <br/>
 
-<table class="stTableOverall">
+<table>
   <tr>
-    <th colspan="2" class="stTableHeader">top-level <code>fixture</code> traits</td>
+    <th colspan="2">top-level <code>fixture</code> traits</td>
   </tr>
   <tr>
-    <th class="stTableHeader">removed in 3.2.0</th>
-    <th class="stTableHeader">new name</th> 
+    <th>removed in 3.2.0</th>
+    <th>new name</th> 
   </tr>
   <tr>
-    <td class="stTableData"><code>org.scalatest.fixture.Suite</code></td>
-    <td class="stTableData"><code>org.scalatest.FixtureSuite</code></td> 
+    <td><code>org.scalatest.fixture.Suite</code></td>
+    <td><code>org.scalatest.FixtureSuite</code></td> 
   </tr>
   <tr>
-    <td class="stTableData"><code>org.scalatest.fixture.TestSuite</code></td>
-    <td class="stTableData"><code>org.scalatest.FixtureTestSuite</code></td> 
+    <td><code>org.scalatest.fixture.TestSuite</code></td>
+    <td><code>org.scalatest.FixtureTestSuite</code></td> 
   </tr>
   <tr>
-    <td class="stTableData"><code>org.scalatest.fixture.AsyncTestSuite</code></td>
-    <td class="stTableData"><code>org.scalatest.FixtureAsyncTestSuite</code></td> 
+    <td><code>org.scalatest.fixture.AsyncTestSuite</code></td>
+    <td><code>org.scalatest.FixtureAsyncTestSuite</code></td> 
   </tr>
   <tr>
-    <td class="stTableData"><code>org.scalatest.fixture.TestRegistration</code></td>
-    <td class="stTableData"><code>org.scalatest.FixtureTestRegistration</code></td> 
+    <td><code>org.scalatest.fixture.TestRegistration</code></td>
+    <td><code>org.scalatest.FixtureTestRegistration</code></td> 
   </tr>
   <tr>
-    <td class="stTableData"><code>org.scalatest.fixture.AsyncTestRegistration</code></td>
-    <td class="stTableData"><code>org.scalatest.FixtureAsyncTestRegistration</code></td> 
+    <td><code>org.scalatest.fixture.AsyncTestRegistration</code></td>
+    <td><code>org.scalatest.FixtureAsyncTestRegistration</code></td> 
   </tr>
 </table>
         </li>
@@ -623,25 +612,25 @@ libraryDependencies ++= Seq(
                 Here are the details:
  <br/>
  <br/>
-<table class="stTableOverall">
+<table>
   <tr>
-    <th colspan="2" class="stTableHeader">Assertion style</td>
+    <th colspan="2">Assertion style</td>
   </tr>
   <tr>
-    <th class="stTableHeader">removed in 3.2.0</th>
-    <th class="stTableHeader">new name</th> 
+    <th>removed in 3.2.0</th>
+    <th>new name</th> 
   </tr>
   <tr>
-    <td class="stTableData"><code>org.scalatest.Matchers</code></td>
-    <td class="stTableData"><code>org.scalatest.matchers.should.Matchers<br/>(scalatest-shouldmatchers module)</code></td> 
+    <td><code>org.scalatest.Matchers</code></td>
+    <td><code>org.scalatest.matchers.should.Matchers<br/>(scalatest-shouldmatchers module)</code></td> 
   </tr>
   <tr>
-    <td class="stTableData"><code>org.scalatest.MustMatchers</code></td>
-    <td class="stTableData"><code>org.scalatest.matchers.must.Matchers<br/>(scalatest-mustmatchers module)</code></td> 
+    <td><code>org.scalatest.MustMatchers</code></td>
+    <td><code>org.scalatest.matchers.must.Matchers<br/>(scalatest-mustmatchers module)</code></td> 
   </tr>
   <tr>
-    <td class="stTableData"><code>org.scalatest.DiagrammedAssertions</code></td>
-    <td class="stTableData"><code>org.scalatest.diagrams.Diagrams<br/>(scalatest-diagrams module)</code></td> 
+    <td><code>org.scalatest.DiagrammedAssertions</code></td>
+    <td><code>org.scalatest.diagrams.Diagrams<br/>(scalatest-diagrams module)</code></td> 
   </tr>
 </table>
 <br/>
@@ -653,22 +642,13 @@ libraryDependencies ++= Seq(
         contained deprecated names as of 3.1.0.
         </li>
         </ul>
-        <br/>
 
-	<!-- ====================================== SCALACTIC ==================================================== -->
-
-        <hr style="height:3px;border:none;color:#333;background-color:#333;" /> <!-- ############################################### -->
-
-	<div align="center" style="padding-top:0.8rem">
-	<h1>Scalactic</h1>
-	</div>
-
-	<hr></hr>
+    <h2>Scalactic</h2>
 
         <a name="scalactic_bugfixes"></a>
 
         <a name="scalactic_improvements"></a>
-        <h2>Improvements</h2>
+        <h3>Improvements</h3>
 
         <ul>
             <li>Updates to support Scala.js 1.1.0.</li>
@@ -676,16 +656,11 @@ libraryDependencies ++= Seq(
         </ul>
 
         <a name="scalatest_deprecations"></a>
-        <h2>Deprecations</h2>
+        <h3>Deprecations</h3>
 
         <p>Scalactic 3.2.0 contains no new deprecations.</p>
 
-        <br/>
-
-        <hr style="height:3px;border:none;color:#333;background-color:#333;" />
-        <br/>
-
-        <h2>ScalaTest/Scalactic Contributors</h2>
+    <h2>ScalaTest/Scalactic Contributors</h2>
 
         Thanks to the contributors for the ScalaTest/Scalactic 3.2.0 release:
 
@@ -706,12 +681,11 @@ libraryDependencies ++= Seq(
 
 	<!-- ====================================== NOTES ==================================================== -->
 
-        <hr style="height:3px;border:none;color:#333;background-color:#333;" /> <!-- ############################################### -->
+        <hr /> <!-- ############################################### -->
 
         <p>
             Visit <a href="@routes.ReleaseNotes.releaseNotesIndex()">ScalaTest Release Notes</a> for links to the release notes of all previous versions, or
             step back in time by visiting the <a href="@routes.ReleaseNotes.v312">release notes for the previous version</a>.
         </p>
 
-    </div>
 }

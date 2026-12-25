@@ -18,7 +18,6 @@
 @import controllers.Application.milestoneScaladoc
 
 @combinedReleaseNotesPage("Scalactic/ScalaTest 3.2.12 Release Notes") {
-    <div style="text-align: left">
 
         <h1>ScalaTest/Scalactic 3.2.12 Release Notes</h1>
 
@@ -29,33 +28,23 @@
         
         <p>
             For information on how to include ScalaTest in your project, see the <a href="/install">install page</a>.
-            For information on how to use <a href="http://www.scalactic.org/">Scalactic</a> in your production code,
-            see its <a href="http://www.scalactic.org/install">install page</a>.
+            For information on how to use <a href="https://www.scalactic.org/">Scalactic</a> in your production code,
+            see its <a href="https://www.scalactic.org/install">install page</a>.
         </p>
 
-	<br/>
-
-	<!-- ====================================== SCALA TEST ==================================================== -->
-
-        <hr style="height:3px;border:none;color:#333;background-color:#333;" /> <!-- ############################################### -->
-
-	<div align="center" style="padding-top:0.8rem">
-	<h1>ScalaTest</h1>
-	</div>
-
-	<hr></hr>
+    <h2>ScalaTest</h2>
 
         <p>
         ScalaTest 3.2.12 is a minor release of ScalaTest that makes bug fixes, few enhancements, and supports Scala.js 1.8.x and Scala 3.1.x.
         </p>
 
         <a name="scalatest_bugfixes"></a>
-        <h2>Bug Fixes</h2>
+        <h3>Bug Fixes</h3>
         <p>Get JUnitXmlReporter to handle SuiteAborted event correctly. (<a href="https://github.com/scalatest/scalatest/pull/2103">PR #2103</a>)</p>
         <p>Handle DeferredAbortedSuite correctly when firing SuiteStarting, SuiteCompleted and SuiteAborted in multiple places. (<a href="https://github.com/scalatest/scalatest/pull/2103">PR #2103</a>)</p>
 
         <a name="scalatest_improvements"></a>
-        <h2>Improvements</h2>
+        <h3>Improvements</h3>
         <p>Tweaked failure XML tag in JUnit xml to show only error message in its message attribute, and the stack trace only in the tag body. (<a href="https://github.com/scalatest/scalatest/pull/2103">PR #2103</a>)</p>
         <p>Resurrected -S Generator Seed Argument. (<a href="https://github.com/scalatest/scalatest/pull/2104">PR #2104</a>, <a href="https://github.com/scalatest/scalatest/pull/2106">PR #2106</a>)</p>
         <p>Macro Enhancement for OrderingOps. (<a href="https://github.com/scalatest/scalatest/pull/2107">PR #2107</a>)</p>
@@ -67,27 +56,17 @@
         <p>Updated to use Scala-native 0.4.4. (<a href="https://github.com/scalatest/scalatest/pull/2106">PR #2106</a>)</p>
 
         <a name="scalatest_deprecations"></a>
-        <h2>Deprecations</h2>
+        <h3>Deprecations</h3>
         <p>ScalaTest 3.2.12 contains no new deprecations.</p>
-        
-        <br/>
 
-	<!-- ====================================== SCALACTIC ==================================================== -->
-
-        <hr style="height:3px;border:none;color:#333;background-color:#333;" /> <!-- ############################################### -->
-
-	<div align="center" style="padding-top:0.8rem">
-	<h1>Scalactic</h1>
-	</div>
-
-	<hr></hr>
+    <h2>Scalactic</h2>
 
         <a name="scalactic_bugfixes"></a>
-        <h2>Bug Fixes</h2>
+        <h3>Bug Fixes</h3>
         <p>Scalactic 3.2.12 contains no bug fixes.</p>
 
         <a name="scalactic_improvements"></a>
-        <h2>Improvements</h2>
+        <h3>Improvements</h3>
         <p>Macro Enhancement for OrderingOps. (<a href="https://github.com/scalatest/scalatest/pull/2107">PR #2107</a>)</p>
         <p>Added Scala-native build for Scala 3. (<a href="https://github.com/scalatest/scalatest/pull/2120">PR #2120</a>)</p>
         <p>Updated to use Scala-js 1.8.0. (<a href="https://github.com/scalatest/scalatest/pull/2121">PR #2121</a>)</p>
@@ -95,15 +74,10 @@
         <p>Updated to use Scala-native 0.4.4. (<a href="https://github.com/scalatest/scalatest/pull/2106">PR #2106</a>)</p>
         
         <a name="scalactic_deprecations"></a>
-        <h2>Deprecations</h2>
+        <h3>Deprecations</h3>
         <p>Scalactic 3.2.12 contains no new deprecations.</p>
 
-        <br/>
-
-        <hr style="height:3px;border:none;color:#333;background-color:#333;" />
-        <br/>
-
-        <h2>ScalaTest/Scalactic Contributors</h2>
+    <h2>ScalaTest/Scalactic Contributors</h2>
 
         Thanks to the contributors for the ScalaTest/Scalactic 3.2.12 release:
 
@@ -119,12 +93,11 @@
 
 	<!-- ====================================== NOTES ==================================================== -->
 
-        <hr style="height:3px;border:none;color:#333;background-color:#333;" /> <!-- ############################################### -->
+        <hr /> <!-- ############################################### -->
 
         <p>
             Visit <a href="@routes.ReleaseNotes.releaseNotesIndex()">ScalaTest Release Notes</a> for links to the release notes of all previous versions, or
             step back in time by visiting the <a href="@routes.ReleaseNotes.v3211">release notes for the previous version</a>.
         </p>
 
-    </div>
 }

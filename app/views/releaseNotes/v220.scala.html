@@ -18,7 +18,6 @@
 @import controllers.Application.milestoneScaladoc
 
 @combinedReleaseNotesPage("Scalactic/ScalaTest 2.2.0 Release Notes") {
-<div style="text-align: left">
 
 <h1>ScalaTest/Scalactic 2.2.0 Release Notes</h1>
 
@@ -29,7 +28,7 @@ ScalaTest/ScalaUtils 2.1.x should break, but you will likely need to do a clean 
 
 <p>
 For information on how to include ScalaTest in your project, see the <a href="/download">download page</a>.
-For information on how to use <a href="http://www.scalactic.org/">Scalactic</a> in your production code, see its <a href="http://www.scalactic.org/download">download page</a>.
+For information on how to use <a href="https://www.scalactic.org/">Scalactic</a> in your production code, see its <a href="https://www.scalactic.org/download">download page</a>.
 </p>
 
 <h2>Overview</h2>
@@ -48,11 +47,11 @@ For information on how to use <a href="http://www.scalactic.org/">Scalactic</a> 
 <a name="introductingScalactic"></a>
 <h2>Introducing the Scalactic library</h2>
 
-<p>In 2.2.0, <a href='@scaladocsPageUrl("org.scalautils.package")'><code>org.scalautils</code></a> has been renamed to <a href='@scaladocsPageUrl("org.scalactic.package")'><code>org.scalactic</code></a> (rhymes with "galactic")'>). All existing code using <code>org.scalautils</code> directly will continue to work, but will receive a deprecation warning. Please change <code>scalautils</code> to <code>scalactic</code> when convenient, because after a lengthy deprecation period, <code>org.scalautils</code> will be removed.</p>
+<p>In 2.2.0, <a href='@scaladocsPageUrl("org.scalautils.package", "2.1.7")'><code>org.scalautils</code></a> has been renamed to <a href='@scaladocsPageUrl("org.scalactic.package", "2.2.0")'><code>org.scalactic</code></a> (rhymes with "galactic")'>). All existing code using <code>org.scalautils</code> directly will continue to work, but will receive a deprecation warning. Please change <code>scalautils</code> to <code>scalactic</code> when convenient, because after a lengthy deprecation period, <code>org.scalautils</code> will be removed.</p>
 
 <p>
 ScalaUtils started out as a small library carved out of ScalaTest that made sense for production code as well as tests. It has since been growing more mature as a production-code library focused on quality, and 
-deserved a more distinctive name. The name "scalactic" comes from this <a href="http://www.scala-lang.org/old/node/3087.html">2009 scala-internals discussion</a>.
+deserved a more distinctive name. The name "scalactic" comes from this <a href="https://www.scala-lang.org/old/node/3087.html">2009 scala-internals discussion</a>.
 I proposed it as a word to mean Scala-like, like "Pythonic" for Python. It never caught on for that, so instead I thought it might work well as the new name for ScalaUtils.
 Also, because Scalactic precedes ScalaTest alphabetically, its documentation shows up at the top of the combined Scaladoc instead of the bottom, where ScalaUtils has
 less prominently appeared since 2.0.
@@ -208,7 +207,7 @@ org.scalatest.exceptions.TestCanceledException: <strong>2 equaled 2, but 3 equal
 <a name="diagrammedAssertions"></a>
 <h2><code>DiagrammedAssertions</code></h2>
 
-<p>Building on work that Peter Niederwieser has done in <a href="http://code.google.com/p/spock/">Spock</a> and <a href="https://github.com/pniederw/expecty">Expecty</a>, ScalaTest 2.2.0 introduces trait <a href='@scaladocsPageUrl("org.scalatest.DiagrammedAssertions")'><code>DiagrammedAssertions</code></a>. This trait extends <a href='@scaladocsPageUrl("org.scalatest.Assertions")'>><code>Assertions</code></a> and overrides its <code>assert</code> methods, modifying the default macro to give error messages that show the original line of code and a value for each part of the expression. Here are some examples:</p>
+<p>Building on work that Peter Niederwieser has done in <a href="https://spockframework.org/">Spock</a> and <a href="https://github.com/pniederw/expecty">Expecty</a>, ScalaTest 2.2.0 introduces trait <a href='@scaladocsPageUrl("org.scalatest.DiagrammedAssertions", "2.2.0")'><code>DiagrammedAssertions</code></a>. This trait extends <a href='@scaladocsPageUrl("org.scalatest.Assertions")'>><code>Assertions</code></a> and overrides its <code>assert</code> methods, modifying the default macro to give error messages that show the original line of code and a value for each part of the expression. Here are some examples:</p>
 
 <pre>
 scala&gt; import DiagrammedAssertions._
@@ -336,7 +335,7 @@ assert(None.isDefined,
 <a name="scalacticRequirements"></a>
 <h2>Scalactic <code>Requirements</code></h2>
 
-<p>Scalactic includes a new trait that was not in ScalaUtils called <a href='@scaladocsPageUrl("org.scalactic.Requirements")'><code>Requirements</code></a>. This trait applies macros to the task of pre-condition checking through methods named <code>require</code>, <code>requireState</code>, and <code>requireNonNull</code>. These three methods aim to improve error messages provided when a pre-condition check fails at runtime in production code. Although it is recommended practice to supply helpful error messages when doing pre-condition checks, often people don't. Instead of this:
+<p>Scalactic includes a new trait that was not in ScalaUtils called <a href='@scaladocsPageUrl("org.scalactic.Requirements", "2.2.0")'><code>Requirements</code></a>. This trait applies macros to the task of pre-condition checking through methods named <code>require</code>, <code>requireState</code>, and <code>requireNonNull</code>. These three methods aim to improve error messages provided when a pre-condition check fails at runtime in production code. Although it is recommended practice to supply helpful error messages when doing pre-condition checks, often people don't. Instead of this:
 
 <pre>
 scala&gt; val length = 5
@@ -429,7 +428,7 @@ Although trait <code>Requirements</code> can help you debug problems that occur 
 <a name="scalacticSnapshots"></a>
 <h2>Scalactic <code>Snapshots</code></h2>
 
-<p>Scalactic also includes a new trait named <a href='@scaladocsPageUrl("org.scalactic.Snapshots")'><code>Snapshots</code></a> that was not part of ScalaUtils. <code>Snapshots</code> provides a <code>snap</code> method that takes one or more arguments and results in a <a href='@scaladocsPageUrl("org.scalactic.SnapshotSeq")'><code>SnapshotSeq</code></a>, whose <code>toString</code> lists the names and values of each argument. Its intended use case is to help you write debug and log messages that give a "snapshot")'> of program state. Here's an example:</p>
+<p>Scalactic also includes a new trait named <a href='@scaladocsPageUrl("org.scalactic.Snapshots", "2.2.0")'><code>Snapshots</code></a> that was not part of ScalaUtils. <code>Snapshots</code> provides a <code>snap</code> method that takes one or more arguments and results in a <a href='@scaladocsPageUrl("org.scalactic.SnapshotSeq", "2.2.0")'><code>SnapshotSeq</code></a>, whose <code>toString</code> lists the names and values of each argument. Its intended use case is to help you write debug and log messages that give a "snapshot")'> of program state. Here's an example:</p>
 
 <pre>
 scala&gt; import Snapshots._
@@ -506,7 +505,7 @@ org.scalatest.exceptions.TestFailedException: The partial function passed as the
 
 <p>
 However, the programmer intent in the previous code is less obvious--did they just want to ensure the pattern matched or did they forget
-to add an assertion? The new <a href='@scaladocsPageUrl("org.scalatest.Matchers@@matchingAPattern")'><code>matchPattern</code></a> syntax is designed to make this more obvious for users of <a href='@scaladocsPageUrl("org.scalatest.Matchers")'>><code>Matchers</code></a>.
+to add an assertion? The new <a href='@scaladocsPageUrl("org.scalatest.Matchers@matchingAPattern", "2.2.0")'><code>matchPattern</code></a> syntax is designed to make this more obvious for users of <a href='@scaladocsPageUrl("org.scalatest.Matchers", "2.2.0")'>><code>Matchers</code></a>.
 Here's what it looks like:
 </p>
 
@@ -555,11 +554,11 @@ scala&gt; name should matchPattern { case Name(first, _, _) =&gt;
 <a name="testRegistration"></a>
 <h2><code>TestRegistration</code> trait</h2>
 
-<p>Added trait <a href='@scaladocsPageUrl("org.scalatest.TestRegistration")'><code>TestRegistration</code></a> (and <a href='@scaladocsPageUrl("org.scalatest.fixture.TestRegistration")'><code>fixture.TestRegistration</code></a>), which offers methods <code>registerTest</code> and <code>registerIgnoredTest</code>. ScalaTests's style traits that register tests as functions--<code>FunSuite</code>, <code>FunSpec</code>, <code>FeatureSpec</code>, <code>FlatSpec</code>, <code>FreeSpec</code>, <code>PropSpec</code>, and <code>WordSpec</code>--now extend <code>TestRegistration</code>. This provides a more generic way to define tests programmatically, such as this use case from the <a href="https://github.com/typelevel/discipline/blob/master/src/main/scala/scalatest/Discipline.scala")'>>Discipline project</a>. Currently trait <code>Discipline</code> will only work with <code>FunSuite</code>. With this enhancement to ScalaTest <code>Discipline</code> can be made to work with any style in which test are functions registered at construction time.
+<p>Added trait <a href='@scaladocsPageUrl("org.scalatest.TestRegistration")'><code>TestRegistration</code></a> (and <a href='@scaladocsPageUrl("org.scalatest.fixture.TestRegistration", "2.2.0")'><code>fixture.TestRegistration</code></a>), which offers methods <code>registerTest</code> and <code>registerIgnoredTest</code>. ScalaTests's style traits that register tests as functions--<code>FunSuite</code>, <code>FunSpec</code>, <code>FeatureSpec</code>, <code>FlatSpec</code>, <code>FreeSpec</code>, <code>PropSpec</code>, and <code>WordSpec</code>--now extend <code>TestRegistration</code>. This provides a more generic way to define tests programmatically, such as this use case from the <a href="https://github.com/typelevel/discipline/blob/master/src/main/scala/scalatest/Discipline.scala")'>>Discipline project</a>. Currently trait <code>Discipline</code> will only work with <code>FunSuite</code>. With this enhancement to ScalaTest <code>Discipline</code> can be made to work with any style in which test are functions registered at construction time.
 </p>
 
 <p>
-Another use case for <code>TestRegistration</code> is to make a type error to mix traits that facilitate registration of shared tests into a style that does not support test registration. For example, the <a href="http://doc.scalatest.org/plus-play/1.0.0/#org.scalatestplus.play.AllBrowsersPerSuite"><code>AllBrowsersPerSuite</code></a> and <a href="http://doc.scalatest.org/plus-play/1.0.0/#org.scalatestplus.play.AllBrowsersPerTest"><code>AllBrowsersPerTest</code></a> traits of the <a href="/plus/play">ScalaTest + Play</a> library only work if mixed into a trait that support registration of tests as functions. When ScalaTest + Play is released against 2.2.0, <code>TestRegistration</code> will be added as a self-type to <code>AllBrowsersPerSuite</code> and <code>AllBrowsersPerTest</code> to make it a compiler error if someone attempts to mix them into a style that does not support test registration.
+Another use case for <code>TestRegistration</code> is to make a type error to mix traits that facilitate registration of shared tests into a style that does not support test registration. For example, the <a href="/scaladoc/plus-play/1.0.0/index.html#org.scalatestplus.play.AllBrowsersPerSuite"><code>AllBrowsersPerSuite</code></a> and <a href="/scaladoc/plus-play/1.0.0/index.html#org.scalatestplus.play.AllBrowsersPerTest"><code>AllBrowsersPerTest</code></a> traits of the <a href="/plus/play">ScalaTest + Play</a> library only work if mixed into a trait that support registration of tests as functions. When ScalaTest + Play is released against 2.2.0, <code>TestRegistration</code> will be added as a self-type to <code>AllBrowsersPerSuite</code> and <code>AllBrowsersPerTest</code> to make it a compiler error if someone attempts to mix them into a style that does not support test registration.
 </p>
 
 <a name="otherEnhancements"></a>
@@ -567,11 +566,11 @@ Another use case for <code>TestRegistration</code> is to make a type error to mi
 
 <ul>
 
-<li>Moved <a href='@scaladocsPageUrl("org.scalatest.selenium.Page")'><code>Page</code></a> out of <a href='@scaladocsPageUrl("org.scalatest.selenium.WebBrowser")'><code>WebBrowser</code></a> to become a sibling in package <a href='@scaladocsPageUrl("org.scalatest.selenium.package")'>>><code>org.scalatest.selenium</code></a>, to make it easier to create reusabled <code>Page</code> classes.</li>
+<li>Moved <a href='@scaladocsPageUrl("org.scalatest.selenium.Page", "2.2.0")'><code>Page</code></a> out of <a href='@scaladocsPageUrl("org.scalatest.selenium.WebBrowser", "2.2.0")'><code>WebBrowser</code></a> to become a sibling in package <a href='@scaladocsPageUrl("org.scalatest.selenium.package", "2.2.0")'>>><code>org.scalatest.selenium</code></a>, to make it easier to create reusabled <code>Page</code> classes.</li>
 
 <li>Added <code>recover</code> and <code>recoverWith</code> methods to <code>Or</code>, modeled after similar methods in <code>scala.util.Try</code>.</li>
 
-<li>Loosened type restrictions on HTML 5 input elements in the <a href='@scaladocsPageUrl("org.scalatest.selenium.WebBrowser")'><code>WebBrowser</code></a> trait's Selenium DSL to better support browsers that do not fully support the new elements. (Contributed by Matt Hughes.)</li>
+<li>Loosened type restrictions on HTML 5 input elements in the <a href='@scaladocsPageUrl("org.scalatest.selenium.WebBrowser", "2.2.0")'><code>WebBrowser</code></a> trait's Selenium DSL to better support browsers that do not fully support the new elements. (Contributed by Matt Hughes.)</li>
 
 <li>Allow multiple <code>-o</code> and <code>-e</code> parameters passed from sbt to ScalaTest's <code>Framework</code> implementation, so that you can
 have a <code>-oS</code>, for example, in your <code>testOptions</code> in the build file and override it, say, with <code>test-only ... -- -oF</code>.</li>
@@ -620,5 +619,4 @@ waits until the <code>ServerSocket</code> thread has received an event signallin
 step back in time by visiting the <a href="@routes.ReleaseNotes.v217">release notes for the previous version</a>.
 </p>
 
-</div>
 }

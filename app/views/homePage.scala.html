@@ -14,20 +14,16 @@
  * limitations under the License.
  *@
 
- @import controllers.Application._
+@import controllers.Application.latestVersion
 
 @(pagename: String)(body: => Html)
 
-@topImage = {
-
-      <div class="homePageMessage">
-        <img src="@routes.Assets.at("/public", "images/scalaTestHeading.gif")" width="700"
-             height="200" alt="ScalaTest: Simply Productive"/>
-      </div>
-<p style="align: center">
-<span style="font-size: 150%">Latest Release - <a href="@routes.ReleaseNotes.v3220">ScalaTest and Scalactic @latestVersion</a>!</span>
-</p>
+@main(pagename) {
+  <p class="slogan">Simply productive</p>
+  <h1 class="lead">
+    ScalaTest is designed to increase your team&rsquo;s productivity through simple, clear tests
+    and executable specifications that improve both code and communication.
+  </h1>
+  <p class="release">Latest release: <a href="@routes.ReleaseNotes.v3220">ScalaTest and Scalactic @latestVersion</a></p>
+  @body
 }
-
-@main(pagename, topImage){@body}
-

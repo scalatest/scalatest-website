@@ -17,7 +17,6 @@
 @import controllers.Application.scaladocsPageUrl
 
 @releaseNotesPage("ScalaTest 2.1.7 Release Notes") {
-    <div style="text-align: left">
 
         <h1>ScalaTest 2.1.7 Release Notes</h1>
 
@@ -32,7 +31,7 @@ the <code>no-specialization</code> flag and <code>DelayedInit</code> under Scala
         <h2>Changes</h2>
 
         <ul>
-<li>In <a href='@scaladocsPageUrl("org.scalatest.concurrent.AsyncAssertions")'><code>AsyncAssertions</code></a>, if a <a href='@scaladocsPageUrl("org.scalatest.concurrent.AsyncAssertions$Waiter")'>><code>Waiter</code></a> receives <em>more </em> than the expected number of dismissals, it will no longer report
+<li>In <a href='@scaladocsPageUrl("org.scalatest.concurrent.AsyncAssertions", "2.1.7")'><code>AsyncAssertions</code></a>, if a <a href='@scaladocsPageUrl("org.scalatest.concurrent.AsyncAssertions$Waiter", "2.1.7")'>><code>Waiter</code></a> receives <em>more </em> than the expected number of dismissals, it will no longer report
 this as an error: <em>i.e.</em>, receiving greater than the number of expected dismissals without any failed assertion will simply
 cause the the test to complete, not to fail. As of 2.1.7, the only way a <code>Waiter</code> will cause a test to fail is if one of the
 asynchronous assertions to which it is applied fails.</li>
@@ -58,5 +57,4 @@ post to ScalaTest users and we'll help you out.</p>
 step back in time by visiting the <a href="@routes.ReleaseNotes.v216">release notes for the previous version</a>.
         </p>
 
-    </div>
 }

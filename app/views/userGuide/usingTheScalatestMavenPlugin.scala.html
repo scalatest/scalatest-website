@@ -71,15 +71,15 @@ The ScalaTest Maven plugin contains two "mojos". The <em>test</em> mojo is for "
 Here are the configuration parameters.
 </p>
 
-<table style="border-collapse: collapse; border: 1px solid black">
+<table>
 <tr>
-<th colspan="2" class="quickref">Configuration options</th>
+<th colspan="2">Configuration options</th>
 </tr>
 
 <tr>
 <tr>
-<td class="quickref"><code>runpath</code></td>
-<td class="quickref">
+<td><code>runpath</code></td>
+<td>
 Comma separated list of additional elements to be added
 to the ScalaTest runpath. <code>project.build.outputDirectory</code> and
 <code>project.build.testOutputDirectory</code> are included by default
@@ -87,85 +87,85 @@ to the ScalaTest runpath. <code>project.build.outputDirectory</code> and
 </tr>
 
 <tr>
-<td class="quickref"><code>suites</code></td>
-<td class="quickref">Comma separated list of suites to be executed</td>
+<td><code>suites</code></td>
+<td>Comma separated list of suites to be executed</td>
 </tr>
 
 <tr>
-<td class="quickref"><code>tagsToInclude</code></td>
-<td class="quickref">Comma separated list of tags to include</td>
+<td><code>tagsToInclude</code></td>
+<td>Comma separated list of tags to include</td>
 </tr>
 
 <tr>
-<td class="quickref"><code>tagsToExclude</code></td>
-<td class="quickref">Comma separated list of tags to exclude</td>
+<td><code>tagsToExclude</code></td>
+<td>Comma separated list of tags to exclude</td>
 </tr>
 
 <tr>
-<td class="quickref"><code>config</code></td>
-<td class="quickref">Comma separated list of configuration parameters to pass to ScalaTest.
+<td><code>config</code></td>
+<td>Comma separated list of configuration parameters to pass to ScalaTest.
 The parameters must be of the format &lt;key&gt;=&lt;value&gt;: <em>e.g.</em>, <code>foo=bar,monkey=donkey</code></td>
 </tr>
 
 <tr>
-<td class="quickref"><code>parallel</code></td>
-<td class="quickref">Set to true to run suites in parallel</td>
+<td><code>parallel</code></td>
+<td>Set to true to run suites in parallel</td>
 </tr>
 
 <tr>
-    <td class="quickref"><code>suiteSorting</code></td>
-    <td class="quickref">Set to true to enable suite sorting, this only takes effect if parallel is set to true.</td>
+    <td><code>suiteSorting</code></td>
+    <td>Set to true to enable suite sorting, this only takes effect if parallel is set to true.</td>
 </tr>
 
 <tr>
-    <td class="quickref"><code>threadCount</code></td>
-    <td class="quickref">Set the thread count for parallel tests execution, this only takes effect if parallel is set to true.</td>
+    <td><code>threadCount</code></td>
+    <td>Set the thread count for parallel tests execution, this only takes effect if parallel is set to true.</td>
 </tr>
 
 <tr>
-<td class="quickref"><code>membersOnlySuites</code></td>
-<td class="quickref">Comma separated list of packages containing suites to execute</td>
+<td><code>membersOnlySuites</code></td>
+<td>Comma separated list of packages containing suites to execute</td>
 </tr>
 
 <tr>
-<td class="quickref"><code>wildcardSuites</code></td>
-<td class="quickref">Comma separated list of wildcard suite names to execute</td>
+<td><code>wildcardSuites</code></td>
+<td>Comma separated list of wildcard suite names to execute</td>
 </tr>
 
 <tr>
-<td class="quickref"><code>testNGConfigFiles</code></td>
-<td class="quickref">Comma separated list of testNG xml files to execute</td>
+<td><code>testNGConfigFiles</code></td>
+<td>Comma separated list of testNG xml files to execute</td>
 </tr>
 
 <tr>
-<td class="quickref"><code>jUnitClasses</code></td>
-<td class="quickref">Comma separated list of JUnit test class names to execute</td>
+<td><code>jUnitClasses</code></td>
+<td>Comma separated list of JUnit test class names to execute</td>
 </tr>
 
 <tr>
-<td class="quickref"><code>forkMode</code></td>
-<td class="quickref">Option to specify the forking mode. Can be "never" or "once". Surefire's "always" option, which would
+<td><code>forkMode</code></td>
+<td>Option to specify the forking mode. Can be "never" or "once". Surefire's "always" option, which would
 fork for each test-class, may be supported later.</td>
 </tr>
 
 <tr>
-<td class="quickref"><code>argLine</code></td>
-<td class="quickref">Option to specify additional JVM options to pass to the forked process.</td>
+<td><code>argLine</code></td>
+<td>Option to specify additional JVM options to pass to the forked process.</td>
 </tr>
 
 <tr>
-<td class="quickref"><code>environmentVariables</code></td>
-<td class="quickref">Additional environment variables to pass to the forked process.</td>
+<td><code>environmentVariables</code></td>
+<td>Additional environment variables to pass to the forked process.</td>
 </tr>
 
 <tr>
-<td class="quickref"><code>systemProperties</code></td>
-<td class="quickref">Additional system properties to pass to the forked process.</td>
+<td><code>systemProperties</code></td>
+<td>Additional system properties to pass to the forked process.</td>
 </tr>
 
 <tr>
-<td class="quickref"><code>debugForkedProcess</code></td>
-<td class="quickref">
+<td><code>debugForkedProcess</code></td>
+<td>
 Option to specify whether the forked process should wait at startup for a remote debugger to attach.
 If set to <code>true</code>, the forked process will suspend at startup and wait for a remote
 debugger to attach to the configured port.
@@ -173,59 +173,59 @@ debugger to attach to the configured port.
 </tr>
 
 <tr>
-<td class="quickref"><code>debugArgLine</code></td>
-<td class="quickref">JVM options to pass to the forked process when <code>debugForkedProcess</code> is true.
+<td><code>debugArgLine</code></td>
+<td>JVM options to pass to the forked process when <code>debugForkedProcess</code> is true.
      If set to a non-empty value, the standard debug arguments are replaced by the specified arguments.
      This allows customization of how remote debugging is done, without having to reconfigure the JVM
      options in <code>argLine</code>.</td>
 </tr>
 
 <tr>
-<td class="quickref"><code>debuggerPort</code></td>
-<td class="quickref">Port to listen on when debugging the forked process. The default value is 5005.</td> 
+<td><code>debuggerPort</code></td>
+<td>Port to listen on when debugging the forked process. The default value is 5005.</td> 
 </tr>
 
 <tr>
-<td class="quickref"><code>forkedProcessTimeoutInSeconds</code></td>
-<td class="quickref">Timeout in seconds to allow the forked process to run before killing it and failing the test run.
+<td><code>forkedProcessTimeoutInSeconds</code></td>
+<td>Timeout in seconds to allow the forked process to run before killing it and failing the test run.
 If set to 0, process never times out. The default value is 0.</td>
 </tr>
 
 <tr>
-<td class="quickref"><code>logForkedProcessCommand</code></td>
-<td class="quickref">Whether or not to log the command used to launch the forked process. The default value is false.</td>
+<td><code>logForkedProcessCommand</code></td>
+<td>Whether or not to log the command used to launch the forked process. The default value is false.</td>
 </tr>
 
 <tr>
-<td class="quickref"><code>reportsDirectory</code></td>
-<td class="quickref">(TestMojo only) Output directory in which ScalaTest file reports should be written to.  Passed to ScalaTest via the -f argument.</td>
+<td><code>reportsDirectory</code></td>
+<td>(TestMojo only) Output directory in which ScalaTest file reports should be written to.  Passed to ScalaTest via the -f argument.</td>
 </tr>
 
 <tr>
-<td class="quickref"><code>skipTests</code></td>
-<td class="quickref">(TestMojo only) Set to true to skip execution of tests.</td>
+<td><code>skipTests</code></td>
+<td>(TestMojo only) Set to true to skip execution of tests.</td>
 </tr>
 
 <tr>
-<td class="quickref"><code>testFailureIgnore</code></td>
-<td class="quickref">(TestMojo only) Set to true to avoid failing the build when tests fail</td>
+<td><code>testFailureIgnore</code></td>
+<td>(TestMojo only) Set to true to avoid failing the build when tests fail</td>
 </tr>
 
 <tr>
-<td class="quickref"><code>noScalaTestIgnore</code></td>
-<td class="quickref">(TestMojo only) Set to true to avoid failing the build when ScalaTest not found on classpath</td>
+<td><code>noScalaTestIgnore</code></td>
+<td>(TestMojo only) Set to true to avoid failing the build when ScalaTest not found on classpath</td>
 </tr>
 
 <tr>
-<td class="quickref"><code>filereports</code></td>
-<td class="quickref">(TestMojo only) Comma separated list of filereporters. A filereporter consists of an optional
+<td><code>filereports</code></td>
+<td>(TestMojo only) Comma separated list of filereporters. A filereporter consists of an optional
 configuration and a mandatory filename, separated by whitespace: <em>e.g.</em>, <code>all.txt,XE ignored_and_pending.txt</code>
 For more info on configuring reporters, see the scalatest documentation.</td>
 </tr>
 
 <tr>
-<td class="quickref"><code>reporters</code></td>
-<td class="quickref">(TestMojo only) Comma separated list of reporters. A reporter consist of an optional configuration
+<td><code>reporters</code></td>
+<td>(TestMojo only) Comma separated list of reporters. A reporter consist of an optional configuration
 and a mandatory reporter classname, separated by whitespace. The reporter classname
 must be the fully qualified name of a class extending <code>org.scalatest.Reporter</code>:
 <em>e.g.</em>, <code>C my.SuccessReporter,my.EverythingReporter</code>
@@ -233,39 +233,39 @@ For more info on configuring reporters, see the ScalaTest documentation.</td>
 </tr>
 
 <tr>
-<td class="quickref"><code>junitxml</code></td>
-<td class="quickref">(TestMojo only) Comma separated list of junitxml. A junitxml consists of 
+<td><code>junitxml</code></td>
+<td>(TestMojo only) Comma separated list of junitxml. A junitxml consists of 
 a mandatory directory for the xml files.
 For more info on configuring reporters, see the scalatest documentation.</td>
 </tr>
 
 <tr>
-<td class="quickref"><code>stdout</code></td>
-<td class="quickref">(TestMojo only) Configuration for logging to stdout. (This logger is always enabled)
+<td><code>stdout</code></td>
+<td>(TestMojo only) Configuration for logging to stdout. (This logger is always enabled)
 For more info on configuring reporters, see the scalatest documentation.</td>
 </tr>
 
 <tr>
-<td class="quickref"><code>stderr</code></td>
-<td class="quickref">(TestMojo only) Configuration for logging to stderr. It is disabled by default, but will be enabled
+<td><code>stderr</code></td>
+<td>(TestMojo only) Configuration for logging to stderr. It is disabled by default, but will be enabled
 when configured. Empty configuration just means enable.
 For more info on configuring reporters, see the scalatest documentation.</td>
 </tr>
 
 <tr>
-<td class="quickref"><code>reportingOutputDirectory</code></td>
-<td class="quickref">(ReporterMojo only) Directory where reports will go.</td>
+<td><code>reportingOutputDirectory</code></td>
+<td>(ReporterMojo only) Directory where reports will go.</td>
 </tr>
 
 <tr>
-<td class="quickref"><code>fileReporterOptions</code></td>
-<td class="quickref">(ReporterMojo only) Consists of an optional configuration parameters for the file reporter.
+<td><code>fileReporterOptions</code></td>
+<td>(ReporterMojo only) Consists of an optional configuration parameters for the file reporter.
 For more info on configuring reporters, see the ScalaTest documentation.</td>
 </tr>
 
 <tr>
-<td class="quickref"><code>spanScaleFactor</code></td>
-<td class="quickref">Optional span scale factor, if not specified it will be 1.0.</td>
+<td><code>spanScaleFactor</code></td>
+<td>Optional span scale factor, if not specified it will be 1.0.</td>
 </tr>
 
 </table>

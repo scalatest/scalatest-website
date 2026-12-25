@@ -18,7 +18,6 @@
 @import controllers.Application.milestoneScaladoc
 
 @combinedReleaseNotesPage("Scalactic/ScalaTest 3.2.13 Release Notes") {
-<div style="text-align: left">
 
     <h1>ScalaTest/Scalactic 3.2.13 Release Notes</h1>
 
@@ -29,34 +28,24 @@
 
     <p>
         For information on how to include ScalaTest in your project, see the <a href="/install">install page</a>.
-        For information on how to use <a href="http://www.scalactic.org/">Scalactic</a> in your production code,
-        see its <a href="http://www.scalactic.org/install">install page</a>.
+        For information on how to use <a href="https://www.scalactic.org/">Scalactic</a> in your production code,
+        see its <a href="https://www.scalactic.org/install">install page</a>.
     </p>
 
-    <br/>
-
-    <!-- ====================================== SCALA TEST ==================================================== -->
-
-    <hr style="height:3px;border:none;color:#333;background-color:#333;" /> <!-- ############################################### -->
-
-    <div align="center" style="padding-top:0.8rem">
-        <h1>ScalaTest</h1>
-    </div>
-
-    <hr></hr>
+    <h2>ScalaTest</h2>
 
     <p>
         ScalaTest 3.2.13 is a minor release of ScalaTest that makes bug fixes, few enhancements, and supports Scala.js 1.8.x, Scala.native 0.4.5 and Scala 3.1.x.
     </p>
 
     <a name="scalatest_bugfixes"></a>
-    <h2>Bug Fixes</h2>
+    <h3>Bug Fixes</h3>
     <p>Fixed missing original error message in the error message raised by 'should compile' matcher in Scala 3, also made it to use different message for parse and type error. (<a href="https://github.com/scalatest/scalatest/pull/2125">PR #2125</a>)</p>
     <p>Bug fix in HtmlReporter to throw ClassNotFoundException correctly. (<a href="https://github.com/scalatest/scalatest/pull/2138">PR #2138</a>)</p>
     <p>Change ConfigMapWrapperSuite to use wrapped suite's name and ID. (<a href="https://github.com/scalatest/scalatest/pull/2142">PR #2142</a>)</p>
 
     <a name="scalatest_improvements"></a>
-    <h2>Improvements</h2>
+    <h3>Improvements</h3>
     <p>WordSpec Error Message Enhancement: Propogate cause of TestFailedException and TestCanceledException in registerBranch and registerShorthandBranch function when the cause of NotAllowedException or DuplicateTestNameException. (<a href="https://github.com/scalatest/scalatest/pull/2132">PR #2132</a>)</p>
     <p>Updated to use Scala 3.1.3. (<a href="https://github.com/scalatest/scalatest/pull/2135">PR #2135</a>)</p>
     <p>Scala 3: Use open class for concrete classes for style classes. (<a href="https://github.com/scalatest/scalatest/pull/2146">PR #2146</a>)</p>
@@ -64,40 +53,25 @@
     <p>Updated to use scala-native 0.4.5. (<a href="https://github.com/scalatest/scalatest/pull/2149">PR #2149</a>)</p>
 
     <a name="scalatest_deprecations"></a>
-    <h2>Deprecations</h2>
+    <h3>Deprecations</h3>
     <p>ScalaTest 3.2.13 contains no new deprecations.</p>
 
-    <br/>
-
-    <!-- ====================================== SCALACTIC ==================================================== -->
-
-    <hr style="height:3px;border:none;color:#333;background-color:#333;" /> <!-- ############################################### -->
-
-    <div align="center" style="padding-top:0.8rem">
-        <h1>Scalactic</h1>
-    </div>
-
-    <hr></hr>
+    <h2>Scalactic</h2>
 
     <a name="scalactic_bugfixes"></a>
-    <h2>Bug Fixes</h2>
+    <h3>Bug Fixes</h3>
     <p>Scalactic 3.2.13 contains no bug fixes.</p>
 
     <a name="scalactic_improvements"></a>
-    <h2>Improvements</h2>
+    <h3>Improvements</h3>
     <p>Added a more general approach to detect cyclic objects when traversing nested collections in Prettifier. (<a href="https://github.com/scalatest/scalatest/pull/2131">PR #2131</a>)</p>
     <p>Added truncateAt function to Prettifier companion to allow creation of default prettifier that will truncate collection at certain size before prettifying. (<a href="https://github.com/scalatest/scalatest/pull/2131">PR #2131</a>)</p>
     <p>Do away with GenTraversable and GenMap in Prettifier. (<a href="https://github.com/scalatest/scalatest/pull/2134">PR #2134</a>)</p>
     <p>Updated to use scala-native 0.4.5. (<a href="https://github.com/scalatest/scalatest/pull/2149">PR #2149</a>)</p>
 
     <a name="scalactic_deprecations"></a>
-    <h2>Deprecations</h2>
+    <h3>Deprecations</h3>
     <p>Scalactic 3.2.13 contains no new deprecations.</p>
-
-    <br/>
-
-    <hr style="height:3px;border:none;color:#333;background-color:#333;" />
-    <br/>
 
     <h2>ScalaTest/Scalactic Contributors</h2>
 
@@ -115,12 +89,11 @@
 
     <!-- ====================================== NOTES ==================================================== -->
 
-    <hr style="height:3px;border:none;color:#333;background-color:#333;" /> <!-- ############################################### -->
+    <hr /> <!-- ############################################### -->
 
     <p>
         Visit <a href="@routes.ReleaseNotes.releaseNotesIndex()">ScalaTest Release Notes</a> for links to the release notes of all previous versions, or
         step back in time by visiting the <a href="@routes.ReleaseNotes.v3212">release notes for the previous version</a>.
     </p>
 
-</div>
 }

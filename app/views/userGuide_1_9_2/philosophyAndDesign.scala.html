@@ -17,7 +17,6 @@
 @import controllers.Application.latestScaladocFor192
 
 @userGuidePage("Philosophy and design") {
-<div style="text-align: left">
 
 <h1>The Philosophy and design of ScalaTest</h1>
 
@@ -102,60 +101,60 @@ The <code>run</code> method is one of many <em>lifecycle methods</em> in trait <
 default way to run a suite of tests and serve as extension points for customization. 
 </p>
 
-<table style="border-collapse: collapse; border: 1px solid black">
+<table>
 <tr>
-<th class="quickref">Lifcycle method</th>
-<th class="quickref">Responsibility</th>
+<th>Lifcycle method</th>
+<th>Responsibility</th>
 </tr>
 
 <tr>
-<td class="quickref"><code>run</code></td>
-<td class="quickref">Runs a suite of tests</td>
+<td><code>run</code></td>
+<td>Runs a suite of tests</td>
 </tr>
 
 <tr>
-<td class="quickref"><code>runNestedSuites</code></td>
-<td class="quickref">Runs suites nested inside this one</td>
+<td><code>runNestedSuites</code></td>
+<td>Runs suites nested inside this one</td>
 </tr>
 
 <tr>
-<td class="quickref"><code>runTests</code></td>
-<td class="quickref">Runs tests belonging to this suite</td>
+<td><code>runTests</code></td>
+<td>Runs tests belonging to this suite</td>
 </tr>
 
 <tr>
-<td class="quickref"><code>nestedSuites</code></td>
-<td class="quickref">Returns a list of this suite's nested suites</td>
+<td><code>nestedSuites</code></td>
+<td>Returns a list of this suite's nested suites</td>
 </tr>
 
 <tr>
-<td class="quickref"><code>testNames</code></td>
-<td class="quickref">Returns a list of names of this suite's tests</td>
+<td><code>testNames</code></td>
+<td>Returns a list of names of this suite's tests</td>
 </tr>
 
 <tr>
-<td class="quickref"><code>tags</code></td>
-<td class="quickref">Returns a data structure defining how tests have been tagged</td>
+<td><code>tags</code></td>
+<td>Returns a data structure defining how tests have been tagged</td>
 </tr>
 
 <tr>
-<td class="quickref"><code>runTest</code></td>
-<td class="quickref">Runs one named test</td>
+<td><code>runTest</code></td>
+<td>Runs one named test</td>
 </tr>
 
 <tr>
-<td class="quickref"><code>withFixture</code></td>
-<td class="quickref">Runs the passed test function</td>
+<td><code>withFixture</code></td>
+<td>Runs the passed test function</td>
 </tr>
 
 <tr>
-<td class="quickref"><code>suiteName</code></td>
-<td class="quickref">Returns a user-friendly name for this suite</td>
+<td><code>suiteName</code></td>
+<td>Returns a user-friendly name for this suite</td>
 </tr>
 
 <tr>
-<td class="quickref"><code>expectedTestCount</code></td>
-<td class="quickref">Returns the number of tests expected to run when this suite's <code>run</code> method is invoked</td>
+<td><code>expectedTestCount</code></td>
+<td>Returns the number of tests expected to run when this suite's <code>run</code> method is invoked</td>
 </tr>
 
 </table>
@@ -275,5 +274,4 @@ The upshot is that ScalaTest is designed to facilitate productivity of teams by 
 Next, find out about <a href="@routes.UserGuide192.selectingAStyle().url">Selecting a style</a>.
 </p>
 
-</div>
 }

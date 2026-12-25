@@ -19,7 +19,6 @@
 @import controllers.Application.latestVersion
 
 @combinedReleaseNotesPage("Scalactic/ScalaTest 3.0.0 Release Notes") {
-<div style="text-align: left">
 
 <h1>ScalaTest/Scalactic 3.0.0 Release Notes</h1>
 
@@ -32,7 +31,7 @@ and clear, it's fully documented, and because of very thorough testing, it &ldqu
 
 <p>
 For information on how to include ScalaTest in your project, see the <a href="/install">Install page</a>.
-For information on how to use <a href="http://www.scalactic.org/">Scalactic</a> in your production code, see its <a href="http://www.scalactic.org/download">Install page</a>.
+For information on how to use <a href="https://www.scalactic.org/">Scalactic</a> in your production code, see its <a href="https://www.scalactic.org/download">Install page</a>.
 </p>
 
 <a name="highlights"></a>
@@ -114,12 +113,12 @@ will be very stable.</li>
 <li>Changed the result type of <code>org.scalatest</code> styles from <code>Unit</code> to <code>Any</code> so that users who
 compile with <code>-Ywarn-value-discard</code> will not get warnings for tests that end in an assertion or matcher expression,
 which no longer has a <code>Unit</code> result type.</li>
-<li>Added "async" testing styles&#8212;<a href='@scaladocsPageUrl("org.scalatest.AsyncFunSuite")'><code>AsyncFunSuite</code></a>,
-<a href='@scaladocsPageUrl("org.scalatest.AsyncFunSpec")'><code>AsyncFunSpec</code></a>,
-<a href='@scaladocsPageUrl("org.scalatest.AsyncFlatSpec")'><code>AsyncFlatSpec</code></a>,
-<a href='@scaladocsPageUrl("org.scalatest.AsyncFreeSpec")'><code>AsyncFreeSpec</code></a>,
-<a href='@scaladocsPageUrl("org.scalatest.AsyncWordSpec")'><code>AsyncWordspec</code></a>, and
-<a href='@scaladocsPageUrl("org.scalatest.AsyncFeatureSpec")'><code>AsyncFeatureSpec</code></a>&#8212;in which
+<li>Added "async" testing styles&#8212;<a href='@scaladocsPageUrl("org.scalatest.AsyncFunSuite", "3.0.0")'><code>AsyncFunSuite</code></a>,
+<a href='@scaladocsPageUrl("org.scalatest.AsyncFunSpec", "3.0.0")'><code>AsyncFunSpec</code></a>,
+<a href='@scaladocsPageUrl("org.scalatest.AsyncFlatSpec", "3.0.0")'><code>AsyncFlatSpec</code></a>,
+<a href='@scaladocsPageUrl("org.scalatest.AsyncFreeSpec", "3.0.0")'><code>AsyncFreeSpec</code></a>,
+<a href='@scaladocsPageUrl("org.scalatest.AsyncWordSpec", "3.0.0")'><code>AsyncWordspec</code></a>, and
+<a href='@scaladocsPageUrl("org.scalatest.AsyncFeatureSpec", "3.0.0")'><code>AsyncFeatureSpec</code></a>&#8212;in which
 the result type of tests is <code>Future[Assertion]</code>.  All asynchronous style traits mixed in <a href='@scaladocsPageUrl("org.scalatest.RecoverMethods")'><code>RecoverMethods</code></a>
 that contains <code>recoverToExceptionIf</code> for asynchronous use case for <code>intercept</code> and <code>recoverToSucceededIf</code> for asynchronous use case for <code>assertThrows</code>.
 </li>
@@ -127,18 +126,18 @@ that contains <code>recoverToExceptionIf</code> for asynchronous use case for <c
 least one row of the table satisfies the assertion block. <code>forEvery</code> requires that all rows of the table satisfy the assertion
 block, like <code>forAll</code>, but reports information about all rows that fail the assertion block (where <code>forAll</code>
 just reports the first row that fails and short circuits).</li>
-<li>Enhanced ScalaTest <a href='@scaladocsPageUrl("org.scalatest.Matchers")'><code>Matchers</code></a> with <code>oneElementOf</code>, <code>noElementsOf</code>, <code>atLeastOneElementOf</code>, <code>atMostOneElementOf</code>, <code>allElementsOf</code>, <code>inOrderElementsOf</code> syntax, all of which must follow <code>contain</code>.</li>
-<li>Modified ScalaTest's <a href='@scaladocsPageUrl("org.scalatest.BeforeAndAfterEach")'><code>BeforeAndAfterEach</code></a> and <a href='@scaladocsPageUrl("#org.scalatest.BeforeAndAfter")')'><code>BeforeAndAfter</code></a> so that it will interact properly and
+<li>Enhanced ScalaTest <a href='@scaladocsPageUrl("org.scalatest.Matchers", "3.0.0")'><code>Matchers</code></a> with <code>oneElementOf</code>, <code>noElementsOf</code>, <code>atLeastOneElementOf</code>, <code>atMostOneElementOf</code>, <code>allElementsOf</code>, <code>inOrderElementsOf</code> syntax, all of which must follow <code>contain</code>.</li>
+<li>Modified ScalaTest's <a href='@scaladocsPageUrl("org.scalatest.BeforeAndAfterEach")'><code>BeforeAndAfterEach</code></a> and <a href='@scaladocsPageUrl("org.scalatest.BeforeAndAfter")'><code>BeforeAndAfter</code></a> so that it will interact properly and
 consistently when mixed in either before and after <a href='@scaladocsPageUrl("org.scalatest.OneInstancePerTest")'><code>OneInstancePerTest</code></a>.</li><!--scaladoc this behavior-->
 <li>In 2.x releases of ScalaTest, the ScalaTest JAR file included a copy of the Scalactic library, which ScalaTest uses.
 In 3.0.0 the ScalaTest JAR file contains only ScalaTest, and has a required dependency on Scalactic. 3.0.0 includes
 a new artifact, scalatest-app, which includes both ScalaTest and Scalactic. The purpose of scalatest-app is to suppose ScalaTest
 being run as an application, such as on the <a href="/quick_start">Quick Start</a> page.</li>
-<li>Added implicit parameters of type <a href='@scalacticScaladocsPageUrl("org.scalactic.Prettifier")'><code>Prettifier</code></a> to <a href='@scaladocsPageUrl("org.scalatest.Assertions")'><code>Assertions</code></a>, <a href='@scaladocsPageUrl("org.scalatest.Matchers")')'><code>Matchers</code></a>, and other classes that produce error messages. This makes it easy to customize the string representation of a type in an error message, for example, to reduce the size of string representations of large collections.</li>
+<li>Added implicit parameters of type <a href='@scalacticScaladocsPageUrl("org.scalactic.Prettifier")'><code>Prettifier</code></a> to <a href='@scaladocsPageUrl("org.scalatest.Assertions")'><code>Assertions</code></a>, <a href='@scaladocsPageUrl("org.scalatest.Matchers", "3.0.0")')'><code>Matchers</code></a>, and other classes that produce error messages. This makes it easy to customize the string representation of a type in an error message, for example, to reduce the size of string representations of large collections.</li>
 <li>Added implicit parameters of type <a href='@scalacticScaladocsPageUrl("org.scalactic.source.Position")'><code>source.Position</code></a> to
-<a href='@scaladocsPageUrl("org.scalatest.Assertions")'><code>Assertions</code></a>, <a href='@scaladocsPageUrl("org.scalatest.Matchers")'><code>Matchers</code></a>, and other classes that produce error messages. This allowed us to replace the JVM-specific technique we used previously to determine the file name and line number of the offending line of test code prior to 3.0, which involved inspecting the stack. This technique did not work at all when running Scala.js tests on Node.js or Phantom.js, and allows us on the JVM to access an additional piece of information that wasn't available when inspecting the stack: the full path to the source file. The full path was desired for Ensime and will eventually make it out to the reporters (we didn't have time to get it to the reporters in 3.0.0). This also makes it very simple for users to define custom assertions and get the right stack depth (really, the right filename and line number). We've wanted to solve that problem for a very long time, and users have occasionally requested it. For example, it was requested for the scalaz-scalatest library that created custom ScalaTest assertions for Scalaz.</li>
+<a href='@scaladocsPageUrl("org.scalatest.Assertions")'><code>Assertions</code></a>, <a href='@scaladocsPageUrl("org.scalatest.Matchers", "3.0.0")'><code>Matchers</code></a>, and other classes that produce error messages. This allowed us to replace the JVM-specific technique we used previously to determine the file name and line number of the offending line of test code prior to 3.0, which involved inspecting the stack. This technique did not work at all when running Scala.js tests on Node.js or Phantom.js, and allows us on the JVM to access an additional piece of information that wasn't available when inspecting the stack: the full path to the source file. The full path was desired for Ensime and will eventually make it out to the reporters (we didn't have time to get it to the reporters in 3.0.0). This also makes it very simple for users to define custom assertions and get the right stack depth (really, the right filename and line number). We've wanted to solve that problem for a very long time, and users have occasionally requested it. For example, it was requested for the scalaz-scalatest library that created custom ScalaTest assertions for Scalaz.</li>
 <li>Added optional string <code>failedCodeFilePathname</code> field to <code>StackDepth</code>, which is mixed into "stack depth exceptions." Changed
-all stack depth exceptions (subclasses of <a href='@scaladocsPageUrl("org.scalatest.exceptions.StackDepthException")'><code>StackDepthException</code></a> and <a href='@scaladocsPageUrl("org.scalatest.junit.JUnitTestFailedError")'><code>JUnitTestFailedError</code></a>) so that the constructor takes
+all stack depth exceptions (subclasses of <a href='@scaladocsPageUrl("org.scalatest.exceptions.StackDepthException")'><code>StackDepthException</code></a> and <a href='@scaladocsPageUrl("org.scalatest.junit.JUnitTestFailedError", "3.0.0")'><code>JUnitTestFailedError</code></a>) so that the constructor takes
 either a <code>Position</code> or a stack depth function: <code>Either[Position, StackDepthException =&gt; Int]</code>. In most situations a
 <code>Position</code> will now be available, and it will be passed to the constructor. But in some situations a <code>Position</code> cannot
 be used and the old approach of using a stack depth function to find the failing line of source code will still be used.
@@ -148,7 +147,7 @@ that is provided by <code>Position</code> to be passed to reporters.</li>
 <li>Added a V option to string reporters (e.g., -oV) in Runner and ScalaTest's sbt Framework implementation that causes the string reporters to print
 the full path name to the source file containing the failing line of code instead of just the simple file name. This makes it easier for
 ENSIME to allow text editors (such as Emacs, Vim, or Sublime) to click and hop to the failing line of code.</li>
-<li>Ensured that <a href='@scaladocsPageUrl("org.scalatest.Outcome")'><code>Outcome</code></a>, <a href='@scaladocsPageUrl("org.scalatest.concurrent.PatienceConfiguration$$PatienceConfigParam")'><code>PatienceConfigParam</code></a>, <a href='@scaladocsPageUrl("org.scalatest.events.Event")'><code>Event</code></a>, <a href='@scaladocsPageUrl("org.scalatest.events.Formatter")'><code>Formatter</code></a>, <a href='@scaladocsPageUrl("org.scalatest.events.Location")'><code>Location</code></a>, <a href='@scaladocsPageUrl("org.scalatest.prop.Configuration$PropertyCheckConfigParam")'><code>PropertyCheckConfigParam</code></a>, <a href='@scaladocsPageUrl("org.scalatest.selenium.WebBrowser$Query")'><code>Query</code></a>, and <a href='@scaladocsPageUrl("org.scalatest.time.Units")'>>>>>>><code>Units</code></a> extended both <code>Product</code> and <code>Serializable</code> to improve type inference.</li>
+<li>Ensured that <a href='@scaladocsPageUrl("org.scalatest.Outcome")'><code>Outcome</code></a>, <a href='@scaladocsPageUrl("org.scalatest.concurrent.PatienceConfiguration$$PatienceConfigParam")'><code>PatienceConfigParam</code></a>, <a href='@scaladocsPageUrl("org.scalatest.events.Event")'><code>Event</code></a>, <a href='@scaladocsPageUrl("org.scalatest.events.Formatter")'><code>Formatter</code></a>, <a href='@scaladocsPageUrl("org.scalatest.events.Location")'><code>Location</code></a>, <a href='@scaladocsPageUrl("org.scalatest.prop.Configuration$PropertyCheckConfigParam")'><code>PropertyCheckConfigParam</code></a>, <a href='@scaladocsPageUrl("org.scalatest.selenium.WebBrowser$Query", "3.0.0")'><code>Query</code></a>, and <a href='@scaladocsPageUrl("org.scalatest.time.Units")'>>>>>>><code>Units</code></a> extended both <code>Product</code> and <code>Serializable</code> to improve type inference.</li>
 </ul>
 
 <a name="breakingChanges"></a>
@@ -165,7 +164,7 @@ when extending <a href='@scalacticScaladocsPageUrl("org.scalactic.Or")'><code>Or
 <code>Any</code> to <code>String</code>). It is unlikely anyone was actually using <code>Prettifier</code> as a <code>Function1</code>,
 but if so, that will no longer compile and you'll need to convert it to <code>Any =&gt; String</code> explicitly.)
 Furthermore, since <code>Prettifier</code> was now being used as an implicit itself, we changed <a href='@scalacticScaladocsPageUrl("org.scalactic.PrettyMethods")'><code>PrettyMethods</code></a> to 
-require an implicit <code>Prettifier</code> instead of a <a href="http://doc.scalatest.org/2.2.6/index.html#org.scalactic.PrettyMethods$PrettifierConfig"><code>PrettifierConfig</code></a>. Thus if you defined an overridden implicit <code>PrettifierConfig</code>, that will no longer compile, and you'll need to replace
+require an implicit <code>Prettifier</code> instead of a <a href="/scaladoc/2.2.6/index.html#org.scalactic.PrettyMethods$PrettifierConfig"><code>PrettifierConfig</code></a>. Thus if you defined an overridden implicit <code>PrettifierConfig</code>, that will no longer compile, and you'll need to replace
 it with an implicit <code>Prettifier</code> instead. For a quick fix, we left the old <code>PrettyMethods</code> behavior in
 under the name <code>DeprecatedPrettyMethods</code>. If you just change <code>PrettyMethods</code> to <a href='@scalacticScaladocsPageUrl("org.scalactic.DeprecatedPrettyMethods")'><code>DeprecatedPrettyMethods</code></a>,
 that will get your <code>PrettifierConfig</code> code compiling and working again, but you'll receive a deprecation warning until you
@@ -174,8 +173,8 @@ replace the <code>PrettifierConfig</code> with <code>Prettifier</code>, and <cod
 
 <p>
 3) In ScalaTest, one potentially breaking change is in <a href='@scaladocsPageUrl("org.scalatest.concurrent.TimeLimitedTests")'><code>TimeLimitedTests</code></a>, which now uses an implicit <a href='@scaladocsPageUrl("org.scalatest.concurrent.Signaler")'><code>Signaler</code></a> instead
-of an implicit <a href='@scaladocsPageUrl("org.scalatest.concurrent.Interruptor")'><code>Interruptor</code></a>. Whereas the default <code>Interruptor</code> in <code>TimeLimitedTests</code> prior to 3.0 was
-a <a href='@scaladocsPageUrl("org.scalatest.concurrent.ThreadInterruptor$")'><code>ThreadInterruptor</code></a>, the default signaler is <a href='@scaladocsPageUrl("org.scalatest.concurrent.DoNotSignal$")'><code>DoNotSignal</code></a>. This default makes more sense with the advent of
+of an implicit <a href='@scaladocsPageUrl("org.scalatest.concurrent.Interruptor", "3.0.0")'><code>Interruptor</code></a>. Whereas the default <code>Interruptor</code> in <code>TimeLimitedTests</code> prior to 3.0 was
+a <a href='@scaladocsPageUrl("org.scalatest.concurrent.ThreadInterruptor$", "3.0.0")'><code>ThreadInterruptor</code></a>, the default signaler is <a href='@scaladocsPageUrl("org.scalatest.concurrent.DoNotSignal$")'><code>DoNotSignal</code></a>. This default makes more sense with the advent of
 ScalaTest 3.0's support for Scala.js and async testing styles. If you were relying on the default behavior of interrupting a thread on
 the JVM in ScalaTest 2.2.x, you'll need to define an implicit <code>val</code> referring to a <a href='@scaladocsPageUrl("org.scalatest.concurrent.ThreadSignaler$")'><code>ThreadSignaler</code></a>. If you had alreday overriden
 the default <code>Interuptor</code> (referenced from <code>defaultInterruptor</code>) you'll need to define a corresponding <code>Signaler</code> instead
@@ -277,7 +276,7 @@ should appear explicitly in user code only very rarely if at all, as normally it
 <li>
 Added an already deprecated implicit conversion to the <a href='@scaladocsPageUrl("org.scalatest.Filter$")'><code>Filter</code> companion object</a> because the inheritance relationship between <a href='@scaladocsPageUrl("org.scalatest.Filter")'><code>Filter</code></a> and <code>Function2[Set[String], Map[String, Set[String]], List[(String, Boolean)]]</code> was removed.
 </li>
-<li>Deprecated <a href='@scaladocsPageUrl("org.scalatest.prop.Configuration$PropertyCheckConfig")'><code>PropertyCheckConfig</code></a> in
+<li>Deprecated <a href='@scaladocsPageUrl("org.scalatest.prop.Configuration$PropertyCheckConfig", "3.0.0")'><code>PropertyCheckConfig</code></a> in
 favor of <a href='@scaladocsPageUrl("org.scalatest.prop.Configuration$PropertyCheckConfiguration")'><code>PropertyCheckConfiguration</code></a> in 
 object <a href='@scaladocsPageUrl("org.scalatest.prop.Configuration")'><code>org.scalatest.prop.Configuration</code></a>. The new class uses <code>org.scalactic.anyvals</code> and instead of an absolute
 <code>maxDiscarded</code> value, calculates that value by multiplying a <code>maxDiscardFactor</code> by the <code>minSuccessful</code> value.
@@ -294,41 +293,41 @@ Also we changed the defaults of the scalacheck config.
 <h2>Expired deprecations</h2>
 
 <ul>
-<li>Removed the <code>before</code>/<code>afterEach(TestData)</code> methods in <a href="http://doc.scalatest.org/2.2.6/#org.scalatest.BeforeAndAfterEach"><code>BeforeAndAfterEach</code></a> (deprecated in ScalaTest 2.0) in favor of <a href="http://doc.scalatest.org/2.2.6/#org.scalatest.BeforeAndAfterEachTestData"><code>BeforeAndAfterEachTestData</code></a>.</li>
-<li>Removed <code>org.scalatest.FailureOf</code> (deprecated in ScalaTest 2.0) in favor of <a href="http://doc.scalatest.org/2.2.6/#org.scalatest.OutcomeOf"><code>OutcomeOf</code></a>.</li>
-<li>Removed <code>expect</code> and <code>expectResult</code> (deprecated in ScalaTest 2.0) in <a href="http://doc.scalatest.org/2.2.6/#org.scalatest.Assertions"><code>Assertions</code></a> in favor of <code>assertResult</code>.</li>
-<li>Removed the support for using <a href="http://doc.scalatest.org/2.2.6/#org.scalatest.Suite"><code>Suite</code></a> as a style trait (deprecated in ScalaTest 2.0) in favor of <a href="http://doc.scalatest.org/2.2.6/#org.scalatest.Spec"><code>Spec</code></a> (which itself was deprecated in 3.0.0
+<li>Removed the <code>before</code>/<code>afterEach(TestData)</code> methods in <a href="/scaladoc/2.2.6/index.html#org.scalatest.BeforeAndAfterEach"><code>BeforeAndAfterEach</code></a> (deprecated in ScalaTest 2.0) in favor of <a href="/scaladoc/2.2.6/index.html#org.scalatest.BeforeAndAfterEachTestData"><code>BeforeAndAfterEachTestData</code></a>.</li>
+<li>Removed <code>org.scalatest.FailureOf</code> (deprecated in ScalaTest 2.0) in favor of <a href="/scaladoc/2.2.6/index.html#org.scalatest.OutcomeOf"><code>OutcomeOf</code></a>.</li>
+<li>Removed <code>expect</code> and <code>expectResult</code> (deprecated in ScalaTest 2.0) in <a href="/scaladoc/2.2.6/index.html#org.scalatest.Assertions"><code>Assertions</code></a> in favor of <code>assertResult</code>.</li>
+<li>Removed the support for using <a href="/scaladoc/2.2.6/index.html#org.scalatest.Suite"><code>Suite</code></a> as a style trait (deprecated in ScalaTest 2.0) in favor of <a href="/scaladoc/2.2.6/index.html#org.scalatest.Spec"><code>Spec</code></a> (which itself was deprecated in 3.0.0
 and renamed <a href='@scaladocsPageUrl("org.scalatest.refspec.RefSpec")'><code>org.scalatest.refspec.RefSpec</code></a>.)</li>
 <li>
 Removed the <code>assert</code> and <code>assume</code> methods whose <code>===</code> and <code>!==</code>
 operator return <code>Option[String]</code> (deprecated in ScalaTest 2.0) in favor of <code>assert</code> and <code>assume</code> macros that return <code>Boolean</code>.
 </li>
-<li>Removed the <code>plusOrMinus</code> (deprecated in ScalaTest 2.0) operator used with <a href="http://doc.scalatest.org/2.2.6/#org.scalatest.Matchers"><code>Matchers</code></a> in
+<li>Removed the <code>plusOrMinus</code> (deprecated in ScalaTest 2.0) operator used with <a href="/scaladoc/2.2.6/index.html#org.scalatest.Matchers"><code>Matchers</code></a> in
 favor of the <code>+-</code> symbol.</li>
 <li>
-Removed <a href="http://doc.scalatest.org/2.2.6/#org.scalatest.matchers.ShouldMatchers"><code>ShouldMatchers</code></a> (deprecated in ScalaTest 2.0)
-and <a href="http://doc.scalatest.org/2.2.6/#org.scalatest.matchers.MustMatchers"><code>MustMatchers</code></a> (deprecated in ScalaTest 1.9.2), both members of package
-<code>org.scalatest.matchers</code>, in favor of <a href="http://doc.scalatest.org/2.2.6/#org.scalatest.Matchers"><code>Matchers</code></a>,
-and <a href="http://doc.scalatest.org/2.2.6/#org.scalatest.MustMatchers"><code>MustMatchers</code></a>,
+Removed <a href="/scaladoc/2.2.6/index.html#org.scalatest.matchers.ShouldMatchers"><code>ShouldMatchers</code></a> (deprecated in ScalaTest 2.0)
+and <a href="/scaladoc/2.2.6/index.html#org.scalatest.matchers.MustMatchers"><code>MustMatchers</code></a> (deprecated in ScalaTest 1.9.2), both members of package
+<code>org.scalatest.matchers</code>, in favor of <a href="/scaladoc/2.2.6/index.html#org.scalatest.Matchers"><code>Matchers</code></a>,
+and <a href="/scaladoc/2.2.6/index.html#org.scalatest.MustMatchers"><code>MustMatchers</code></a>,
 which resides in package <code>org.scalatest</code>.
 </li>
 <li>
 Removed the <code>beforeAll</code> and <code>afterAll</code> methods of trait
-<a href="http://doc.scalatest.org/2.2.6/#org.scalatest.BeforeAndAfterAll"><code>BeforeAndAfterAll</code></a> that take a config map (deprecated in ScalaTest 2.0)
-in favor of <a href="http://doc.scalatest.org/2.2.6/#org.scalatest.BeforeAndAfterAllConfigMap"><code>BeforeAndAfterAllConfigMap</code></a>.
+<a href="/scaladoc/2.2.6/index.html#org.scalatest.BeforeAndAfterAll"><code>BeforeAndAfterAll</code></a> that take a config map (deprecated in ScalaTest 2.0)
+in favor of <a href="/scaladoc/2.2.6/index.html#org.scalatest.BeforeAndAfterAllConfigMap"><code>BeforeAndAfterAllConfigMap</code></a>.
 </li>
 <li>Removed <code>given</code>/<code>when</code>/<code>then</code>/<code>and</code> methods of trait
-<a href="http://doc.scalatest.org/2.2.6/#org.scalatest.GivenWhenThen"><code>GivenWhenThen</code></a> (deprecated in ScalaTest 2.0) in favor of capitalized forms,
+<a href="/scaladoc/2.2.6/index.html#org.scalatest.GivenWhenThen"><code>GivenWhenThen</code></a> (deprecated in ScalaTest 2.0) in favor of capitalized forms,
 <code>Given</code>/<code>When</code>/<code>Then</code>/<code>And</code>, because <code>then</code> was deprecated as an identifier in Scala 2.10.
 </li>
-<li>Removed the two original <code>apply</code> methods on <a href="http://doc.scalatest.org/2.2.6/#org.scalatest.Filter"><code>Filter</code></a> (deprecated in ScalaTest 2.0), in favor of
+<li>Removed the two original <code>apply</code> methods on <a href="/scaladoc/2.2.6/index.html#org.scalatest.Filter"><code>Filter</code></a> (deprecated in ScalaTest 2.0), in favor of
 two new ones added in ScalaTest 2.0 that take an additional <code>suiteId</code> parameter.</li>
 </li>
-<li>Removed trait <a href="http://doc.scalatest.org/2.2.6/#org.scalatest.AbstractSuite"><code>AbstractSuite</code></a> (deprecated in ScalaTest 2.0)
-in favor of trait <a href="http://doc.scalatest.org/2.2.6/#org.scalatest.SuiteMixin"><code>SuiteMixin</code></a>, which since 2.0 has served as the base class
+<li>Removed trait <a href="/scaladoc/2.2.6/index.html#org.scalatest.AbstractSuite"><code>AbstractSuite</code></a> (deprecated in ScalaTest 2.0)
+in favor of trait <a href="/scaladoc/2.2.6/index.html#org.scalatest.SuiteMixin"><code>SuiteMixin</code></a>, which since 2.0 has served as the base class
 for stackable traits that can be mixed into <code>Suite</code>.</li>
 <li>
-Removed the original <code>apply</code> method on <a href="http://doc.scalatest.org/2.2.6/#org.scalatest.Distributor"><code>Distributor</code></a> (deprecated in ScalaTest 2.0) in favor of the <code>apply</code> method added in 2.0 that takes a <a href="http://doc.scalatest.org/2.2.6/#org.scalatest.Args"><code>Args</code></a>.
+Removed the original <code>apply</code> method on <a href="/scaladoc/2.2.6/index.html#org.scalatest.Distributor"><code>Distributor</code></a> (deprecated in ScalaTest 2.0) in favor of the <code>apply</code> method added in 2.0 that takes a <a href="/scaladoc/2.2.6/index.html#org.scalatest.Args"><code>Args</code></a>.
 </li>
 </ul>
 
@@ -341,11 +340,11 @@ would like to thank all our users for their suggestions and input, everyone who 
 our financial sponsors (who prefer to remain unamed). Without your guidance and support, ScalaTest 2.0 would not have been possible.
 </p>
 -->
-<hr></hr>
+<hr />
 
         <p>
             Visit <a href="@routes.ReleaseNotes.releaseNotesIndex()">ScalaTest Release Notes</a> for links to the release notes of all previous versions, or
             step back in time by visiting the <a href="@routes.ReleaseNotes.v226">release notes for the previous version</a>.
         </p>
-</div>
+
 }

@@ -17,7 +17,6 @@
 @import controllers.Application.latestScaladocFor192
 
 @userGuidePage("Table-driven property checks") {
-<div style="text-align: left">
 
 <h1>Table-driven property checks</h1>
 
@@ -238,13 +237,13 @@ if <code>Integer.MIN_VALUE</code> is passed for either the numerator or denomina
 following five combinations of invalid data:
 </p>
 
-<table style="border-collapse: collapse; border: 1px solid black">
-<tr><th style="background-color: #CCCCCC; border-width: 1px; padding: 3px; text-align: center; border: 1px solid black"><code>n</code></th><th style="background-color: #CCCCCC; border-width: 1px; padding: 3px; text-align: center; border: 1px solid black"><code>d</code></th></tr>
-<tr><td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: center"><code>Integer.MIN_VALUE</code></td><td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: center"><code>Integer.MIN_VALUE</code></td></tr>
-<tr><td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: center">a valid value</td><td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: center"><code>Integer.MIN_VALUE</code></td></tr>
-<tr><td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: center"><code>Integer.MIN_VALUE</code></td><td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: center">a valid value</td></tr>
-<tr><td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: center"><code>Integer.MIN_VALUE</code></td><td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: center">zero</td></tr>
-<tr><td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: center">a valid value</td><td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: center">zero</td></tr>
+<table>
+<tr><th><code>n</code></th><th><code>d</code></th></tr>
+<tr><td><code>Integer.MIN_VALUE</code></td><td><code>Integer.MIN_VALUE</code></td></tr>
+<tr><td>a valid value</td><td><code>Integer.MIN_VALUE</code></td></tr>
+<tr><td><code>Integer.MIN_VALUE</code></td><td>a valid value</td></tr>
+<tr><td><code>Integer.MIN_VALUE</code></td><td>zero</td></tr>
+<tr><td>a valid value</td><td>zero</td></tr>
 </table>
 
 <p>
@@ -279,5 +278,4 @@ forAll (invalidCombos) { (n: <span class="stType">Int</span>, d: <span class="st
 Next, learn about <a href="@routes.UserGuide192.generatorDrivenPropertyChecks().url">generator-driven property checks</a>.
 </p>
 
-</div>
 }

@@ -17,7 +17,6 @@
 @import controllers.Application.scaladocsPageUrl
 
 @userGuidePage("Generator-driven property checks") {
-<div style="text-align: left">
 
 <h1>Generator-driven property checks</h1>
 
@@ -27,7 +26,7 @@ To use generator-driven property checks, you must mix in trait <code>org.scalate
 trait <code>org.scalatestplus.scalacheck.ScalaCheckPropertyChecks</code>,
 which extends both <code>ScalaCheckDrivenPropertyChecks</code> and
 <a href='@scaladocsPageUrl("org.scalatest.prop.TableDrivenPropertyChecks")'><code>TableDrivenPropertyChecks</code></a>.
-Generator-driven property checks uses <a href="http://www.scalacheck.org/")'>ScalaCheck</a> and
+Generator-driven property checks uses <a href="https://www.scalacheck.org/")'>ScalaCheck</a> and
 <a href="@routes.Plus.scalacheck()">ScalaTest + ScalaCheck</a>, so you must also include both jars on your classpath when
 you compile and run your tests.
 </p>
@@ -92,10 +91,10 @@ values provided by ScalaCheck.
 <p>
 The <code>forAll</code> methods use the supplied <code>Arbitrary</code> generators to generate example
 arguments and pass them to the property function, and
-generate a <a href='@scaladocsPageUrl("org.scalatest.prop.GeneratorDrivenPropertyCheckFailedException")'><code>GeneratorDrivenPropertyCheckFailedException</code></a> if the function
-completes abruptly for any exception that would <a href='@scaladocsPageUrl("org.scalatest.Suite&#64;errorHandling")'>normally cause</a> a test to
+generate a <a href='@scaladocsPageUrl("org.scalatest.exceptions.GeneratorDrivenPropertyCheckFailedException")'><code>GeneratorDrivenPropertyCheckFailedException</code></a> if the function
+completes abruptly for any exception that would <a href='@scaladocsPageUrl("org.scalatest.Suite")#errorHandling'>normally cause</a> a test to
 fail in ScalaTest other than <code>DiscardedEvaluationException</code>. An
-<a href='@scaladocsPageUrl("org.scalatest.prop.DiscardedEvaluationException")'><code>DiscardedEvaluationException</code></a>,
+<a href='@scaladocsPageUrl("org.scalatest.exceptions.DiscardedEvaluationException")'><code>DiscardedEvaluationException</code></a>,
 which is thrown by the <code>whenever</code> method (defined in trait <code>Whenever</code>, which this trait extends) to indicate
 a condition required by the property function is not met by a row
 of passed data, will simply cause <code>forAll</code> to discard that row of data.
@@ -269,70 +268,70 @@ provided by supertrait <code>Configuration</code>.  The five configuration param
 default values and meanings are described in the following table:
 </p>
 
-<table style="border-collapse: collapse; border: 1px solid black">
+<table>
 <tr>
-<th style="background-color: #CCCCCC; border-width: 1px; padding: 3px; text-align: center; border: 1px solid black">
+<th>
 <strong>Configuration Parameter</strong>
 </th>
-<th style="background-color: #CCCCCC; border-width: 1px; padding: 3px; text-align: center; border: 1px solid black">
+<th>
 <strong>Default Value</strong>
 </th>
-<th style="background-color: #CCCCCC; border-width: 1px; padding: 3px; text-align: center; border: 1px solid black">
+<th>
 <strong>Meaning</strong>
 </th>
 </tr>
 <tr>
-<td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: center">
+<td>
 minSuccessful
 </td>
-<td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: center">
+<td>
 10
 </td>
-<td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: left">
+<td>
 the minimum number of successful property evaluations required for the property to pass (Note that this is different from ScalaCheck's default of 100.)
 </td>
 </tr>
 <tr>
-<td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: center">
+<td>
 maxDiscarded
 </td>
-<td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: center">
+<td>
 50
 </td>
-<td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: left">
+<td>
 the maximum number of discarded property evaluations allowed during a property check
 </td>
 </tr>
 <tr>
-<td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: center">
+<td>
 minSize
 </td>
-<td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: center">
+<td>
 0
 </td>
-<td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: left">
+<td>
 the minimum size parameter to provide to ScalaCheck, which it will use when generating objects for which size matters (such as strings or lists)
 </td>
 </tr>
 <tr>
-<td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: center">
+<td>
 maxSize
 </td>
-<td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: center">
+<td>
 100
 </td>
-<td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: left">
+<td>
 the maximum size parameter to provide to ScalaCheck, which it will use when generating objects for which size matters (such as strings or lists)
 </td>
 </tr>
 <tr>
-<td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: center">
+<td>
 workers
 </td>
-<td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: center">
+<td>
 1
 </td>
-<td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: left">
+<td>
 specifies the number of worker threads to use during property evaluation
 </td>
 </tr>
@@ -410,5 +409,4 @@ a supertrait of <code>GeneratorDrivenPropertyChecks</code>.
 Next, learn about <a href="/user_guide/philosophy_and_design">ScalaTest's philosophy and design</a>.
 </p>
 
-</div>
 }

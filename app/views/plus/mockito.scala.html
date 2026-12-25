@@ -17,7 +17,6 @@
 @import controllers.Application._
 
 @plusPage("ScalaTest + Mockito") {
-<div style="text-align: left">
 
 <h1>ScalaTest + Mockito</h1>
 
@@ -46,7 +45,7 @@ For maven you can use:
 <p>Mockito 5 requires JDK 11, if you are on JDK 8, you'll need to use mockito-4-11 instead.</p>
 
 <p>
-<a href="@routes.Assets.at("/public/scaladoc", latestPlusMockitoDoc + "/org/scalatestplus/mockito/MockitoSugar.html")"><code>MockitoSugar</code></a> trait provides some basic syntax sugar for <a href="http://mockito.org/" target="_blank">Mockito</a>.
+<a href="@routes.Assets.at("/public/scaladoc", latestPlusMockitoDoc + "/org/scalatestplus/mockito/MockitoSugar.html")"><code>MockitoSugar</code></a> trait provides some basic syntax sugar for <a href="https://site.mockito.org/" target="_blank">Mockito</a>.
 </p>
   
 <p>
@@ -88,5 +87,4 @@ verify(mockCollaborator).documentAdded(<span class="stQuotedString">"Document"</
 verify(mockCollaborator, times(<span class="stLiteral">3</span>)).documentChanged(<span class="stQuotedString">"Document"</span>)
 </pre>
 
-</div>
 }

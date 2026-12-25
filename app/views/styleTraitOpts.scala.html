@@ -18,15 +18,14 @@
 
 @genlink(styleName: String, url: String) = {
   @if(selectedStyle == styleName) {
-     <span><em>@styleName</em></span>
+     <a href="@url" aria-current="page"><em>@styleName</em></a>
   } else {
     <a href="@url">@styleName</a>
   }
 }
 
 <tr>
-<div id="StyleTraitOptions">
-<th class="ataglance" colspan="4"><a name="style"></a>Style -
+<th colspan="4" id="StyleTraitOptions"><a name="style"></a>Style -
 
     @genlink("FlatSpec",    routes.Application.atAGlance("FlatSpec").url) |
     @genlink("FunSuite",    routes.Application.atAGlance("FunSuite").url) |
@@ -36,6 +35,5 @@
     @genlink("RefSpec",     routes.Application.atAGlance("RefSpec").url) |
     @genlink("PropSpec",    routes.Application.atAGlance("PropSpec").url) |
     @genlink("FeatureSpec", routes.Application.atAGlance("FeatureSpec").url)
-</div> <!-- Nav -->
 </th>
 </tr>

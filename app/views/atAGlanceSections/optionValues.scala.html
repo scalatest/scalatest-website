@@ -15,21 +15,21 @@
 *@
 
 @(selectedStyle: examples.StyleTraitExamples)
-@import controllers.Application.milestoneScaladoc
+@import controllers.Application.scaladocsPageUrl
 
 <tr>
-<th class="ataglance" colspan="4"><a name="option_values"></a>OptionValues</th>
+<th colspan="4"><a name="option_values"></a>OptionValues</th>
 </tr>
 
 <tr>
-<td class="ataglance" colspan="4">
+<td colspan="4">
 <pre class="stTight"><span class="stImport">import org.scalatest._
 import OptionValues._</span>
-<span class="stReserved">val</span> anOption = <span class="stType">Some</span>(<span class="stLiteral">18</span>)                        <span class="stExplain">// Use <a href="@{milestoneScaladoc}/index.html#org.scalatest.OptionValues">OptionValues</a> to check Option's value, using assert</span>
+<span class="stReserved">val</span> anOption = <span class="stType">Some</span>(<span class="stLiteral">18</span>)                        <span class="stExplain">// Use <a href='@scaladocsPageUrl("org.scalatest.OptionValues")'>OptionValues</a> to check Option's value, using assert</span>
 assert(anOption.value > <span class="stLiteral">9</span>)
 
 <span class="stImport">import Matchers._</span>
-<span class="stReserved">val</span> anOption = <span class="stType">Some</span>(<span class="stLiteral">18</span>)                        <span class="stExplain">// Use <a href="@{milestoneScaladoc}/index.html#org.scalatest.OptionValues">OptionValues</a> to check Option's value, using Matchers syntax</span>
+<span class="stReserved">val</span> anOption = <span class="stType">Some</span>(<span class="stLiteral">18</span>)                        <span class="stExplain">// Use <a href='@scaladocsPageUrl("org.scalatest.OptionValues")'>OptionValues</a> to check Option's value, using Matchers syntax</span>
 anOption.value should be > <span class="stLiteral">9</span>
 
 </pre>

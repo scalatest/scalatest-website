@@ -17,22 +17,17 @@
 @(pagename: String)
 
 @genlink(title: String, url: String) = {
-  @if(pagename == title) {
-    <span><em>@title</em></span>
-  } else {
-    <a href="@url">@title</a>
-  }
-<br />
-<br />
+  <li>@if(pagename == title) {<a href="@url" aria-current="page">@title</a>} else {<a href="@url">@title</a>}</li>
 }
 
-<strong>ScalaTest User Guide</strong><br /><br />
+<nav class="side" id="side" aria-label="ScalaTest User Guide">
+<h2>ScalaTest User Guide</h2>
+<ul>
 @genlink("Getting started", "/user_guide")
 @genlink("Selecting testing styles", "/user_guide/selecting_a_style")
 @genlink("Defining base classes", "/user_guide/defining_base_classes")
 @genlink("Writing your first test", routes.UserGuide.writingYourFirstTest().url)
 @genlink("Using assertions", routes.UserGuide.usingAssertions().url)
-@* @genlink("Using expectations", routes.UserGuide.usingExpectations().url) *@
 @genlink("Tagging your tests", routes.UserGuide.taggingYourTests().url)
 @genlink("Running your tests", "/user_guide/running_your_tests")
 @genlink("Sharing fixtures", "/user_guide/sharing_fixtures")
@@ -50,8 +45,8 @@
 @genlink("Using WrapWith", "/user_guide/using_WrapWith")
 @genlink("Philosophy and design", "/user_guide/philosophy_and_design")
 @genlink("Migrating to 3.0", "/user_guide/migrating_to_30")
-<!--
-@genlink("Other goodies", "/user_guide/other_goodies")
-@genlink("Customizing ScalaTest", "/user_guide/customizing_scalatest")
--->
-
+</ul>
+</nav>
+@* Not listed: genlink("Using expectations", routes.UserGuide.usingExpectations().url) *@
+@* Not listed: genlink("Other goodies", "/user_guide/other_goodies") *@
+@* Not listed: genlink("Customizing ScalaTest", "/user_guide/customizing_scalatest") *@

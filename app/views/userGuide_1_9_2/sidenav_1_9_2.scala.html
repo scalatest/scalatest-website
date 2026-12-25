@@ -17,16 +17,12 @@
 @(pagename: String)
 
 @genlink(title: String, url: String) = {
-  @if(pagename == title) {
-    <span><em>@title</em></span>
-  } else {
-    <a href="@url">@title</a>
-  }
-<br />
-<br />
+  <li>@if(pagename == title) {<a href="@url" aria-current="page">@title</a>} else {<a href="@url">@title</a>}</li>
 }
 
-<strong>ScalaTest User Guide</strong><br /><br />
+<nav class="side" id="side" aria-label="ScalaTest User Guide">
+<h2>ScalaTest User Guide</h2>
+<ul>
 @genlink("Writing your first test", routes.UserGuide192.writingYourFirstTest().url)
 @genlink("Using assertions", routes.UserGuide192.usingAssertions().url)
 @genlink("Tagging your tests", routes.UserGuide192.taggingYourTests().url)
@@ -40,7 +36,6 @@
 @genlink("Other goodies", routes.UserGuide192.otherGoodies().url)
 @genlink("Philosophy and design", routes.UserGuide192.philosophyAndDesign().url)
 @genlink("Selecting testing styles", routes.UserGuide192.selectingAStyle().url)
-<!--
-@genlink("Customizing ScalaTest", "/user_guide/customizing_scalatest")
--->
-
+</ul>
+</nav>
+@* Not listed: genlink("Customizing ScalaTest", "/user_guide/customizing_scalatest") *@

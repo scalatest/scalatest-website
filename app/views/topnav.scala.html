@@ -17,23 +17,21 @@
 @(pagename: String)
 
 @genlink(title: String, url: String) = {
-  @if(pagename == title) {
-        <span><em>@title</em></span>
-  } else {
-        <a href="@url">@title</a>
-  }
+  <li>@if(pagename == title) {<a href="@url" aria-current="page">@title</a>} else {<a href="@url">@title</a>}</li>
 }
 
-<div id="Nav">
-  @genlink("Home",         routes.Application.index().url) |
-  @genlink("Quick Start",  routes.Application.quickStart().url) |
-  @genlink("Install",      routes.Application.install().url) |
-  @genlink("User Guide",   routes.UserGuide.userGuideIndex().url) |
-  @genlink("At A Glance",  routes.Application.bareAtAGlance().url) |
-  @genlink("Scaladoc",     routes.Application.scaladoc().url) |
-  @genlink("SuperSafe",    routes.Application.supersafe().url) |
-  @genlink("Plus",         routes.Plus.plusIndex().url) |
-  <!-- @genlink("Videos",       routes.Application.videos().url) | -->  <!-- Temporarily removed per Bill request  171114 PL -->
-  @genlink("Sponsor",       routes.Application.sponsor.url) |
+<nav class="site-nav" aria-label="Main">
+<ul>
+  @genlink("Home",         routes.Application.index().url)
+  @genlink("Quick Start",  routes.Application.quickStart().url)
+  @genlink("Install",      routes.Application.install().url)
+  @genlink("User Guide",   routes.UserGuide.userGuideIndex().url)
+  @genlink("At A Glance",  routes.Application.bareAtAGlance().url)
+  @genlink("Scaladoc",     routes.Application.scaladoc().url)
+  @genlink("SuperSafe",    routes.Application.supersafe().url)
+  @genlink("Plus",         routes.Plus.plusIndex().url)
+  @genlink("Sponsor",       routes.Application.sponsor.url)
   @genlink("About",        routes.Application.about().url)
-</div> <!-- Nav -->
+</ul>
+</nav>
+@* Videos is left out per Bill request 171114 PL: genlink("Videos", routes.Application.videos().url) *@

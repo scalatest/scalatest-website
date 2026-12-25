@@ -14,18 +14,18 @@
  * limitations under the License.
  *@
 
-@import controllers.Application.{scaladocsPageUrl, plusScalaCheck16ScaladocsPageUrl}
+@import controllers.Application.{scaladocsPageUrl, plusScalaCheckScaladocsPageUrl}
+@import controllers.Application.scaladocsPageUrl
 
 @userGuidePage("Table-driven property checks") {
-<div style="text-align: left">
 
 <h1>Table-driven property checks</h1>
 
 <p>
 To use table-driven property checks, you must mix in trait <a href='@scaladocsPageUrl("org.scalatest.prop.TableDrivenPropertyChecks")'><code>TableDrivenPropertyChecks</code></a> (or import the
 members of its companion object). If you are also using ScalaCheck generator-driven property checks, you can mix in
-trait <a href='@plusScalaCheck16ScaladocsPageUrl("org.scalatestplus.scalacheck.ScalaCheckPropertyChecks")'><code>ScalaCheckPropertyChecks</code></a>,
-which extends both <code>TableDrivenPropertyChecks</code> and <a href='@plusScalaCheck16ScaladocsPageUrl("org.scalatestplus.scalacheck.ScalaCheckDrivenPropertyChecks")'><code>ScalaCheckDrivenPropertyChecks</code></a>.
+trait <a href='@plusScalaCheckScaladocsPageUrl("org.scalatestplus.scalacheck.ScalaCheckPropertyChecks")'><code>ScalaCheckPropertyChecks</code></a>,
+which extends both <code>TableDrivenPropertyChecks</code> and <a href='@plusScalaCheckScaladocsPageUrl("org.scalatestplus.scalacheck.ScalaCheckDrivenPropertyChecks")'><code>ScalaCheckDrivenPropertyChecks</code></a>.
 </p>
 
 <p>
@@ -238,13 +238,13 @@ if <code>Integer.MIN_VALUE</code> is passed for either the numerator or denomina
 following five combinations of invalid data:
 </p>
 
-<table style="border-collapse: collapse; border: 1px solid black">
-<tr><th style="background-color: #CCCCCC; border-width: 1px; padding: 3px; text-align: center; border: 1px solid black"><code>n</code></th><th style="background-color: #CCCCCC; border-width: 1px; padding: 3px; text-align: center; border: 1px solid black"><code>d</code></th></tr>
-<tr><td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: center"><code>Integer.MIN_VALUE</code></td><td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: center"><code>Integer.MIN_VALUE</code></td></tr>
-<tr><td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: center">a valid value</td><td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: center"><code>Integer.MIN_VALUE</code></td></tr>
-<tr><td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: center"><code>Integer.MIN_VALUE</code></td><td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: center">a valid value</td></tr>
-<tr><td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: center"><code>Integer.MIN_VALUE</code></td><td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: center">zero</td></tr>
-<tr><td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: center">a valid value</td><td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: center">zero</td></tr>
+<table>
+<tr><th><code>n</code></th><th><code>d</code></th></tr>
+<tr><td><code>Integer.MIN_VALUE</code></td><td><code>Integer.MIN_VALUE</code></td></tr>
+<tr><td>a valid value</td><td><code>Integer.MIN_VALUE</code></td></tr>
+<tr><td><code>Integer.MIN_VALUE</code></td><td>a valid value</td></tr>
+<tr><td><code>Integer.MIN_VALUE</code></td><td>zero</td></tr>
+<tr><td>a valid value</td><td>zero</td></tr>
 </table>
 
 <p>
@@ -279,5 +279,4 @@ forAll (invalidCombos) { (n: <span class="stType">Int</span>, d: <span class="st
 Next, learn about <a href="/user_guide/generator_driven_property_checks">generator-driven property checks</a>.
 </p>
 
-</div>
 }

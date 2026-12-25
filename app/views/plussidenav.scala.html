@@ -17,16 +17,12 @@
 @(pagename: String)
 
 @genlink(title: String, url: String) = {
-  @if(pagename == title) {
-    <span><em>@title</em></span>
-  } else {
-    <a href="@url">@title</a>
-  }
-<br />
-<br />
+  <li>@if(pagename == title) {<a href="@url" aria-current="page">@title</a>} else {<a href="@url">@title</a>}</li>
 }
 
-<strong>Libraries</strong><br /><br />
+<nav class="side" id="side" aria-label="Libraries">
+<h2>Libraries</h2>
+<ul>
 @genlink("ScalaTest + Play", routes.Plus.playFramework().url)
 @genlink("ScalaTest + Selenium", routes.Plus.selenium().url)
 @genlink("ScalaTest + ScalaCheck", routes.Plus.scalacheck().url)
@@ -36,3 +32,5 @@
 @genlink("ScalaTest + EasyMock", routes.Plus.easymock().url)
 @genlink("ScalaTest + JMock", routes.Plus.jmock().url)
 @genlink("ScalaTest + Mockito", routes.Plus.mockito().url)
+</ul>
+</nav>

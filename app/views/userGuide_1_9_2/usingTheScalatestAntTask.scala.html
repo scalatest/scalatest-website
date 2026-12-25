@@ -17,7 +17,6 @@
 @import controllers.Application.latestScaladocFor192
 
 @userGuidePage("Using the ScalaTest ant task") {
-<div style="text-align: left">
 
 <h1>Using the ScalaTest ant task</h1>
 
@@ -135,6 +134,7 @@ require additional attributes (the css attribute is optional for the html report
     &lt;reporter type="reporterclass" classname="my.ReporterClass"/&gt;
 </pre>
 
+<a name="filtering"></a>
 <p>
 Specify <a href="@latestScaladocFor192/index.html#org.scalatest.tools.Runner$@@specifyingTagsToIncludeAndExclude">tags to include and/or exclude</a> using <code>&lt;tagsToInclude&gt;</code> and
 <code>&lt;tagsToExclude&gt;</code> elements, like this:
@@ -290,6 +290,4 @@ you could add the following <code>jvmarg</code> to bump up the JVM's <code>MaxPe
   &lt;jvmarg value="-XX:MaxPermSize=128m"/&gt;
 </pre>
 
-</div>
 }
-

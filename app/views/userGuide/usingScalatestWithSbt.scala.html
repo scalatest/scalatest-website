@@ -19,7 +19,6 @@
 @import controllers.Application.latestSuperSafeVersion
 
 @userGuidePage("Using ScalaTest with sbt") {
-<div style="text-align: left">
 
 <h1>Using ScalaTest with sbt</h1>
 
@@ -38,7 +37,7 @@ libraryDependencies += <span class="stQuotedString">"org.scalatest"</span> %% <s
 </pre>
 
 <p>
-The dependency on <a href="http://www.scalactic.org">Scalactic</a>, ScalaTest's sister library focused on quality through types, is recommended but not required.
+The dependency on <a href="https://www.scalactic.org">Scalactic</a>, ScalaTest's sister library focused on quality through types, is recommended but not required.
 </p>
 
 <p>
@@ -305,7 +304,7 @@ Because ScalaTest is so customizable, a determined programmer could circumvent t
 <h2>Specifying a span scale factor</h2>
 
 <p>
-If you specify a integer or floating point span scale factor with <code>-F</code>, trait <a href="http://doc.scalatest.org/3.0.1/#org.scalatest.concurrent.ScaledTimeSpans"><code>ScaledTimeSpans</code></a> trait will return the specified value from its implementation of <code>spanScaleFactor</code>. This allows you to tune the "patience" of a run (how long to wait for asynchronous operations) from the command line. For more information, see the documentation for trait <a href="http://doc.scalatest.org/3.0.1/#org.scalatest.concurrent.ScaledTimeSpans"><code>ScaledTimeSpans</code></a>.
+If you specify a integer or floating point span scale factor with <code>-F</code>, trait <a href="/scaladoc/3.0.1/index.html#org.scalatest.concurrent.ScaledTimeSpans"><code>ScaledTimeSpans</code></a> trait will return the specified value from its implementation of <code>spanScaleFactor</code>. This allows you to tune the "patience" of a run (how long to wait for asynchronous operations) from the command line. For more information, see the documentation for trait <a href="/scaladoc/3.0.1/index.html#org.scalatest.concurrent.ScaledTimeSpans"><code>ScaledTimeSpans</code></a>.
 </p>
 
 <h2>Slowpoke notifications</h2>
@@ -318,12 +317,11 @@ You can request to receive periodic notifications of slowpokes, tests that have 
 testOptions in Test += Tests.Argument(TestFrameworks.ScalaTest, "-W", "120", "60")
 </pre>
 
-<p>Slowpoke notifications will be sent via <a href="http://doc.scalatest.org/3.0.1/#org.scalatest.events.AlertProvided"><code>AlertProvided</code></a> events. The standard out reporter, for example, will report such notifications like:</p>
+<p>Slowpoke notifications will be sent via <a href="/scaladoc/3.0.1/index.html#org.scalatest.events.AlertProvided"><code>AlertProvided</code></a> events. The standard out reporter, for example, will report such notifications like:</p>
 
 <pre class="scala">
 <span class="stYellow">*** Test still running after 2 minutes, 13 seconds: suite name: ExampleSpec, test name: An egg
     timer should take 10 minutes.</span>
 </pre>
 
-</div>
 }

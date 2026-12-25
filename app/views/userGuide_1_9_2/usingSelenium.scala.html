@@ -18,11 +18,10 @@
 @import controllers.Application.milestoneVersion
 
 @userGuidePage("Using assertions") {
-<div style="text-align: left">
 
 <h1>Using Selenium</h1>
 
-<p>ScalaTest @milestoneVersion includes a domain specific language (DSL) for writing browser-based tests using <a href="http://seleniumhq.org" target="_blank">Selenium</a>.</p><p>To use ScalaTest's Selenium DSL, mix trait <a href="@milestoneScaladoc/#org.scalatest.selenium.WebBrowser"><code>WebBrowser</code></a> into your test class. This trait provides the DSL in its
+<p>ScalaTest @milestoneVersion includes a domain specific language (DSL) for writing browser-based tests using <a href="https://www.selenium.dev" target="_blank">Selenium</a>.</p><p>To use ScalaTest's Selenium DSL, mix trait <a href="@milestoneScaladoc/#org.scalatest.selenium.WebBrowser"><code>WebBrowser</code></a> into your test class. This trait provides the DSL in its
 entirety except for one missing piece: an implicit <code>org.openqa.selenium.WebDriver</code>. One way to provide the missing
 implicit driver is to declare one as a member of your test class, like this:</p><p>
 <pre class="stHighlighted">
@@ -50,45 +49,45 @@ ScalaTest's <a href="@milestoneScaladoc/#org.scalatest.selenium.HtmlUnit"><code>
     pageTitle should be (<span class="stQuotedString">&quot;Awesome Blog&quot;</span>)
   }
 }
-</pre></p><p>The web driver traits provided by ScalaTest are:</p><p><table style="border-collapse: collapse; border: 1px solid black">
-<tr><th style="background-color: #CCCCCC; border-width: 1px; padding: 3px; text-align: center; border: 1px solid black"><strong>Driver</strong></th><th style="background-color: #CCCCCC; border-width: 1px; padding: 3px; text-align: center; border: 1px solid black"><strong><code>WebBrowser</code> subtrait</strong></th></tr>
+</pre></p><p>The web driver traits provided by ScalaTest are:</p><p><table>
+<tr><th><strong>Driver</strong></th><th><strong><code>WebBrowser</code> subtrait</strong></th></tr>
 <tr>
-<td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: center">
+<td>
 Google Chrome
 </td>
-<td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: center">
+<td>
 <a href="@milestoneScaladoc/#org.scalatest.selenium.Chrome"><code>Chrome</code></a>
 </td>
 </tr>
 <tr>
-<td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: center">
+<td>
 Mozilla Firefox
 </td>
-<td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: center">
+<td>
 <a href="@milestoneScaladoc/#org.scalatest.selenium.Firefox"><code>Firefox</code></a>
 </td>
 </tr>
 <tr>
-<td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: center">
+<td>
 HtmlUnit
 </td>
-<td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: center">
+<td>
 <a href="@milestoneScaladoc/#org.scalatest.selenium.HtmlUnit"><code>HtmlUnit</code></a>
 </td>
 </tr>
 <tr>
-<td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: center">
+<td>
 Microsoft Internet Explorer
 </td>
-<td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: center">
+<td>
 <a href="@milestoneScaladoc/#org.scalatest.selenium.InternetExplorer"><code>InternetExplorer</code></a>
 </td>
 </tr>
 <tr>
-<td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: center">
+<td>
 Apple Safari
 </td>
-<td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: center">
+<td>
 <a href="@milestoneScaladoc/#org.scalatest.selenium.Safari"><code>Safari</code></a>
 </td>
 </tr>
@@ -280,6 +279,4 @@ quit()
 Next, learn about <a href="/user_guide/other_goodies">other goodies</a> ScalaTest has that can help you address specific problems.
 </p>
 
-
-</div>
 }

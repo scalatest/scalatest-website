@@ -18,7 +18,6 @@
 @import controllers.Application.latestVersion
 
 @userGuidePage("Selecting testing styles") {
-<div style="text-align: left">
 
 <h1>Selecting testing styles for your project</h1>
 
@@ -69,9 +68,9 @@ information and examples, click on the links:
 </p>
 
 <p>
-<table style="border-collapse: collapse; border: 1px solid black">
-<tr><th style="background-color: #CCCCCC; border-width: 1px; padding: 10px; text-align: center; border: 1px solid black">Testing Style Descriptions and Examples</th></tr>
-<tr><td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: center">
+<table>
+<tr><th>Testing Style Descriptions and Examples</th></tr>
+<tr><td>
 <h2>The FunSuite style</h2>
 <p class="stStyleDesc">For teams coming from xUnit, the <a href='@scaladocsPageUrl("org.scalatest.funsuite.AnyFunSuite")'><code>FunSuite</code></a> style feels comfortable and familiar while still giving some of the benefits of BDD: the <code>FunSuite</code> style makes it easy to write descriptive test names, natural to write focused tests, and generates specification-like output that can facilitate communication among stakeholders.</p>
 <pre class="stStyleExamples">
@@ -96,7 +95,7 @@ libraryDependencies += <span class="stQuotedString">"org.scalatest"</span> %% <s
 </td>
 </tr>
 
-<tr><td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: center">
+<tr><td>
 <h2>The FlatSpec style</h2>
 <p class="stStyleDesc">
 A good first step for teams wishing to move from xUnit to BDD, the <a href='@scaladocsPageUrl("org.scalatest.flatspec.AnyFlatSpec")'><code>FlatSpec</code></a> style's structure is
@@ -123,7 +122,7 @@ libraryDependencies += <span class="stQuotedString">"org.scalatest"</span> %% <s
 </td>
 </tr>
 
-<tr><td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: center">
+<tr><td>
 <h2>The FunSpec style</h2>
 <p class="stStyleDesc">
 For teams coming from Ruby's RSpec tool, the <a href='@scaladocsPageUrl("org.scalatest.funspec.AnyFunSpec")'><code>FunSpec</code></a> style will feel very familiar; More generally, for any team that prefers BDD,
@@ -157,7 +156,7 @@ libraryDependencies += <span class="stQuotedString">"org.scalatest"</span> %% <s
 </td>
 </tr>
 
-<tr><td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: center">
+<tr><td>
 <h2>The WordSpec style</h2>
 <p class="stStyleDesc">
 For teams coming from specs or specs2, the <a href='@scaladocsPageUrl("org.scalatest.wordspec.AnyWordSpec")'><code>WordSpec</code></a> style will feel familiar, and is often the most natural way to port specsN tests to ScalaTest. <code>AnyWordSpec</code> is very prescriptive in how text must be written, so a good fit for teams who want a high degree of discipline enforced upon their specification text.
@@ -188,7 +187,7 @@ libraryDependencies += <span class="stQuotedString">"org.scalatest"</span> %% <s
 </td>
 </tr>
 
-<tr><td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: center">
+<tr><td>
 <h2>The FreeSpec style</h2>
 <p class="stStyleDesc">
 Because it gives absolute freedom (and no guidance) on how specification text should be written, the <a href='@scaladocsPageUrl("org.scalatest.freespec.AnyFreeSpec")'><code>FreeSpec</code></a> style is a good choice for teams experienced with BDD and able to agree on how to structure the specification text.
@@ -219,7 +218,7 @@ libraryDependencies += <span class="stQuotedString">"org.scalatest"</span> %% <s
 </td>
 </tr>
 
-<tr><td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: center">
+<tr><td>
 <h2>The PropSpec style</h2>
 <p class="stStyleDesc">
 The <a href='@scaladocsPageUrl("org.scalatest.propspec.AnyPropSpec")'>AnyPropSpec</a> style is perfect for teams that want to write tests exclusively in terms of property checks; also a good
@@ -259,7 +258,7 @@ libraryDependencies += <span class="stQuotedString">"org.scalatest"</span> %% <s
 </td>
 </tr>
 
-<tr><td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: center">
+<tr><td>
 <h2>The FeatureSpec style</h2>
 <p class="stStyleDesc">
 The <a href='@scaladocsPageUrl("org.scalatest.featurespec.AnyFeatureSpec")'><code>FeatureSpec</code></a> style is primarily intended for acceptance testing, including facilitating the process of programmers working alongside non-programmers to define the acceptance requirements.
@@ -310,7 +309,7 @@ libraryDependencies += <span class="stQuotedString">"org.scalatest"</span> %% <s
 </td>
 </tr>
 
-<tr><td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: center">
+<tr><td>
 <h2>RefSpec (JVM only)</h2>
 <p class="stStyleDesc">
 The <a href='@scaladocsPageUrl("org.scalatest.refspec.RefSpec")'><code>RefSpec</code></a> style allows you to define tests as methods, which saves one function literal per test
@@ -354,6 +353,4 @@ libraryDependencies += <span class="stQuotedString">"org.scalatest"</span> %% <s
 Next, <a href="defining_base_classes">define a base class</a> for unit testing.
 </p>
 
-</div>
 }
-

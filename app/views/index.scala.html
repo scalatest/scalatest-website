@@ -18,7 +18,7 @@
 @import controllers.Application.majorMinorScalaVersion
 
 @homePage("Home") {
-    
+
 <pre class="scala">
 <span class="reserved">import</span> collection.mutable.Stack
 <span class="reserved">import</span> org.scalatest._
@@ -44,10 +44,9 @@
 }
 </pre>
 
-<div style="text-align: left">
 <p>
 ScalaTest is the most flexible and most popular testing tool in the Scala ecosystem.
-With ScalaTest, <strong>you can test Scala, Scala.js (JavaScript), Scala Native, Dotty (Scala 3), and Java code</strong>.
+With ScalaTest, <strong>you can test Scala 2 and Scala 3, Scala.js (JavaScript), Scala Native, and Java code</strong>.
 By offering deep integration with tools
 such as JUnit, TestNG, Ant, Maven, sbt, ScalaCheck, JMock, EasyMock, Mockito, ScalaMock, Selenium, Eclipse, NetBeans, and IntelliJ,
 ScalaTest makes it easy to take your testing to a higher, more productive level in new or existing Scala, Scala.js, or Java projects.
@@ -71,8 +70,6 @@ You can select whatever style best fits your team's experience and culture. For 
 uses <code>FlatSpec</code>, a good choice for teams wishing to move from XUnit to BDD.  When
 you run it, you get an informal specification of the software being tested:
 </p>
-</div>
-
 <pre class="scala">
 $ CLASSPATH=scalatest-app_@{majorMinorScalaVersion}-@{latestVersion}.jar:scala-xml_@{majorMinorScalaVersion}-2.1.0.jar
 $ scalac -cp $CLASSPATH ExampleSpec.scala    
@@ -91,21 +88,19 @@ Tests: succeeded 2, failed 0, canceled 0, ignored 0, pending 0</span>
 <span class="greenincolor">All tests passed.</span>
 </pre>
 
-<div style="text-align: left">
-  <p>
+<p>
 ScalaTest does not try to impose a testing philosophy on you, but rather is designed from the philosophy that 
 <strong>the tool should get out of your way and let you work the way you find most productive</strong>.
 If <code>FlatSpec</code> doesn't meet your team's needs, that's not a problem. ScalaTest has several other styles to choose from.
 </p>
 
-</p>
+<p>
 In short, <strong>ScalaTest
 is a workbench providing many small, focused tools</strong> you can compose together to solve the problems you
 face today, yet grow with you as your needs change tomorrow.
-  </p>
+</p>
 
-  <p>
+<p>
 Why not give it a try? Visit the <a href="@routes.Application.quickStart().url">Quick Start</a> page.
-  </p>
-</div>
+</p>
 }

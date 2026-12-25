@@ -15,18 +15,18 @@
 *@
 
 @(selectedStyle: examples.StyleTraitExamples)
-@import controllers.Application.milestoneScaladoc
+@import controllers.Application.scaladocsPageUrl
 
 <tr>
-<th class="ataglance" colspan="4"><a name="private_method_tester"></a>PrivateMethodTester</th>
+<th colspan="4"><a name="private_method_tester"></a>PrivateMethodTester</th>
 </tr>
 
 <tr>
-<td class="ataglance" colspan="4">
+<td colspan="4">
 <pre class="stTight">
 <span class="stImport">import org.scalatest.PrivateMethodTester._</span>
 
-<span class="stReserved">class</span> <span class="stType">TaxCalculator</span> {                                                <span class="stExplain">// Use <a href="@{milestoneScaladoc}/index.html#org.scalatest.PrivateMethodTester">PrivateMethodTester</a> to invoke a private</span>
+<span class="stReserved">class</span> <span class="stType">TaxCalculator</span> {                                                <span class="stExplain">// Use <a href='@scaladocsPageUrl("org.scalatest.PrivateMethodTester")'>PrivateMethodTester</a> to invoke a private</span>
   <span class="stReserved">private</span> <span class="stReserved">def</span> calc(amount: <span class="stType">Double</span>, percentage: <span class="stType">Double</span>): <span class="stType">Double</span> =     <span class="stExplain">// method for testing purpose</span>
     amount * percentage / 100.00
   <span class="stReserved">def</span> calculateTax(amount: <span class="stType">Double</span>): <span class="stType">Double</span> =
@@ -36,5 +36,4 @@
 <span class="stReserved">val</span> calcMethod = <span class="stType">PrivateMethod</span>[<span class="stType">Double</span>](<span class="stQuotedString">'calc</span>)
 calculator invokePrivate calcMethod(<span class="stLiteral">1000.00</span>, <span class="stLiteral">8.88</span>)</pre>
 </td>
-<td class="ataglance" colspan="2"></td>
 </tr>

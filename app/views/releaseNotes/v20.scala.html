@@ -24,7 +24,6 @@
 }
 
 @releaseNotesPage("ScalaTest 2.0 Release Notes") {
-<div style="text-align: left">
 
 <h1>ScalaTest 2.0 Release Notes</h1>
 
@@ -53,11 +52,11 @@ highlights subdivided into general categories, with links to more detail. To get
 
 <ul>
 <li>Created sister library, ScalaUtils. See <a href="http://www.scalautils.org"><code>scalautils.org</code></a> for details.</li>
-<li>Added ability to <a href="http://www.scalautils.org/user_guide/CustomEquality">customize equality</a> with <code>===</code> in tests and production code, including an &ldquo;<a href="http://www.scalautils.org/user_guide/Explicitly">Explicitly DSL</a>.&rdquo;</li>
-<li>Added ability to enforce compile-time <a href="http://www.scalautils.org/user_guide/ConstrainedEquality">type constraints on equality checks</a> with <code>===</code> in tests and production code.</li>
-<li>Enhanced ability to do <a href="http://www.scalautils.org/user_guide/Tolerance">equality checks with tolerance</a> using <code>===</code>
+<li>Added ability to <a href="https://www.scalactic.org/user_guide/CustomEquality">customize equality</a> with <code>===</code> in tests and production code, including an &ldquo;<a href="https://www.scalactic.org/user_guide/Explicitly">Explicitly DSL</a>.&rdquo;</li>
+<li>Added ability to enforce compile-time <a href="https://www.scalactic.org/user_guide/ConstrainedEquality">type constraints on equality checks</a> with <code>===</code> in tests and production code.</li>
+<li>Enhanced ability to do <a href="https://www.scalactic.org/user_guide/Tolerance">equality checks with tolerance</a> using <code>===</code>
 with <code>+-</code> in tests and production code.</li>
-<li>Added support for <a href="http://www.scalautils.org/user_guide/Normalization">normalizing values</a> before equality checks in tests and production code.</li>
+<li>Added support for <a href="https://www.scalactic.org/user_guide/Normalization">normalizing values</a> before equality checks in tests and production code.</li>
 </ul>
 
 <p>
@@ -128,10 +127,10 @@ a <a href='@docUrl("org.scalatest.OneInstancePerTest")'><code>OneInstancePerTest
     take <code>expectedTestCount</code> into consideration when deciding whether to invoke <code>beforeAll</code> and <code>afterAll</code>.</li>
 <li>Modified <a href='@docUrl("org.scalatest.OneInstancePerTest")'><code>OneInstancePerTest</code></a> so that it calls
 <code>super.runTests</code> which emits events for scopes (such as <code>describe</code> clauses
-in <a href="http://www.artima.com/docs-scalatest-2.0.M5b/#org.scalatest.FunSpec"><code>FunSpec</code></a>).</li>
+in <a href="https://www.artima.com/docs-scalatest-2.0.M5b/#org.scalatest.FunSpec"><code>FunSpec</code></a>).</li>
 <li>Similarly, modified <a href='@docUrl("org.scalatest.ParallelTestExecution")'><code>ParallelTestExecution</code></a> so that it calls
 <code>super.runTests</code> which emits events for scopes (such as <code>describe</code> clauses in
-<a href="http://www.artima.com/docs-scalatest-2.0.M5b/#org.scalatest.FunSpec"><code>FunSpec</code></a>).</li>
+<a href="https://www.artima.com/docs-scalatest-2.0.M5b/#org.scalatest.FunSpec"><code>FunSpec</code></a>).</li>
 <li>Added a <a href='@docUrl("org.scalatest.Retries")'><code>Retries</code></a> trait (and related <a href='@docUrl("org.scalatest.tags.Retryable")'><code>Retryable</code></a> tag) and a
 <a href='@docUrl("org.scalautils.Catcher")'><code>Catcher</code></a> class to help deal with <em>flickers</em>: tests that
 usually pass but occasionally fail.</li>
@@ -225,7 +224,7 @@ a test takes too long.
 Added <code>sortingTimeout</code> to <code>ParallelTestExecution</code>, the default of which is to use the timeout specified to <code>Runner</code> via
 -T (or 15 seconds if no -T given), but you can override the method. Added trait
 <a href='@docUrl("org.scalatest.DistributedTestSorter")'><code>DistributedTestSorter</code></a> to support this feature, and a field holding
-a <code>DistributedTestSorter</code> in <a href="http://www.artima.com/docs-scalatest-2.0.M5b/#org.scalatest.Args"><code>Args</code></a></li>
+a <code>DistributedTestSorter</code> in <a href="https://www.artima.com/docs-scalatest-2.0.M5b/#org.scalatest.Args"><code>Args</code></a></li>
 </ul>
 
 <p>
@@ -235,14 +234,14 @@ a <code>DistributedTestSorter</code> in <a href="http://www.artima.com/docs-scal
 <ul>
 <li>Added new tags <a href='@docUrl("org.scalatest.tags.CPU")'><code>CPU</code></a>,
 <a href='@docUrl("org.scalatest.tags.Disk")'><code>Disk</code></a>,
-<a href='@docUrl("org.scalatest.tags.Network")'><code>Network</code></a>, and reporting these as sbt's built-in <a href="http://www.scala-sbt.org/0.13.0/docs/Detailed-Topics/Parallel-Execution.html#tagging-tasks" target="_blank">resource tags</a>, <code>Tags.CPU</code>,
+<a href='@docUrl("org.scalatest.tags.Network")'><code>Network</code></a>, and reporting these as sbt's built-in <a href="https://www.scala-sbt.org/0.13.0/docs/Detailed-Topics/Parallel-Execution.html#tagging-tasks" target="_blank">resource tags</a>, <code>Tags.CPU</code>,
 <code>Tags.Disk</code>, and <code>Tags.Network</code>.</li>
 <li>Added a <em>location API</em> for better integration with tools, especially IDEs. The location API consists of a sealed family of classes and
 objects, consisting of abstract base class <a href='@docUrl("org.scalatest.events.Location")'><code>Location</code></a>, three case
-subclasses <a href="http://www.artima.com/docs-scalatest-2.0.M5b/#org.scalatest.events.LineInFile"><code>LineInFile</code></a>,
-<a href="http://www.artima.com/docs-scalatest-2.0.M5b/#org.scalatest.events.TopOfMethod"><code>TopOfMethod</code></a>,
-and <a href="http://www.artima.com/docs-scalatest-2.0.M5b/#org.scalatest.events.TopOfClass"><code>TopOfClass</code></a>, and singleton
-object <a href="http://www.artima.com/docs-scalatest-2.0.M5b/#org.scalatest.events.SeeStackDepthException"><code>SeeStackDepthException</code></a>.</li>
+subclasses <a href="https://www.artima.com/docs-scalatest-2.0.M5b/#org.scalatest.events.LineInFile"><code>LineInFile</code></a>,
+<a href="https://www.artima.com/docs-scalatest-2.0.M5b/#org.scalatest.events.TopOfMethod"><code>TopOfMethod</code></a>,
+and <a href="https://www.artima.com/docs-scalatest-2.0.M5b/#org.scalatest.events.TopOfClass"><code>TopOfClass</code></a>, and singleton
+object <a href="https://www.artima.com/docs-scalatest-2.0.M5b/#org.scalatest.events.SeeStackDepthException"><code>SeeStackDepthException</code></a>.</li>
 <li>Added a <a href='@docUrl("org.scalatest.Finders")'><code>Finders</code></a> annotation that specifies one or more <code>Finders</code> that can
 be used to determine selected tests from an AST in IDEs.</li>
 <li>Enhanced the <a href="/user_guide/using_the_scalatest_maven_plugin">ScalaTest Maven Plugin</a> so that all of the new <code>Runner</code>
@@ -263,42 +262,42 @@ new Framework API was released as part of sbt 0.13.</li>
 <ul>
 <li>Added <a href='@docUrl("org.scalatest.events.DiscoveryStarting")'><code>DiscoveryStarting</code></a> and <a href='@docUrl("org.scalatest.events.DiscoveryCompleted")'><code>DiscoveryCompleted</code></a> events, and enhanced the GUI reporter to use these events to show a spinning icon during discovery.</li>
 <li>Added <a href='@docUrl("org.scalatest.events.ScopeOpened")'><code>ScopeOpened</code></a> and
-<a href="http://www.artima.com/docs-scalatest-2.0.M5b/#org.scalatest.events.ScopeClosed"><code>ScopeClosed</code></a> events to indicate <em>scopes</em>, such
-as the scope of a <code>describe</code> clause in a <a href="http://www.artima.com/docs-scalatest-2.0.M5b/#org.scalatest.FunSpec"><code>FunSpec</code></a>.
+<a href="https://www.artima.com/docs-scalatest-2.0.M5b/#org.scalatest.events.ScopeClosed"><code>ScopeClosed</code></a> events to indicate <em>scopes</em>, such
+as the scope of a <code>describe</code> clause in a <a href="https://www.artima.com/docs-scalatest-2.0.M5b/#org.scalatest.FunSpec"><code>FunSpec</code></a>.
 Previously a &ldquo;scope opened&rdquo; event was indiciated via an
-<a href="http://www.artima.com/docs-scalatest-2.0.M5b/#org.scalatest.events.InfoProvided"><code>InfoProvided</code></a> events
-with <a href="http://www.artima.com/docs-scalatest-2.0.M5b/#org.scalatest.events.IndentedText"><code>IndentedText</code></a>.</li>
+<a href="https://www.artima.com/docs-scalatest-2.0.M5b/#org.scalatest.events.InfoProvided"><code>InfoProvided</code></a> events
+with <a href="https://www.artima.com/docs-scalatest-2.0.M5b/#org.scalatest.events.IndentedText"><code>IndentedText</code></a>.</li>
 <li>Added a <a href='@docUrl("org.scalatest.events.MarkupProvided")'><code>MarkupProvided</code></a> event to
 indicate some markup text has been provided.</li>
 <li>Added a <code>testText</code> field to all test events (<a href='@docUrl("org.scalatest.events.TestStarting")'><code>TestStarting</code></a>,
-<a href="http://www.artima.com/docs-scalatest-2.0.M5b/#org.scalatest.events.TestIgnored"><code>TestIgnored</code></a>,
-<a href="http://www.artima.com/docs-scalatest-2.0.M5b/#org.scalatest.events.TestPending"><code>TestPending</code></a>,
-<a href="http://www.artima.com/docs-scalatest-2.0.M5b/#org.scalatest.events.TestCanceled"><code>TestCanceled</code></a>,
-<a href="http://www.artima.com/docs-scalatest-2.0.M5b/#org.scalatest.events.TestFailed"><code>TestFailed</code></a>,
-and <a href="http://www.artima.com/docs-scalatest-2.0.M5b/#org.scalatest.events.TestStarting"><code>TestSucceeded</code></a>), primarily for integration
+<a href="https://www.artima.com/docs-scalatest-2.0.M5b/#org.scalatest.events.TestIgnored"><code>TestIgnored</code></a>,
+<a href="https://www.artima.com/docs-scalatest-2.0.M5b/#org.scalatest.events.TestPending"><code>TestPending</code></a>,
+<a href="https://www.artima.com/docs-scalatest-2.0.M5b/#org.scalatest.events.TestCanceled"><code>TestCanceled</code></a>,
+<a href="https://www.artima.com/docs-scalatest-2.0.M5b/#org.scalatest.events.TestFailed"><code>TestFailed</code></a>,
+and <a href="https://www.artima.com/docs-scalatest-2.0.M5b/#org.scalatest.events.TestStarting"><code>TestSucceeded</code></a>), primarily for integration
 with IntelliJ IDEA. The &ldquo;test text&rdquo; is either the complete test name or a suffix of it. In a
-<a href="http://www.artima.com/docs-scalatest-2.0.M5b/#org.scalatest.FunSpec"><code>FunSpec</code></a>, for example, the test text will be the string
+<a href="https://www.artima.com/docs-scalatest-2.0.M5b/#org.scalatest.FunSpec"><code>FunSpec</code></a>, for example, the test text will be the string
 passed to the <code>it</code> method, whereas the full test name will be the test text prefixed by the strings passed to enclosing
 <code>describe</code> method calls.</li>
 <li>Added <code>location</code>, an <code>Option[Location]</code> field, to class <a href='@docUrl("org.scalatest.events.Event")'><code>Event</code></a>.</li>
 <li>Added a <code>suiteId</code> to relevant events: <a href='@docUrl("org.scalatest.DynaTags")'><code>TestStarting</code></a>,
-<a href="http://www.artima.com/docs-scalatest-2.0.M5b/#org.scalatest.DynaTags"><code>TestSucceeded</code></a>,
-<a href="http://www.artima.com/docs-scalatest-2.0.M5b/#org.scalatest.DynaTags"><code>TestFailed</code></a>,
-<a href="http://www.artima.com/docs-scalatest-2.0.M5b/#org.scalatest.DynaTags"><code>TestFailed</code></a>,
-<a href="http://www.artima.com/docs-scalatest-2.0.M5b/#org.scalatest.DynaTags"><code>TestPending</code></a>,
-<a href="http://www.artima.com/docs-scalatest-2.0.M5b/#org.scalatest.DynaTags"><code>TestCanceled</code></a>,
-<a href="http://www.artima.com/docs-scalatest-2.0.M5b/#org.scalatest.DynaTags"><code>SuiteStarting</code></a>,
-<a href="http://www.artima.com/docs-scalatest-2.0.M5b/#org.scalatest.DynaTags"><code>SuiteCompleted</code></a>,
-<a href="http://www.artima.com/docs-scalatest-2.0.M5b/#org.scalatest.DynaTags"><code>SuiteAborted</code></a>. This enables tests run previously
+<a href="https://www.artima.com/docs-scalatest-2.0.M5b/#org.scalatest.DynaTags"><code>TestSucceeded</code></a>,
+<a href="https://www.artima.com/docs-scalatest-2.0.M5b/#org.scalatest.DynaTags"><code>TestFailed</code></a>,
+<a href="https://www.artima.com/docs-scalatest-2.0.M5b/#org.scalatest.DynaTags"><code>TestFailed</code></a>,
+<a href="https://www.artima.com/docs-scalatest-2.0.M5b/#org.scalatest.DynaTags"><code>TestPending</code></a>,
+<a href="https://www.artima.com/docs-scalatest-2.0.M5b/#org.scalatest.DynaTags"><code>TestCanceled</code></a>,
+<a href="https://www.artima.com/docs-scalatest-2.0.M5b/#org.scalatest.DynaTags"><code>SuiteStarting</code></a>,
+<a href="https://www.artima.com/docs-scalatest-2.0.M5b/#org.scalatest.DynaTags"><code>SuiteCompleted</code></a>,
+<a href="https://www.artima.com/docs-scalatest-2.0.M5b/#org.scalatest.DynaTags"><code>SuiteAborted</code></a>. This enables tests run previously
 to be dynamically tagged in future runs (because a dynamic tag requires both the <code>testName</code> and <code>suiteId</code>).</li>
 <li>Added a <code>recordedEvents</code> field to test completion events: <a href='@docUrl("org.scalatest.events.TestPending")'><code>TestPending</code></a>,
-<a href="http://www.artima.com/docs-scalatest-2.0.M5b/#org.scalatest.events.TestSucceeded"><code>TestSucceeded</code></a>,
-<a href="http://www.artima.com/docs-scalatest-2.0.M5b/#org.scalatest.events.TestFailed"><code>TestFailed</code></a>,
-and <a href="http://www.artima.com/docs-scalatest-2.0.M5b/#org.scalatest.events.TestCanceled"><code>TestCanceled</code></a>. Added sealed
-trait <a href="http://www.artima.com/docs-scalatest-2.0.M5b/#org.scalatest.events.RecordedEvent"><code>RecordedEvent</code></a>, which extends
-<a href="http://www.artima.com/docs-scalatest-2.0.M5b/#org.scalatest.events.Event"><code>Event</code></a> and has two subtraits:
-<a href="http://www.artima.com/docs-scalatest-2.0.M5b/#org.scalatest.events.InfoProvided"><code>InfoProvided</code></a> and
-<a href="http://www.artima.com/docs-scalatest-2.0.M5b/#org.scalatest.events.TestCanceled"><code>MarkupProvided</code></a>. Prior to 2.0,
+<a href="https://www.artima.com/docs-scalatest-2.0.M5b/#org.scalatest.events.TestSucceeded"><code>TestSucceeded</code></a>,
+<a href="https://www.artima.com/docs-scalatest-2.0.M5b/#org.scalatest.events.TestFailed"><code>TestFailed</code></a>,
+and <a href="https://www.artima.com/docs-scalatest-2.0.M5b/#org.scalatest.events.TestCanceled"><code>TestCanceled</code></a>. Added sealed
+trait <a href="https://www.artima.com/docs-scalatest-2.0.M5b/#org.scalatest.events.RecordedEvent"><code>RecordedEvent</code></a>, which extends
+<a href="https://www.artima.com/docs-scalatest-2.0.M5b/#org.scalatest.events.Event"><code>Event</code></a> and has two subtraits:
+<a href="https://www.artima.com/docs-scalatest-2.0.M5b/#org.scalatest.events.InfoProvided"><code>InfoProvided</code></a> and
+<a href="https://www.artima.com/docs-scalatest-2.0.M5b/#org.scalatest.events.TestCanceled"><code>MarkupProvided</code></a>. Prior to 2.0,
 <code>InfoProvided</code> events were recorded during tests and played back after, so that they could appear
 after the test text in the standard out reporter, and in a color that matched that of the test text. The color of the test text (green
 if passed, red if failed, yellow if pending, etc.) could not be known until after the test had completed. By sending recorded events along
@@ -312,7 +311,7 @@ a test has been received.</li>
 
 <ul>
 <li>Added the <a href='@docUrl("org.scalatest.selenium.WebBrowser")'>ScalaTest Selenium DSL</a>.</li>
-<li>Added an HTML reporter. Here's an <a href="http://www.artima.com/html-scalatest-2.0.M5">example HTML report</a>.</li>
+<li>Added an HTML reporter. Here's an <a href="https://www.artima.com/html-scalatest-2.0.M5">example HTML report</a>.</li>
 <li>To make thread dumps more clear, gave useful names to ScalaTest threads: The main thread is now <code>ScalaTest-main</code>. The run thread is <code>ScalaTest-run</code>.
     The dispatcher thread is <code>ScalaTest-dispatcher</code>. Thread-pool threads for parallel execution are <code>ScalaTest-N</code>. And main or thread-pool threads running
     test suites are renamed to <code>ScalaTest-running-&lt;name of suite&gt;</code>, then changed back again once the suite has completed.</li>
@@ -320,7 +319,7 @@ a test has been received.</li>
 <li>Added <a href='@docUrl("org.scalatest.tags.Slow")'><code>Slow</code></a> tag for marking slow tests.</li>
 <li>Added trait <a href='@docUrl("org.scalautils.TimesOnInt")'><code>TimesOnInt</code></a>, which allows you to repeatedly
 execute a block of code an integer number of times via syntax such as, <code>3 times println</code>.</li>
-<li>Added <a href="http://www.scalautils.org/user_guide/OrAndEvery"><code>Or</code> and <code>Every</code></a> to ScalaUtils, allowing you to
+<li>Added <a href="https://www.scalactic.org/user_guide/OrAndEvery"><code>Or</code> and <code>Every</code></a> to ScalaUtils, allowing you to
 represent errors in production code as &ldquo;alternate return values&rdquo; (like Either) and to optionally accumulate errors.</li>
 </ul>
 </ul>
@@ -427,5 +426,4 @@ would like to thank all our users for their suggestions and input, everyone who 
 our financial sponsors (who prefer to remain unamed). Without your guidance and support, ScalaTest 2.0 would not have been possible.
 </p>
 
-</div>
 }
