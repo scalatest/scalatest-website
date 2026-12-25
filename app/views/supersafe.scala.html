@@ -30,6 +30,11 @@ errors do not exist in your code. (See the
 on installing SuperSafe Community Edition.)
 </p>
 
+<p>
+<em>Note: SuperSafe is for Scala 2 only. Scala 3 itself fixed most of the issues that SuperSafe finds in Scala 2 code, so
+there is no SuperSafe for Scala 3.</em>
+</p>
+
 <pre class="scala">
 scala&gt; <span class="reserved">import</span> org.scalatest._
 <span class="lineComment">import org.scalatest._</span>
@@ -141,11 +146,11 @@ If you are using sbt as your build tool, you can install the SuperSafe Community
 </p>
 
 <p>
-1. Add the <em>Artima Maven Repository</em> as a resolver in ~/.sbt/0.13/global.sbt, like this:
+1. Add the <em>Artima Maven Repository</em> as a resolver in <code>~/.sbt/1.0/global.sbt</code> (or <code>~/.sbt/0.13/global.sbt</code> if you're using SBT 0.13.x), like this:
 </p>
 
 <pre class="stGrayback">
-resolvers += "Artima Maven Repository" at "http://repo.artima.com/releases"
+resolvers += "Artima Maven Repository" at "https://repo.artima.com/releases"
 </pre>
 
 <p>

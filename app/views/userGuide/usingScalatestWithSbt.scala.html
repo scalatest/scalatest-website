@@ -41,12 +41,12 @@ The dependency on <a href="https://www.scalactic.org">Scalactic</a>, ScalaTest's
 </p>
 
 <p>
-2. We also recommend you also include the <a href="/supersafe">SuperSafe Community Edition</a> Scala compiler plugin, which will flag errors in your ScalaTest (and
-Scalactic) code at compile time, by first adding this line to <code>~/.sbt/0.13/global.sbt</code>:
+2. If you're using Scala 2, we also recommend you include the <a href="/supersafe">SuperSafe Community Edition</a> Scala compiler plugin (not supported for Scala 3), which will flag errors in your ScalaTest (and
+Scalactic) code at compile time, by first adding this line to <code>~/.sbt/1.0/global.sbt</code> (or <code>~/.sbt/0.13/global.sbt</code> if you're using SBT 0.13.x):
 </p>
 
 <pre class="stHighlighted">
-resolvers += <span class="stQuotedString">"Artima Maven Repository"</span> at <span class="stQuotedString">"http://repo.artima.com/releases"</span>
+resolvers += <span class="stQuotedString">"Artima Maven Repository"</span> at <span class="stQuotedString">"https://repo.artima.com/releases"</span>
 </pre>
 
 <p>
