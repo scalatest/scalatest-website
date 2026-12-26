@@ -109,10 +109,10 @@ See the release notes for ScalaTest 1.6.1 for information on the enhancements th
 <li>Changed the test names in <code>FeatureSpec</code> and <code>FixtureFeatureSpec</code> so they include <code>"Scenario:"</code>. Given this <code>FeatureSpec</code>:
 
 <pre>
-class MySpec extends FeatureSpec {
-  feature("Remote control mute button") {
-    scenario("Mute button pressed when TV not muted") {}
-    scenario("Mute button pressed when TV is muted") {}
+<span class="stReserved">class</span> <span class="stType">MySpec</span> <span class="stReserved">extends</span> <span class="stType">FeatureSpec</span> {
+  feature(<span class="stQuotedString">"Remote control mute button"</span>) {
+    scenario(<span class="stQuotedString">"Mute button pressed when TV not muted"</span>) {}
+    scenario(<span class="stQuotedString">"Mute button pressed when TV is muted"</span>) {}
   }
 }
 </pre>

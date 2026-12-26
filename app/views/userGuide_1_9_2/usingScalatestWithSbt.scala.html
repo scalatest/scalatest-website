@@ -26,7 +26,7 @@ In sbt version 0.10 and higher, simply add a line like this to your project file
 </p>
 
 <pre class="stGrayback">
-libraryDependencies += "org.scalatest" %% "scalatest" % "1.6.1" % "test"
+libraryDependencies += <span class="stQuotedString">"org.scalatest"</span> %% <span class="stQuotedString">"scalatest"</span> % <span class="stQuotedString">"1.6.1"</span> % <span class="stQuotedString">"test"</span>
 </pre>
 
 <p>
@@ -35,7 +35,7 @@ If you're using 2.8.1 or 2.8.2, you can write this:
 </p>
 
 <pre class="stGrayback">
-libraryDependencies += "org.scalatest" %% "scalatest" % "1.5.1" % "test"
+libraryDependencies += <span class="stQuotedString">"org.scalatest"</span> %% <span class="stQuotedString">"scalatest"</span> % <span class="stQuotedString">"1.5.1"</span> % <span class="stQuotedString">"test"</span>
 </pre>
 
 <p>
@@ -77,7 +77,7 @@ To pass arguments from sbt to ScalaTest you can either add test options globally
 </p>
 
 <pre class="stGrayback">
-testOptions in Test += Tests.Argument("-oD")
+testOptions in <span class="stType">Test</span> += <span class="stType">Tests</span>.<span class="stType">Argument</span>(<span class="stQuotedString">"-oD"</span>)
 </pre>
 
 <p>
@@ -85,7 +85,7 @@ Or if you are using more than one test framework, like this:
 </p>
 
 <pre class="stGrayback">
-testOptions in Test += Tests.Argument(TestFrameworks.ScalaTest, "-oD")
+testOptions in <span class="stType">Test</span> += <span class="stType">Tests</span>.<span class="stType">Argument</span>(<span class="stType">TestFrameworks</span>.<span class="stType">ScalaTest</span>, <span class="stQuotedString">"-oD"</span>)
 </pre>
 
 <p>

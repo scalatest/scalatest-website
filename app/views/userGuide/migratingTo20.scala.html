@@ -204,10 +204,10 @@ that any tests ran, just that no test failed and no suite aborted.)
 
 <pre class="stHighlighted">
 <span class="stReserved">abstract</span> <span class="stReserved">override</span> <span class="stReserved">def</span> runTests(testName: <span class="stType">Option</span>[<span class="stType">String</span>], args: <span class="stType">Args</span>): <span class="stType">Status</span> = {
-  if (driverSupported)
+  <span class="stReserved">if</span> (driverSupported)
     <span class="stReserved">super</span>.runTests(testName, args)
-  else {
-    alert(<span class="stQuotedString">"Cancelling "</span> + this.suiteName + <span class="stQuotedString">" : "</span> + browserType + <span class="stQuotedString">" not installed"</span>)
+  <span class="stReserved">else</span> {
+    alert(<span class="stQuotedString">"Cancelling "</span> + <span class="stReserved">this</span>.suiteName + <span class="stQuotedString">" : "</span> + browserType + <span class="stQuotedString">" not installed"</span>)
     <span class="stType">SucceededStatus</span>
   }
 }

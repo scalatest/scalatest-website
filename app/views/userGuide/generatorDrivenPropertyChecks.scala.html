@@ -45,8 +45,8 @@ For an example of trait <code>ScalaCheckDrivenPropertyChecks</code> in action, i
 <pre class="stHighlighted">
 <span class="stReserved">class</span> <span class="stType">Fraction</span>(n: <span class="stType">Int</span>, d: <span class="stType">Int</span>) {
 <br />  require(d != <span class="stLiteral">0</span>)
-  require(d != Integer.MIN_VALUE)
-  require(n != Integer.MIN_VALUE)
+  require(d != <span class="stType">Integer</span>.MIN_VALUE)
+  require(n != <span class="stType">Integer</span>.MIN_VALUE)
 <br />  <span class="stReserved">val</span> numer = <span class="stReserved">if</span> (d < <span class="stLiteral">0</span>) -<span class="stLiteral">1</span> * n <span class="stReserved">else</span> n
   <span class="stReserved">val</span> denom = d.abs
 <br />  <span class="stReserved">override</span> <span class="stReserved">def</span> toString = numer + <span class="stQuotedString">" / "</span> + denom
@@ -60,8 +60,8 @@ To test the behavior of <code>Fraction</code>, you could mix in or import the me
 
 <pre class="stHighlighted">
 forAll { (n: <span class="stType">Int</span>, d: <span class="stType">Int</span>) =>
-<br />  whenever (d != <span class="stLiteral">0</span> && d != Integer.MIN_VALUE
-      && n != Integer.MIN_VALUE) {
+<br />  whenever (d != <span class="stLiteral">0</span> && d != <span class="stType">Integer</span>.MIN_VALUE
+      && n != <span class="stType">Integer</span>.MIN_VALUE) {
 <br />    <span class="stReserved">val</span> f = <span class="stReserved">new</span> <span class="stType">Fraction</span>(n, d)
 <br />    <span class="stReserved">if</span> (n < <span class="stLiteral">0</span> && d < <span class="stLiteral">0</span> || n > <span class="stLiteral">0</span> && d > <span class="stLiteral">0</span>)
       f.numer should be > <span class="stLiteral">0</span>
@@ -162,7 +162,7 @@ For example, to create a generator of even integers between (and including) -200
 
 <pre class="stHighlighted">
 <span class="stReserved">import</span> org.scalacheck.Gen
-<br /><span class="stReserved">val</span> evenInts = <span class="stReserved">for</span> (n <- Gen.choose(-<span class="stLiteral">1000</span>, <span class="stLiteral">1000</span>)) <span class="stReserved">yield</span> <span class="stLiteral">2</span> * n
+<br /><span class="stReserved">val</span> evenInts = <span class="stReserved">for</span> (n <- <span class="stType">Gen</span>.choose(-<span class="stLiteral">1000</span>, <span class="stLiteral">1000</span>)) <span class="stReserved">yield</span> <span class="stLiteral">2</span> * n
 </pre>
 
 <p>
@@ -182,8 +182,8 @@ denominator can be <code>Integer.MIN_VALUE</code>, and the passed denominator ca
 </p>
 
 <pre class="stHighlighted">
-whenever (d != <span class="stLiteral">0</span> && d != Integer.MIN_VALUE
-    && n != Integer.MIN_VALUE) &#123; ...
+whenever (d != <span class="stLiteral">0</span> && d != <span class="stType">Integer</span>.MIN_VALUE
+    && n != <span class="stType">Integer</span>.MIN_VALUE) &#123; ...
 </pre>
 
 <p>
@@ -192,7 +192,7 @@ You could in addition define generators for the numerator and denominator that o
 
 <pre class="stHighlighted">
 <span class="stReserved">val</span> validNumers =
-  <span class="stReserved">for</span> (n <- Gen.choose(Integer.MIN_VALUE + <span class="stLiteral">1</span>, Integer.MAX_VALUE)) <span class="stReserved">yield</span> n
+  <span class="stReserved">for</span> (n <- <span class="stType">Gen</span>.choose(<span class="stType">Integer</span>.MIN_VALUE + <span class="stLiteral">1</span>, <span class="stType">Integer</span>.MAX_VALUE)) <span class="stReserved">yield</span> n
 <span class="stReserved">val</span> validDenoms =
   <span class="stReserved">for</span> (d <- validNumers <span class="stReserved">if</span> d != <span class="stLiteral">0</span>) <span class="stReserved">yield</span> d
 </pre>
@@ -203,8 +203,8 @@ You could then use them in the property check like this:
 
 <pre class="stHighlighted">
 forAll (validNumers, validDenoms) { (n: <span class="stType">Int</span>, d: <span class="stType">Int</span>) =>
-<br />  whenever (d != <span class="stLiteral">0</span> && d != Integer.MIN_VALUE
-      && n != Integer.MIN_VALUE) {
+<br />  whenever (d != <span class="stLiteral">0</span> && d != <span class="stType">Integer</span>.MIN_VALUE
+      && n != <span class="stType">Integer</span>.MIN_VALUE) {
 <br />    <span class="stReserved">val</span> f = <span class="stReserved">new</span> <span class="stType">Fraction</span>(n, d)
 <br />    <span class="stReserved">if</span> (n < <span class="stLiteral">0</span> && d < <span class="stLiteral">0</span> || n > <span class="stLiteral">0</span> && d > <span class="stLiteral">0</span>)
       f.numer should be > <span class="stLiteral">0</span>
@@ -235,8 +235,8 @@ in parentheses after <code>forAll</code>, before the property function. Here's a
 
 <pre class="stHighlighted">
 forAll ((validNumers, <span class="stQuotedString">"n"</span>), (validDenoms, <span class="stQuotedString">"d"</span>)) { (n: <span class="stType">Int</span>, d: <span class="stType">Int</span>) =>
-<br />  whenever (d != <span class="stLiteral">0</span> && d != Integer.MIN_VALUE
-      && n != Integer.MIN_VALUE) {
+<br />  whenever (d != <span class="stLiteral">0</span> && d != <span class="stType">Integer</span>.MIN_VALUE
+      && n != <span class="stType">Integer</span>.MIN_VALUE) {
 <br />    <span class="stReserved">val</span> f = <span class="stReserved">new</span> <span class="stType">Fraction</span>(n, d)
 <br />    <span class="stReserved">if</span> (n < <span class="stLiteral">0</span> && d < <span class="stLiteral">0</span> || n > <span class="stLiteral">0</span> && d > <span class="stLiteral">0</span>)
       f.numer should be > <span class="stLiteral">0</span>

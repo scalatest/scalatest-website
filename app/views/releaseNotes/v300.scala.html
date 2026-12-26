@@ -193,7 +193,7 @@ to <code>"TestSuiteMixin"</code>. For example, given this trait from 2.2.6:
 <pre class="stHighlighted">
 <span class="stReserved">trait</span> <span class="stType">YourMixinTrait</span> <span class="stReserved">extends</span> <span class="stType">SuiteMixin</span> { <span class="stReserved">this</span>: <span class="stType">Suite</span> =&gt;
  <span class="stReserved">abstract override def</span> withFixture(test: <span class="stType">NoArgTest</span>): <span class="stType">Outcome</span> = {
-   // ...
+   <span class="stLineComment">// ...</span>
  }
 }
 </pre>
@@ -205,7 +205,7 @@ You will need to add the "Test" prefix, like this:
 <pre class="stHighlighted">
 <span class="stReserved">trait</span> <span class="stType">YourMixinTrait</span> <span class="stReserved">extends</span> <span class="stType">TestSuiteMixin</span> { <span class="stReserved">this</span>: <span class="stType">TestSuite</span> =&gt;
  <span class="stReserved">abstract override def</span> withFixture(test: <span class="stType">NoArgTest</span>): <span class="stType">Outcome</span> = {
-   // ...
+   <span class="stLineComment">// ...</span>
  }
 }
 </pre>
@@ -241,7 +241,7 @@ To get the tests running again in any of these styles, ensure an explicit result
 </p>
 
 <pre class="stHighlighted">
-@@Test <span class="stReserved">def</span> verifySomething(): <span class="stType">Unit</span> = {
+@@<span class="stType">Test</span> <span class="stReserved">def</span> verifySomething(): <span class="stType">Unit</span> = {
   <span class="stReserved">val</span> x = <span class="stLiteral">1</span>
   assert(x == <span class="stLiteral">1</span>)
 }

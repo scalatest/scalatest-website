@@ -199,7 +199,7 @@ ScalaUtils 2.0.M6 also includes a <a href='@scaladocsPageUrl("org.scalautils.Tol
 </p>
 
 <pre>
-result should be (2.0 +- 0.1)
+result should be (<span class="stLiteral">2.0</span> +- <span class="stLiteral">0.1</span>)
 </pre>
 
 <p>
@@ -207,10 +207,10 @@ You can now also use the syntax with <code>should equal</code>, <code>shouldEqua
 </p>
 
 <pre>
-result should equal (2.0 +- 0.1)
-result shouldEqual 2.0 +- 0.1
-result shouldBe 2.0 +- 0.1
-result should === (2.0 +- 0.1)
+result should equal (<span class="stLiteral">2.0</span> +- <span class="stLiteral">0.1</span>)
+result shouldEqual <span class="stLiteral">2.0</span> +- <span class="stLiteral">0.1</span>
+result shouldBe <span class="stLiteral">2.0</span> +- <span class="stLiteral">0.1</span>
+result should === (<span class="stLiteral">2.0</span> +- <span class="stLiteral">0.1</span>)
 </pre>
 
 <p>
@@ -218,11 +218,11 @@ Or just with plain-old <code>===</code>, in an assertion in tests or just as par
 </p>
 
 <pre>
-// In tests:
-assert(result === (3.0 +- 0.2))
+<span class="stLineComment">// In tests:</span>
+assert(result === (<span class="stLiteral">3.0</span> +- <span class="stLiteral">0.2</span>))
 
-// In production code:
-if (result === (2.0 +- 0.1)) "close enough" else "sorry"
+<span class="stLineComment">// In production code:</span>
+<span class="stReserved">if</span> (result === (<span class="stLiteral">2.0</span> +- <span class="stLiteral">0.1</span>)) <span class="stQuotedString">"close enough"</span> <span class="stReserved">else</span> <span class="stQuotedString">"sorry"</span>
 </pre>
 
 <h2>Normalization</h2>
@@ -246,11 +246,11 @@ If you just want to use a custom equality for a single comparison, however, you 
 </p>
 
 <pre>
-// In production code:
-if ((result === "hello")(decided by defaultEquality)) true else false
+<span class="stLineComment">// In production code:</span>
+<span class="stReserved">if</span> ((result === <span class="stQuotedString">"hello"</span>)(decided by defaultEquality)) <span class="stReserved">true</span> <span class="stReserved">else</span> <span class="stReserved">false</span>
 
-// In tests:
-result should equal ("hello") (decided by defaultEquality)
+<span class="stLineComment">// In tests:</span>
+result should equal (<span class="stQuotedString">"hello"</span>) (decided by defaultEquality)
 </pre>
 
 <p>
@@ -259,11 +259,11 @@ The explicitly DSL also provides support for specifying a one-off equality that 
 </p>
 
 <pre>
-// In production code:
-if ((result === "hello")(after being lowerCased)) true else false
+<span class="stLineComment">// In production code:</span>
+<span class="stReserved">if</span> ((result === <span class="stQuotedString">"hello"</span>)(after being lowerCased)) <span class="stReserved">true</span> <span class="stReserved">else</span> <span class="stReserved">false</span>
 
-// In tests:
-result should equal ("hello") (after being lowerCased and trimmed)
+<span class="stLineComment">// In tests:</span>
+result should equal (<span class="stQuotedString">"hello"</span>) (after being lowerCased and trimmed)
 </pre>
 
 <p>
@@ -294,11 +294,11 @@ We worked hard to craft error messages that will help you understand what went w
 </p>
 
 <pre>
-val xss =
-  List(
-    List(1, 2, 3),
-    List(1, 2, 3),
-    List(1, 2, 3)
+<span class="stReserved">val</span> xss =
+  <span class="stType">List</span>(
+    <span class="stType">List</span>(<span class="stLiteral">1</span>, <span class="stLiteral">2</span>, <span class="stLiteral">3</span>),
+    <span class="stType">List</span>(<span class="stLiteral">1</span>, <span class="stLiteral">2</span>, <span class="stLiteral">3</span>),
+    <span class="stType">List</span>(<span class="stLiteral">1</span>, <span class="stLiteral">2</span>, <span class="stLiteral">3</span>)
    )
 </pre>
 
@@ -308,7 +308,7 @@ And this inspection:
 
 <pre>
 forAll (xss) { xs =>
-  forAll (xs) { y => y should be < 2 }
+  forAll (xs) { y => y should be < <span class="stLiteral">2</span> }
 }
 </pre>
 
@@ -345,12 +345,12 @@ Here are some examples:
 </p>
 
 <pre>
-all (xs) should be > 0
-atMost (2, xs) should be >= 4
-atLeast (3, xs) should be < 5
-between (2, 3, xs) should (be > 1 and be < 5)
-exactly (2, xs) should be <= 2
-every (xs) should be < 10
+all (xs) should be > <span class="stLiteral">0</span>
+atMost (<span class="stLiteral">2</span>, xs) should be >= <span class="stLiteral">4</span>
+atLeast (<span class="stLiteral">3</span>, xs) should be < <span class="stLiteral">5</span>
+between (<span class="stLiteral">2</span>, <span class="stLiteral">3</span>, xs) should (be > <span class="stLiteral">1</span> and be < <span class="stLiteral">5</span>)
+exactly (<span class="stLiteral">2</span>, xs) should be <= <span class="stLiteral">2</span>
+every (xs) should be < <span class="stLiteral">10</span>
 </pre>
 
 <h2>org.scalatest.Matchers</h2>
@@ -367,7 +367,7 @@ The <code>contain</code> matcher syntax has been greatly enhanced in 2.0.M6, in 
 </p>
 
 <pre>
-xs should contain ("hi")
+xs should contain (<span class="stQuotedString">"hi"</span>)
 </pre>
 
 <p>
@@ -375,15 +375,15 @@ You can also make assertions such as:
 </p>
 
 <pre>
-xs should contain oneOf (1, 2, 3)
-xs should contain noneOf (1, 2, 3)
-xs should contain atLeastOneOf (1, 2, 3)
-xs should contain allOf (1, 2, 3)
-xs should contain only (1, 2, 3)
-xs should contain inOrderOnly (1, 2, 3)
-xs should contain inOrder (1, 2, 3)
-xs should contain theSameElementsAs List(1, 2, 3)
-xs should contain theSameElementsInOrderAs List(1, 2, 3)
+xs should contain oneOf (<span class="stLiteral">1</span>, <span class="stLiteral">2</span>, <span class="stLiteral">3</span>)
+xs should contain noneOf (<span class="stLiteral">1</span>, <span class="stLiteral">2</span>, <span class="stLiteral">3</span>)
+xs should contain atLeastOneOf (<span class="stLiteral">1</span>, <span class="stLiteral">2</span>, <span class="stLiteral">3</span>)
+xs should contain allOf (<span class="stLiteral">1</span>, <span class="stLiteral">2</span>, <span class="stLiteral">3</span>)
+xs should contain only (<span class="stLiteral">1</span>, <span class="stLiteral">2</span>, <span class="stLiteral">3</span>)
+xs should contain inOrderOnly (<span class="stLiteral">1</span>, <span class="stLiteral">2</span>, <span class="stLiteral">3</span>)
+xs should contain inOrder (<span class="stLiteral">1</span>, <span class="stLiteral">2</span>, <span class="stLiteral">3</span>)
+xs should contain theSameElementsAs <span class="stType">List</span>(<span class="stLiteral">1</span>, <span class="stLiteral">2</span>, <span class="stLiteral">3</span>)
+xs should contain theSameElementsInOrderAs <span class="stType">List</span>(<span class="stLiteral">1</span>, <span class="stLiteral">2</span>, <span class="stLiteral">3</span>)
 </pre>
 
 <p>
@@ -392,7 +392,7 @@ type <code>T</code> by via an implicit <code>Equality[T]</code> or the explicitl
 </p>
 
 <pre>
-(result should contain oneOf ("hi", "he", "ho")) (after being trimmed)
+(result should contain oneOf (<span class="stQuotedString">"hi"</span>, <span class="stQuotedString">"he"</span>, <span class="stQuotedString">"ho"</span>)) (after being trimmed)
 </pre>
 
 <h2>Implicit conversions => implicit parameters</h2>
@@ -412,8 +412,8 @@ to be used on more types than in previous versions of ScalaTest, such as strings
 </p>
 
 <pre>
-Some("hi") should contain ("hi")
-"hello" should contain ('e')
+<span class="stType">Some</span>(<span class="stQuotedString">"hi"</span>) should contain (<span class="stQuotedString">"hi"</span>)
+<span class="stQuotedString">"hello"</span> should contain (<span class="stQuotedString">'e'</span>)
 </pre>
 
 <p>
@@ -430,7 +430,7 @@ object did not have a <code>length</code> or <code>getLength</code> method. In S
 </p>
 
 <pre>
-scala&gt; have length 3
+scala&gt; have length <span class="stLiteral">3</span>
 res7: org.scalatest.matchers.MatcherFactory1[Any,org.scalatest.enablers.Length] = have length 3
 </pre>
 
@@ -440,7 +440,7 @@ available for the left-hand type, you'll get a compiler error:
 </p>
 
 <pre>
-scala&gt; 2.0 should have length 3
+scala&gt; <span class="stLiteral">2.0</span> should have length <span class="stLiteral">3</span>
 &lt;console&gt;:21: error: could not find implicit value for parameter len: org.scalatest.enablers.Length[Double]
               2.0 should have length 3
                               ^
@@ -452,7 +452,7 @@ to the left of <code>should</code> is a <code>String</code>:
 </p>
 
 <pre>
-scala&gt; "2.0" should have length 3
+scala&gt; <span class="stQuotedString">"2.0"</span> should have length <span class="stLiteral">3</span>
 </pre>
 
 <p>
@@ -467,23 +467,23 @@ ScalaTest 2.0.M6 also includes other new matcher syntax, for the most part enabl
 
 <pre>
 option shouldBe defined
-partialFunction should be definedAt 8
+partialFunction should be definedAt <span class="stLiteral">8</span>
 file should exist
 otherFile shouldNot exist
 file shouldBe readable
 file shouldBe writable
-"abbccxxx" should startWith regex ("a(b*)(c*)" withGroups ("bb", "cc"))
-result1 shouldBe a [String]
+<span class="stQuotedString">"abbccxxx"</span> should startWith regex (<span class="stQuotedString">"a(b*)(c*)"</span> withGroups (<span class="stQuotedString">"bb"</span>, <span class="stQuotedString">"cc"</span>))
+result1 shouldBe a [<span class="stType">String</span>]
 tummy should not be empty
 list shouldBe sorted
-val ex = the [ArithmeticException] thrownBy { 1 / 0 }
-ex should have message "/ by zero"
-noException should be thrownBy { "hi" }
-an [ArithmeticException] should be thrownBy { 1 / 0 }
-the [StringIndexOutOfBoundsException] thrownBy {
-  "hi".charAt(-1)
-} should have message "String index out of range: -1"
-javaMap should contain oneOf (Entry(2, 3), Entry(3, 4))
+<span class="stReserved">val</span> ex = the [<span class="stType">ArithmeticException</span>] thrownBy { <span class="stLiteral">1</span> / <span class="stLiteral">0</span> }
+ex should have message <span class="stQuotedString">"/ by zero"</span>
+noException should be thrownBy { <span class="stQuotedString">"hi"</span> }
+an [<span class="stType">ArithmeticException</span>] should be thrownBy { <span class="stLiteral">1</span> / <span class="stLiteral">0</span> }
+the [<span class="stType">StringIndexOutOfBoundsException</span>] thrownBy {
+  <span class="stQuotedString">"hi"</span>.charAt(-<span class="stLiteral">1</span>)
+} should have message <span class="stQuotedString">"String index out of range: -1"</span>
+javaMap should contain oneOf (<span class="stType">Entry</span>(<span class="stLiteral">2</span>, <span class="stLiteral">3</span>), <span class="stType">Entry</span>(<span class="stLiteral">3</span>, <span class="stLiteral">4</span>))
 </pre>
 
 <p>
@@ -501,7 +501,7 @@ is invoked contains other than a single element. You can use it like this:
 </p>
 
 <pre>
-set.loneElement should be &lt;= 10
+set.loneElement should be &lt;= <span class="stLiteral">10</span>
 </pre>
 
 <p>
@@ -510,8 +510,8 @@ a <code>Try</code> to be a success or a failure, and something else about the co
 </p>
 
 <pre>
-try1.success.value shouldEqual 3
-try2.failure.exception shouldBe an [ArithmeticException]
+try1.success.value shouldEqual <span class="stLiteral">3</span>
+try2.failure.exception shouldBe an [<span class="stType">ArithmeticException</span>]
 </pre>
 
 <!--
@@ -525,14 +525,14 @@ either <code>be</code> or </code>contain</code>. This facilitates syntax such as
 </p>
 
 <pre>
-val oddNumber = AnMatcher[Int]("odd number") { _ % 2 == 1 }
+<span class="stReserved">val</span> oddNumber = <span class="stType">AnMatcher</span>[<span class="stType">Int</span>](<span class="stQuotedString">"odd number"</span>) { _ % <span class="stLiteral">2</span> == <span class="stLiteral">1</span> }
 
-3 should be an oddNumber
-List(1, 2, 3) should (contain an oddNumber)
+<span class="stLiteral">3</span> should be an oddNumber
+<span class="stType">List</span>(<span class="stLiteral">1</span>, <span class="stLiteral">2</span>, <span class="stLiteral">3</span>) should (contain an oddNumber)
 
-// (Sorry, I just discovered that the parentheses-free syntax shown below
-// is not supported in 2.0.M6. We will add it for 2.0 final. - bv)
-// List(1, 2, 3) should contain an oddNumber
+<span class="stLineComment">// (Sorry, I just discovered that the parentheses-free syntax shown below</span>
+<span class="stLineComment">// is not supported in 2.0.M6. We will add it for 2.0 final. - bv)</span>
+<span class="stLineComment">// List(1, 2, 3) should contain an oddNumber</span>
 </pre>
 -->
 
@@ -568,19 +568,19 @@ Here's an example:
 </p>
 
 <pre>
-scala&gt; import org.scalatest._
+scala&gt; <span class="stReserved">import</span> org.scalatest._
 import org.scalatest._
 
-scala&gt; import Matchers._
+scala&gt; <span class="stReserved">import</span> Matchers._
 import Matchers._
 
-scala&gt; import java.io.File
+scala&gt; <span class="stReserved">import</span> java.io.File
 import java.io.File
 
-scala&gt; def endWithExtension(ext: String) = endWith(ext) compose { (f: File) =&gt; f.getPath }
+scala&gt; <span class="stReserved">def</span> endWithExtension(ext: <span class="stType">String</span>) = endWith(ext) compose { (f: <span class="stType">File</span>) =&gt; f.getPath }
 endWithExtension: (ext: String)org.scalatest.matchers.Matcher[java.io.File]
 
-scala&gt; new File("output.txt") should endWithExtension("txt")
+scala&gt; <span class="stReserved">new</span> <span class="stType">File</span>(<span class="stQuotedString">"output.txt"</span>) should endWithExtension(<span class="stQuotedString">"txt"</span>)
 </pre>
 
 <p>
@@ -589,16 +589,16 @@ with the same function, like this:
 </p>
 
 <pre>
-scala&gt; val f = be &gt; (_: Int)
+scala&gt; <span class="stReserved">val</span> f = be &gt; (_: <span class="stType">Int</span>)
 f: Int =&gt; org.scalatest.matchers.Matcher[Int] = &lt;function1&gt;
 
-scala&gt;   val g = (_: String).toInt
+scala&gt;   <span class="stReserved">val</span> g = (_: <span class="stType">String</span>).toInt
 g: String =&gt; Int = &lt;function1&gt;
 
-scala&gt; val beAsIntsGreaterThan = (f compose g) andThen (_ compose g)
+scala&gt; <span class="stReserved">val</span> beAsIntsGreaterThan = (f compose g) andThen (_ compose g)
 beAsIntsGreaterThan: String =&gt; org.scalatest.matchers.Matcher[String] = &lt;function1&gt;
 
-scala&gt; "8" should beAsIntsGreaterThan ("7")
+scala&gt; <span class="stQuotedString">"8"</span> should beAsIntsGreaterThan (<span class="stQuotedString">"7"</span>)
 </pre>
 
 <p>
@@ -608,7 +608,7 @@ gives no hint that the <code>Int</code>s being compared were parsed from <code>S
 </p>
 
 <pre>
-scala&gt; "7" should beAsIntsGreaterThan ("8")
+scala&gt; <span class="stQuotedString">"7"</span> should beAsIntsGreaterThan (<span class="stQuotedString">"8"</span>)
 org.scalatest.exceptions.TestFailedException: 7 was not greater than 8
 </pre>
 <p>
@@ -621,16 +621,16 @@ Since we needed implicit conversions anyway, I also added a shorthand for compos
 </p>
 
 <pre>
-scala&gt; import matchers._
+scala&gt; <span class="stReserved">import</span> matchers._
 import matchers._
 
-scala&gt; import MatcherProducers._
+scala&gt; <span class="stReserved">import</span> MatcherProducers._
 import MatcherProducers._
 
-scala&gt; val beAsIntsGreaterThan = f composeTwice g // means: (f compose g) andThen (_ compose g)
+scala&gt; <span class="stReserved">val</span> beAsIntsGreaterThan = f composeTwice g <span class="stLineComment">// means: (f compose g) andThen (_ compose g)</span>
 beAsIntsGreaterThan: String =&gt; org.scalatest.matchers.Matcher[String] = &lt;function1&gt;
 
-scala&gt; "8" should beAsIntsGreaterThan ("7")
+scala&gt; <span class="stQuotedString">"8"</span> should beAsIntsGreaterThan (<span class="stQuotedString">"7"</span>)
 </pre>
 
 <p>
@@ -638,7 +638,7 @@ Of course, the error messages are still the original ones:
 </p>
 
 <pre>
-scala&gt; "7" should beAsIntsGreaterThan ("8")
+scala&gt; <span class="stQuotedString">"7"</span> should beAsIntsGreaterThan (<span class="stQuotedString">"8"</span>)
 org.scalatest.exceptions.TestFailedException: 7 was not greater than 8
 </pre>
 
@@ -647,14 +647,14 @@ To modify the error messages, you can use <code>mapResult</code> from <code>Matc
 </p>
 
 <pre>
-scala&gt; val beAsIntsGreaterThan = f composeTwice g mapResult { mr =&gt;
+scala&gt; <span class="stReserved">val</span> beAsIntsGreaterThan = f composeTwice g mapResult { mr =&gt;
      |   mr.copy(
-     |     failureMessageArgs = mr.failureMessageArgs.map((LazyArg(_) { _.toString + ".toInt"})),
-     |     negatedFailureMessageArgs = mr.negatedFailureMessageArgs.map((LazyArg(_) { _.toString + ".toInt"})),
+     |     failureMessageArgs = mr.failureMessageArgs.map((<span class="stType">LazyArg</span>(_) { _.toString + <span class="stQuotedString">".toInt"</span>})),
+     |     negatedFailureMessageArgs = mr.negatedFailureMessageArgs.map((<span class="stType">LazyArg</span>(_) { _.toString + <span class="stQuotedString">".toInt"</span>})),
      |     midSentenceFailureMessageArgs =
-     |       mr.midSentenceFailureMessageArgs.map((LazyArg(_) { _.toString + ".toInt"})),
+     |       mr.midSentenceFailureMessageArgs.map((<span class="stType">LazyArg</span>(_) { _.toString + <span class="stQuotedString">".toInt"</span>})),
      |     midSentenceNegatedFailureMessageArgs = 
-     |       mr.midSentenceNegatedFailureMessageArgs.map((LazyArg(_) { _.toString + ".toInt"}))
+     |       mr.midSentenceNegatedFailureMessageArgs.map((<span class="stType">LazyArg</span>(_) { _.toString + <span class="stQuotedString">".toInt"</span>}))
      |   )
      |  }
 beAsIntsGreaterThan: String =&gt; org.scalatest.matchers.Matcher[String] = &lt;function1&gt;
@@ -665,7 +665,7 @@ Now the error message is clearer:
 </p>
 
 <pre>
-scala&gt; "7" should beAsIntsGreaterThan ("8")
+scala&gt; <span class="stQuotedString">"7"</span> should beAsIntsGreaterThan (<span class="stQuotedString">"8"</span>)
 org.scalatest.exceptions.TestFailedException: 7.toInt was not greater than 8.toInt
 </pre>
 

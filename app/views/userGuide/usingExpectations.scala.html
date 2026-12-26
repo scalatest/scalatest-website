@@ -56,12 +56,12 @@ libraryDependencies += <span class="stQuotedString">"org.scalatest"</span> %% <s
     </p>
 
 <pre class="stHighlighted">
-&lt;dependency&gt;
-  &lt;groupId&gt;org.scalatest&lt;/groupId&gt;
-  &lt;artifactId&gt;scalatest-expectations_@{majorMinorScalaVersion}&lt;/artifactId&gt;
-  &lt;version&gt;@{latestVersion}&lt;/version&gt;
-  &lt;scope&gt;test&lt;/scope&gt;
-&lt;/dependency&gt;
+&lt;<span class="stReserved">dependency</span>&gt;
+  &lt;<span class="stReserved">groupId</span>&gt;org.scalatest&lt;/<span class="stReserved">groupId</span>&gt;
+  &lt;<span class="stReserved">artifactId</span>&gt;scalatest-expectations_@{majorMinorScalaVersion}&lt;/<span class="stReserved">artifactId</span>&gt;
+  &lt;<span class="stReserved">version</span>&gt;@{latestVersion}&lt;/<span class="stReserved">version</span>&gt;
+  &lt;<span class="stReserved">scope</span>&gt;test&lt;/<span class="stReserved">scope</span>&gt;
+&lt;/<span class="stReserved">dependency</span>&gt;
 </pre>
 
     <p>
@@ -123,7 +123,7 @@ expect(<span class="stType">Some</span>(<span class="stLiteral">2</span>).isEmpt
 </pre></p><p>For expressions that are not recognized, the macro currently prints out a string
     representation of the (desugared) AST and adds <code>"was false"</code>. Here are some examples of
     error messages for unrecognized expressions:</p><p><pre class="stHighlighted">
-expect(None.isDefined)
+expect(<span class="stType">None</span>.isDefined)
 <span class="stLineComment">// No(scala.None.isDefined was false)</span>
 
 expect(xs.exists(i =&gt; i &gt; <span class="stLiteral">10</span>))
@@ -150,10 +150,10 @@ expectResult(<span class="stLiteral">2</span>) {
 <span class="stReserved">val</span> s = <span class="stQuotedString">"hi"</span>
 <span class="stReserved">val f = try</span> {
   s.charAt(-<span class="stLiteral">1</span>)
-  No("Failed, should not reach here.")
+  <span class="stType">No</span>(<span class="stQuotedString">"Failed, should not reach here."</span>)
 }
 <span class="stReserved">catch</span> {
-  <span class="stReserved">case</span> _: <span class="stType">IndexOutOfBoundsException</span> =&gt; Yes("Success") <span class="stLineComment"> // Expected, so return yes</span>
+  <span class="stReserved">case</span> _: <span class="stType">IndexOutOfBoundsException</span> =&gt; <span class="stType">Yes</span>(<span class="stQuotedString">"Success"</span>) <span class="stLineComment"> // Expected, so return yes</span>
 }
 </pre></p><p>If <code>charAt</code> throws <code>IndexOutOfBoundsException</code> as expected, control will transfer
     to the catch case, which returns a <code>Yes</code>. If, however, <code>charAt</code> fails to throw an exception,
@@ -164,7 +164,7 @@ expectResult(<span class="stLiteral">2</span>) {
     Here's how you use <code>expectThrows</code>:</p><p><a name="expectThrowsMethod"></a>
     <pre class="stHighlighted">
 <span class="stReserved">val</span> s = <span class="stQuotedString">"hi"</span>
-val r = expectThrows[<span class="stType">IndexOutOfBoundsException</span>] { <span class="stLineComment">// Result type: Fact</span>
+<span class="stReserved">val</span> r = expectThrows[<span class="stType">IndexOutOfBoundsException</span>] { <span class="stLineComment">// Result type: Fact</span>
   s.charAt(-<span class="stLiteral">1</span>)
 }
 </pre></p><p>This code behaves much like the previous example. If <code>charAt</code> throws an instance of <code>IndexOutOfBoundsException</code>,
@@ -257,7 +257,7 @@ expect(a == 1) | expect(b == 2)
 
     <p>
 <pre class="stHighlighted">
-!expect(a == 1)
+!expect(a == <span class="stLiteral">1</span>)
 <span class="stLineComment">// No(!Yes(1 equaled 1))</span>
 </pre>
     </p>

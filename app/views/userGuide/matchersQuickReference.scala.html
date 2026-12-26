@@ -78,7 +78,7 @@
 <tr>
 <td>
 <pre>
-val caught = evaluating {
+<span class="stReserved">val</span> caught = evaluating {
   s.charAt(-<span class="stLiteral">1</span>)
 } should produce [<span class="stType">IndexOutOfBoundsException</span>]
 
@@ -489,7 +489,7 @@ num should beWithinTolerance
 <span class="stReserved">def</span> endWithExtension(ext: <span class="stType">String</span>) =
   endWith(ext) compose { (f: <span class="stType">File</span>) =&gt; f.getPath }
 
-<span class="stReserved">new</span> <span class="stType">File</span>(<span class="stQuotedString">"output.txt"</span>) should endWithExtension("txt")
+<span class="stReserved">new</span> <span class="stType">File</span>(<span class="stQuotedString">"output.txt"</span>) should endWithExtension(<span class="stQuotedString">"txt"</span>)
 </pre>
 </td>
 <td>You can also use matcher composition to create a new matcher given a parameter</td>

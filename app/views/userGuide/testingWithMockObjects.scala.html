@@ -54,8 +54,8 @@ ScalaMock supports three different mocking styles:
 <pre class="stHighlighted">
 <span class="stReserved">val</span> mockCollaborator = mock[<span class="stType">Collaborator</span>]
 
-mockCollaborator expects 'documentAdded withArgs (<span class="stQuotedString">"Document"</span>)
-mockCollaborator expects 'documentChanged withArgs (<span class="stQuotedString">"Document"</span>) repeated <span class="stLiteral">3</span> times
+mockCollaborator expects <span class="stLiteral">'documentAdded</span> withArgs (<span class="stQuotedString">"Document"</span>)
+mockCollaborator expects <span class="stLiteral">'documentChanged</span> withArgs (<span class="stQuotedString">"Document"</span>) repeated <span class="stLiteral">3</span> times
 
 classUnderTest.addDocument(<span class="stQuotedString">"Document"</span>, <span class="stReserved">new</span> <span class="stType">Array[Byte]</span>(<span class="stLiteral">0</span>))
 classUnderTest.addDocument(<span class="stQuotedString">"Document"</span>, <span class="stReserved">new</span> <span class="stType">Array[Byte]</span>(<span class="stLiteral">0</span>))
@@ -111,23 +111,23 @@ all the <code>Turtle</code> trait (interface):</p>
 <p>You can then set expectations on each of the methods within those traits. Here's an example:</p>
 
 <pre class="stHighlighted">
-m expects 'setPosition withArgs (<span class="stLiteral">10.0</span>, <span class="stLiteral">10.0</span>)
-m expects 'forward withArgs (<span class="stLiteral">5.0</span>)
-m expects 'getPosition returning (<span class="stLiteral">15.0</span>, <span class="stLiteral">10.0</span>)
+m expects <span class="stLiteral">'setPosition</span> withArgs (<span class="stLiteral">10.0</span>, <span class="stLiteral">10.0</span>)
+m expects <span class="stLiteral">'forward</span> withArgs (<span class="stLiteral">5.0</span>)
+m expects <span class="stLiteral">'getPosition</span> returning (<span class="stLiteral">15.0</span>, <span class="stLiteral">10.0</span>)
 </pre>
 
 <p>By default, an expectation accepts any arguments and a single call. The following two statements are equivalent:</p>
 
 <pre class="stHighlighted">
-m expects 'forward withArgs (*) once
-m expects 'forward
+m expects <span class="stLiteral">'forward</span> withArgs (*) once
+m expects <span class="stLiteral">'forward</span>
 </pre>
 
 <p>As a convenience, proxy mocks also support the <code>stubs</code> method. The following two statements are equivalent:</p>
 
 <pre class="stHighlighted">
-m expects 'forward anyNumberOfTimes
-m stubs 'forward
+m expects <span class="stLiteral">'forward</span> anyNumberOfTimes
+m stubs <span class="stLiteral">'forward</span>
 </pre>
 
 <a name="generatedMocks"></a>
@@ -162,7 +162,7 @@ m.expects.createTurtle
 <pre class="stHighlighted">
 <span class="stReserved">val</span> m = mock[<span class="stType">Turtle</span>]
 
-m.expects.newInstance('blue)
+m.expects.newInstance(<span class="stLiteral">'blue</span>)
 m.expects.forward(<span class="stLiteral">10.0</span>)
 </pre>
 
@@ -236,13 +236,13 @@ that take repeated parameters. If you're using proxy mocks you will need to use
 the <code>**</code> operator. For example, given:</p>
 
 <pre class="stHighlighted">
-def takesRepeatedParameter(x: <span class="stType">Int</span>, ys: <span class="stType">String</span>*)
+<span class="stReserved">def</span> takesRepeatedParameter(x: <span class="stType">Int</span>, ys: <span class="stType">String</span>*)
 </pre>
 
 <p>you can set an expectation with:</p>
 
 <pre class="stHighlighted">
-m expects 'takesRepeatedParameter withArgs(<span class="stLiteral">42</span>, **(&quot;red&quot;, &quot;green&quot;, &quot;blue&quot;))
+m expects <span class="stLiteral">'takesRepeatedParameter</span> withArgs(<span class="stLiteral">42</span>, **(<span class="stQuotedString">&quot;red&quot;</span>, <span class="stQuotedString">&quot;green&quot;</span>, <span class="stQuotedString">&quot;blue&quot;</span>))
 </pre>
 
 <h4>Predicate matching</h4>
@@ -256,7 +256,7 @@ m expects { where _ &lt; _ }
 
 <pre class="stHighlighted">
 m = mock[<span class="stType">Turtle</span>]
-m expects 'setPosition where { (x: <span class="stType">Double</span>, y: <span class="stType">Double</span>) =&gt; x &lt; y }
+m expects <span class="stLiteral">'setPosition</span> where { (x: <span class="stType">Double</span>, y: <span class="stType">Double</span>) =&gt; x &lt; y }
 </pre>
 
 <h4>Return value</h4>
@@ -288,7 +288,7 @@ m expects (*) onCall { x: <span class="stType">Int</span> =&gt; x + <span class=
 <p>Instead of a return value, a mock can be instructed to throw:</p>
 
 <pre class="stHighlighted">
-m expects (<span class="stQuotedString">&quot;this&quot;</span>, <span class="stQuotedString">&quot;that&quot;</span>) throws new RuntimeException(<span class="stQuotedString">&quot;what's that?&quot;</span>)
+m expects (<span class="stQuotedString">&quot;this&quot;</span>, <span class="stQuotedString">&quot;that&quot;</span>) throws <span class="stReserved">new</span> <span class="stType">RuntimeException</span>(<span class="stQuotedString">&quot;what's that?&quot;</span>)
 </pre>
 
 <h4>Call count</h4>
@@ -329,7 +329,7 @@ inSequence {
   m expects (<span class="stLiteral">1</span>)
   m expects (<span class="stLiteral">2</span>)
 }
-m(<span class="stLiteral">2</span>) // throws ExpectationException
+m(<span class="stLiteral">2</span>) <span class="stLineComment">// throws ExpectationException</span>
 m(<span class="stLiteral">1</span>)
 </pre>
 

@@ -48,7 +48,7 @@ Scala interpreter. Here's an example where the members of <code>should.Matchers<
 <span class="stReserved">import</span> org.scalatest.flatspec._
 <span class="stReserved">import</span> org.scalatest.matchers.should.Matchers._
 
-<span class="stReserved">class</span> <span class="stType">ExampleSpec</span> <span class="stReserved">extends</span> <span class="stType">AnyFlatSpec</span> &#123; // Can use matchers here ...
+<span class="stReserved">class</span> <span class="stType">ExampleSpec</span> <span class="stReserved">extends</span> <span class="stType">AnyFlatSpec</span> &#123; <span class="stLineComment">// Can use matchers here ...</span>
 </pre>
 
 <p>
@@ -162,16 +162,16 @@ simple &quot;explictly&quot; DSL. For example, here's how you could explicitly s
 sides (which must be strings), by transforming them to lowercase:</p>
 
 <pre class="stREPL">
-scala&gt; import org.scalatest.matchers.should.Matchers._
+scala&gt; <span class="stReserved">import</span> org.scalatest.matchers.should.Matchers._
 import org.scalatest.matchers.should.Matchers._
 
-scala&gt; import org.scalactic.Explicitly._
+scala&gt; <span class="stReserved">import</span> org.scalactic.Explicitly._
 import org.scalactic.Explicitly._
 
-scala&gt; import org.scalactic.StringNormalizations._
+scala&gt; <span class="stReserved">import</span> org.scalactic.StringNormalizations._
 import org.scalactic.StringNormalizations._
 
-scala&gt; &quot;Hi&quot; should equal (&quot;hi&quot;) (after being lowerCased)
+scala&gt; <span class="stQuotedString">&quot;Hi&quot;</span> should equal (<span class="stQuotedString">&quot;hi&quot;</span>) (after being lowerCased)
 </pre>
 
 <p>The <code>after</code> <code>being</code> <code>lowerCased</code> expression results in an <code>Equality[String]</code>, which is then passed
@@ -187,13 +187,13 @@ an implicit <code>Equality[T]</code> each time.</p>
 constraints at compile-time between the left and right sides of the equality comparison. Here's an example:</p>
 
 <pre class="stREPL">
-scala&gt; import org.scalatest.matchers.should.Matchers._
+scala&gt; <span class="stReserved">import</span> org.scalatest.matchers.should.Matchers._
 import org.scalatest.matchers.should.Matchers._
 
-scala&gt; import org.scalactic.TypeCheckedTripleEquals._
+scala&gt; <span class="stReserved">import</span> org.scalactic.TypeCheckedTripleEquals._
 import org.scalactic.TypeCheckedTripleEquals._
 
-scala&gt; Some(2) should === (2)
+scala&gt; <span class="stType">Some</span>(<span class="stLiteral">2</span>) should === (<span class="stLiteral">2</span>)
 &lt;console&gt;:17: error: types Some[Int] and Int do not adhere to the equality constraint
 selected for the === and !== operators; the missing implicit parameter is of
 type org.scalactic.Constraint[Some[Int],Int]
@@ -439,22 +439,22 @@ The <code>Emptiness</code> companion object provides implicits for <code>GenTrav
 returns a <code>Boolean</code>. Here are some examples:</p>
 
 <pre class="stREPL">
-scala&gt; import org.scalatest.matchers.should.Matchers._
+scala&gt; <span class="stReserved">import</span> org.scalatest.matchers.should.Matchers._
 import org.scalatest.matchers.should.Matchers._
 
-scala&gt; List.empty shouldBe empty
+scala&gt; <span class="stType">List</span>.empty shouldBe empty
 
-scala&gt; None shouldBe empty
+scala&gt; <span class="stType">None</span> shouldBe empty
 
-scala&gt; Some(1) should not be empty
+scala&gt; <span class="stType">Some</span>(<span class="stLiteral">1</span>) should not be empty
 
-scala&gt; &quot;&quot; shouldBe empty
+scala&gt; <span class="stQuotedString">&quot;&quot;</span> shouldBe empty
 
-scala&gt; new java.util.HashMap[Int, Int] shouldBe empty
+scala&gt; <span class="stReserved">new</span> java.util.<span class="stType">HashMap</span>[<span class="stType">Int</span>, <span class="stType">Int</span>] shouldBe empty
 
-scala&gt; new { def isEmpty = true} shouldBe empty
+scala&gt; <span class="stReserved">new</span> { <span class="stReserved">def</span> isEmpty = <span class="stReserved">true</span>} shouldBe empty
 
-scala&gt; Array(1, 2, 3) should not be empty
+scala&gt; <span class="stType">Array</span>(<span class="stLiteral">1</span>, <span class="stLiteral">2</span>, <span class="stLiteral">3</span>) should not be empty
 </pre>
 
 <a name="workingWithContainers"> </a>
@@ -474,20 +474,20 @@ companion object, implicits are provided for types <code>GenTraversable[E]</code
 Here are some examples:</p>
 
 <pre class="stREPL">
-scala&gt; import org.scalatest.matchers.should.Matchers._
+scala&gt; <span class="stReserved">import</span> org.scalatest.matchers.should.Matchers._
 import org.scalatest.matchers.should.Matchers._
 
-scala&gt; List(1, 2, 3) should contain (2)
+scala&gt; <span class="stType">List</span>(<span class="stLiteral">1</span>, <span class="stLiteral">2</span>, <span class="stLiteral">3</span>) should contain (<span class="stLiteral">2</span>)
 
-scala&gt; Map('a' -&gt; 1, 'b' -&gt; 2, 'c' -&gt; 3) should contain ('b' -&gt; 2)
+scala&gt; <span class="stType">Map</span>(<span class="stQuotedString">'a'</span> -&gt; <span class="stLiteral">1</span>, <span class="stQuotedString">'b'</span> -&gt; <span class="stLiteral">2</span>, <span class="stQuotedString">'c'</span> -&gt; <span class="stLiteral">3</span>) should contain (<span class="stQuotedString">'b'</span> -&gt; <span class="stLiteral">2</span>)
 
-scala&gt; Set(1, 2, 3) should contain (2)
+scala&gt; <span class="stType">Set</span>(<span class="stLiteral">1</span>, <span class="stLiteral">2</span>, <span class="stLiteral">3</span>) should contain (<span class="stLiteral">2</span>)
 
-scala&gt; Array(1, 2, 3) should contain (2)
+scala&gt; <span class="stType">Array</span>(<span class="stLiteral">1</span>, <span class="stLiteral">2</span>, <span class="stLiteral">3</span>) should contain (<span class="stLiteral">2</span>)
 
-scala&gt; &quot;123&quot; should contain ('2')
+scala&gt; <span class="stQuotedString">&quot;123&quot;</span> should contain (<span class="stQuotedString">'2'</span>)
 
-scala&gt; Some(2) should contain (2)
+scala&gt; <span class="stType">Some</span>(<span class="stLiteral">2</span>) should contain (<span class="stLiteral">2</span>)
 </pre>
 
 <p>ScalaTest's implicit methods that provide the <code>Containing[L]</code> type classes require an <code>Equality[E]</code>, where
@@ -499,27 +499,27 @@ implicit conversions are provided in the <code>Containing</code> companion objec
 types of containers of <code>E</code>. Here's an example:</p>
 
 <pre class="stREPL">
-scala&gt; import org.scalatest.matchers.should.Matchers._
+scala&gt; <span class="stReserved">import</span> org.scalatest.matchers.should.Matchers._
 import org.scalatest.matchers.should.Matchers._
 
-scala&gt; List(&quot;Hi&quot;, &quot;Di&quot;, &quot;Ho&quot;) should contain (&quot;ho&quot;)
+scala&gt; <span class="stType">List</span>(<span class="stQuotedString">&quot;Hi&quot;</span>, <span class="stQuotedString">&quot;Di&quot;</span>, <span class="stQuotedString">&quot;Ho&quot;</span>) should contain (<span class="stQuotedString">&quot;ho&quot;</span>)
 org.scalatest.exceptions.TestFailedException: List(Hi, Di, Ho) did not contain element &quot;ho&quot;
         at ...
 
-scala&gt; import org.scalactic.Explicitly._
+scala&gt; <span class="stReserved">import</span> org.scalactic.Explicitly._
 import org.scalactic.Explicitly._
 
-scala&gt; import org.scalactic.StringNormalizations._
+scala&gt; <span class="stReserved">import</span> org.scalactic.StringNormalizations._
 import org.scalactic.StringNormalizations._
 
-scala&gt; (List(&quot;Hi&quot;, &quot;Di&quot;, &quot;Ho&quot;) should contain (&quot;ho&quot;)) (after being lowerCased)
+scala&gt; (<span class="stType">List</span>(<span class="stQuotedString">&quot;Hi&quot;</span>, <span class="stQuotedString">&quot;Di&quot;</span>, <span class="stQuotedString">&quot;Ho&quot;</span>) should contain (<span class="stQuotedString">&quot;ho&quot;</span>)) (after being lowerCased)
 </pre>
 
 <p>Note that when you use the explicitly DSL with <code>contain</code> you need to wrap the entire
 <code>contain</code> expression in parentheses, as shown here.</p>
 
 <pre>
-(List("Hi", "Di", "Ho") should contain ("ho")) (after being lowerCased)
+(<span class="stType">List</span>(<span class="stQuotedString">"Hi"</span>, <span class="stQuotedString">"Di"</span>, <span class="stQuotedString">"Ho"</span>) should contain (<span class="stQuotedString">"ho"</span>)) (after being lowerCased)
 ^                                            ^
 </pre>
 
@@ -537,7 +537,7 @@ contained in the containing object:</p>
 <p>Note that if multiple specified elements appear in the containing object, <code>oneOf</code> will fail:</p>
 
 <pre class="stREPL">
-scala&gt; List(1, 2, 3) should contain oneOf (2, 3, 4)
+scala&gt; <span class="stType">List</span>(<span class="stLiteral">1</span>, <span class="stLiteral">2</span>, <span class="stLiteral">3</span>) should contain oneOf (<span class="stLiteral">2</span>, <span class="stLiteral">3</span>, <span class="stLiteral">4</span>)
 org.scalatest.exceptions.TestFailedException: List(1, 2, 3) did not contain one of (2, 3, 4)
         at ...
 </pre>
@@ -636,7 +636,7 @@ the last 3 element is left out of the right-hand list in the previous example, t
 has three 3's and the right hand side has only two:</p>
 
 <p><pre class="stREPL">
-List(1, 2, 2, 3, 3, 3) should contain theSameElementsAs Vector(3, 2, 3, 1, 2)
+<span class="stType">List</span>(<span class="stLiteral">1</span>, <span class="stLiteral">2</span>, <span class="stLiteral">2</span>, <span class="stLiteral">3</span>, <span class="stLiteral">3</span>, <span class="stLiteral">3</span>) should contain theSameElementsAs <span class="stType">Vector</span>(<span class="stLiteral">3</span>, <span class="stLiteral">2</span>, <span class="stLiteral">3</span>, <span class="stLiteral">1</span>, <span class="stLiteral">2</span>)
 org.scalatest.exceptions.TestFailedException: List(1, 2, 2, 3, 3, 3) did not contain the same
     elements as Vector(3, 2, 3, 1, 2)
         at ...
@@ -769,27 +769,27 @@ All of the inspectors have shorthands in matchers. Here is the full list:</p><ul
 <p>Here are some examples:</p>
 
 <pre class="stREPL">
-scala&gt; import org.scalatest.matchers.should.Matchers._
+scala&gt; <span class="stReserved">import</span> org.scalatest.matchers.should.Matchers._
 import org.scalatest.matchers.should.Matchers._
 
-scala&gt; val xs = List(1, 2, 3, 4, 5)
+scala&gt; <span class="stReserved">val</span> xs = <span class="stType">List</span>(<span class="stLiteral">1</span>, <span class="stLiteral">2</span>, <span class="stLiteral">3</span>, <span class="stLiteral">4</span>, <span class="stLiteral">5</span>)
 xs: List[Int] = List(1, 2, 3, 4, 5)
 
-scala&gt; all (xs) should be &gt; 0
+scala&gt; all (xs) should be &gt; <span class="stLiteral">0</span>
 
-scala&gt; atMost(2, xs) should be &gt;= 4
+scala&gt; atMost(<span class="stLiteral">2</span>, xs) should be &gt;= <span class="stLiteral">4</span>
 
-scala&gt; atLeast(3, xs) should be &lt; 5
+scala&gt; atLeast(<span class="stLiteral">3</span>, xs) should be &lt; <span class="stLiteral">5</span>
 
-scala&gt; between(2, 3, xs) should (be &gt; 1 and be &lt; 5)
+scala&gt; between(<span class="stLiteral">2</span>, <span class="stLiteral">3</span>, xs) should (be &gt; <span class="stLiteral">1</span> and be &lt; <span class="stLiteral">5</span>)
 
-scala&gt; exactly (2, xs) should be &lt;= 2
+scala&gt; exactly (<span class="stLiteral">2</span>, xs) should be &lt;= <span class="stLiteral">2</span>
 
-scala&gt; every (xs) should be &lt; 10
+scala&gt; every (xs) should be &lt; <span class="stLiteral">10</span>
 
-scala&gt; // And one that fails...
+scala&gt; <span class="stLineComment">// And one that fails...</span>
 
-scala&gt; exactly (2, xs) shouldEqual 2
+scala&gt; exactly (<span class="stLiteral">2</span>, xs) shouldEqual <span class="stLiteral">2</span>
 org.scalatest.exceptions.TestFailedException: 'exactly(2)' inspection failed, because only 1 element
     satisfied the assertion block at index 1:
   at index 0, 1 did not equal 2,
@@ -877,23 +877,23 @@ javaMap should contain value <span class="stQuotedString">&quot;Howdy&quot;</spa
 <p>You can also use all the syntax described above for Scala and Java collections on <code>Array</code>s and
 <code>String</code>s. Here are some examples:</p>
 <pre class="stREPL">
-scala&gt; import org.scalatest._
+scala&gt; <span class="stReserved">import</span> org.scalatest._
 import org.scalatest._
 
-scala&gt; import matchers.should.Matchers._
+scala&gt; <span class="stReserved">import</span> matchers.should.Matchers._
 import matchers.should.Matchers._
 
-scala&gt; atLeast (2, Array(1, 2, 3)) should be &gt; 1
+scala&gt; atLeast (<span class="stLiteral">2</span>, <span class="stType">Array</span>(<span class="stLiteral">1</span>, <span class="stLiteral">2</span>, <span class="stLiteral">3</span>)) should be &gt; <span class="stLiteral">1</span>
 
-scala&gt; atMost (2, &quot;halloo&quot;) shouldBe 'o'
+scala&gt; atMost (<span class="stLiteral">2</span>, <span class="stQuotedString">&quot;halloo&quot;</span>) shouldBe <span class="stQuotedString">'o'</span>
 
-scala&gt; Array(1, 2, 3) shouldBe sorted
+scala&gt; <span class="stType">Array</span>(<span class="stLiteral">1</span>, <span class="stLiteral">2</span>, <span class="stLiteral">3</span>) shouldBe sorted
 
-scala&gt; &quot;abcdefg&quot; shouldBe sorted
+scala&gt; <span class="stQuotedString">&quot;abcdefg&quot;</span> shouldBe sorted
 
-scala&gt; Array(1, 2, 3) should contain atMostOneOf (3, 4, 5)
+scala&gt; <span class="stType">Array</span>(<span class="stLiteral">1</span>, <span class="stLiteral">2</span>, <span class="stLiteral">3</span>) should contain atMostOneOf (<span class="stLiteral">3</span>, <span class="stLiteral">4</span>, <span class="stLiteral">5</span>)
 
-scala&gt; &quot;abc&quot; should contain atMostOneOf ('c', 'd', 'e')
+scala&gt; <span class="stQuotedString">&quot;abc&quot;</span> should contain atMostOneOf (<span class="stQuotedString">'c'</span>, <span class="stQuotedString">'d'</span>, <span class="stQuotedString">'e'</span>)
 </pre>
 
 <a name="beAsAnEqualityComparison"> </a>
@@ -1437,16 +1437,16 @@ object. For example, instead of writing this:</p>
 can be more easily created by composing a function with the existing <code>endWith</code> matcher:</p>
 
 <pre class="stREPL">
-scala&gt; import org.scalatest._
+scala&gt; <span class="stReserved">import</span> org.scalatest._
 import org.scalatest._
 
-scala&gt; import matchers.should.Matchers._
+scala&gt; <span class="stReserved">import</span> matchers.should.Matchers._
 import matchers.should.Matchers._
 
-scala&gt; import java.io.File
+scala&gt; <span class="stReserved">import</span> java.io.File
 import java.io.File
 
-scala&gt; def endWithExtension(ext: String) = endWith(ext) compose { (f: File) =&gt; f.getPath }
+scala&gt; <span class="stReserved">def</span> endWithExtension(ext: <span class="stType">String</span>) = endWith(ext) compose { (f: <span class="stType">File</span>) =&gt; f.getPath }
 endWithExtension: (ext: String)org.scalatest.matchers.Matcher[java.io.File]
 </pre>
 
@@ -1456,30 +1456,30 @@ then passes the resulting <code>String</code> to <code>endWith</code>. Thus, you
 <code>endWithExtension</code> like the previous one:</p>
 
 <p><pre class="stREPL">
-scala&gt; new File(&quot;output.txt&quot;) should endWithExtension(&quot;txt&quot;)
+scala&gt; <span class="stReserved">new</span> <span class="stType">File</span>(<span class="stQuotedString">&quot;output.txt&quot;</span>) should endWithExtension(<span class="stQuotedString">&quot;txt&quot;</span>)
 </pre></p>
 
 <p>In addition, by composing twice, you can modify the type of both sides of a match statement
 with the same function, like this:</p>
 
 <pre class="stREPL">
-scala&gt; val f = be &gt; (_: Int)
+scala&gt; <span class="stReserved">val</span> f = be &gt; (_: <span class="stType">Int</span>)
 f: Int =&gt; org.scalatest.matchers.Matcher[Int] = &lt;function1&gt;
 
-scala&gt; val g = (_: String).toInt
+scala&gt; <span class="stReserved">val</span> g = (_: <span class="stType">String</span>).toInt
 g: String =&gt; Int = &lt;function1&gt;
 
-scala&gt; val beAsIntsGreaterThan = (f compose g) andThen (_ compose g)
+scala&gt; <span class="stReserved">val</span> beAsIntsGreaterThan = (f compose g) andThen (_ compose g)
 beAsIntsGreaterThan: String =&gt; org.scalatest.matchers.Matcher[String] = &lt;function1&gt;
 
-scala&gt; &quot;8&quot; should beAsIntsGreaterThan (&quot;7&quot;)
+scala&gt; <span class="stQuotedString">&quot;8&quot;</span> should beAsIntsGreaterThan (<span class="stQuotedString">&quot;7&quot;</span>)
 </pre>
 
 <p>At this point, however, the error message for the <code>beAsIntsGreaterThan</code>
 gives no hint that the <code>Int</code>s being compared were parsed from <code>String</code>s:</p>
 
 <pre class="stREPL">
-scala&gt; &quot;7&quot; should beAsIntsGreaterThan (&quot;8&quot;)
+scala&gt; <span class="stQuotedString">&quot;7&quot;</span> should beAsIntsGreaterThan (<span class="stQuotedString">&quot;8&quot;</span>)
 org.scalatest.exceptions.TestFailedException: 7 was not greater than 8
 </pre>
 
@@ -1488,29 +1488,29 @@ also provides a <code>composeTwice</code> method that performs the <code>compose
 <code>andThen</code> ... <code>compose</code> operation:</p>
 
 <pre class="stREPL">
-scala&gt; import matchers._
+scala&gt; <span class="stReserved">import</span> matchers._
 import matchers._
 
-scala&gt; import MatcherProducers._
+scala&gt; <span class="stReserved">import</span> MatcherProducers._
 import MatcherProducers._
 
-scala&gt; val beAsIntsGreaterThan = f composeTwice g // means: (f compose g) andThen (_ compose g)
+scala&gt; <span class="stReserved">val</span> beAsIntsGreaterThan = f composeTwice g <span class="stLineComment">// means: (f compose g) andThen (_ compose g)</span>
 beAsIntsGreaterThan: String =&gt; org.scalatest.matchers.Matcher[String] = &lt;function1&gt;
 
-scala&gt; &quot;8&quot; should beAsIntsGreaterThan (&quot;7&quot;)
+scala&gt; <span class="stQuotedString">&quot;8&quot;</span> should beAsIntsGreaterThan (<span class="stQuotedString">&quot;7&quot;</span>)
 </pre>
 
 <p>Of course, the error messages is still the same:</p>
 
 <pre class="stREPL">
-scala&gt; &quot;7&quot; should beAsIntsGreaterThan (&quot;8&quot;)
+scala&gt; <span class="stQuotedString">&quot;7&quot;</span> should beAsIntsGreaterThan (<span class="stQuotedString">&quot;8&quot;</span>)
 org.scalatest.exceptions.TestFailedException: 7 was not greater than 8
 </pre>
 
 <p>To modify the error messages, you can use <code>mapResult</code> from <code>MatcherProducers</code>. Here's an example:</p>
 
 <pre class="stREPL">
-scala&gt; val beAsIntsGreaterThan =
+scala&gt; <span class="stReserved">val</span> beAsIntsGreaterThan =
   f composeTwice g mapResult { mr =&gt;
     mr.copy(
       failureMessageArgs =
@@ -1533,7 +1533,7 @@ instances that lazily apply the given prettification functions to the <code>toSt
 Now the error message is clearer:</p>
 
 <pre class="stREPL">
-scala&gt; &quot;7&quot; should beAsIntsGreaterThan (&quot;8&quot;)
+scala&gt; <span class="stQuotedString">&quot;7&quot;</span> should beAsIntsGreaterThan (<span class="stQuotedString">&quot;8&quot;</span>)
 org.scalatest.exceptions.TestFailedException: &quot;7&quot;.toInt was not greater than &quot;8&quot;.toInt
 </pre>
 

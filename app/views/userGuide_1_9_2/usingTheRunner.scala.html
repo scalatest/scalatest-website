@@ -30,11 +30,11 @@ All of these arguments are described in more detail below. Here's a summary:
 </p>
 
 <pre class="stGrayback">
-scala [-classpath scalatest-&lt;version&gt;.jar:...] org.scalatest.tools.Runner 
-[-D&lt;key&gt;=&lt;value&gt; [...]] [-p &lt;runpath&gt;] [reporter [...]] 
-[-n &lt;includes&gt;] [-l &lt;excludes&gt;] [-c] [-s &lt;suite class name&gt; 
-[...]] [-j &lt;junit class name&gt; [...]] [-m &lt;members-only suite path&gt; 
-[...]] [-w &lt;wildcard suite path&gt; [...]] [-t &lt;TestNG config file 
+scala [-classpath scalatest-&lt;version&gt;.jar:...] org.scalatest.tools.<span class="stType">Runner</span> 
+[-<span class="stType">D</span>&lt;key&gt;=&lt;value&gt; [...]] [-p &lt;runpath&gt;] [reporter [...]] 
+[-n &lt;includes&gt;] [-l &lt;excludes&gt;] [-c] [-s &lt;suite <span class="stReserved">class</span> name&gt; 
+[...]] [-j &lt;junit <span class="stReserved">class</span> name&gt; [...]] [-m &lt;members-only suite path&gt; 
+[...]] [-w &lt;wildcard suite path&gt; [...]] [-t &lt;<span class="stType">TestNG</span> config file 
 path&gt; [...]]
 </pre>
 
@@ -42,7 +42,7 @@ path&gt; [...]]
 The simplest way to start <code>Runner</code> is to specify the directory containing your compiled tests as the sole element of the runpath, for example:
 </p>
 
-<pre class="stGrayback">scala -classpath scalatest-&lt;version&gt;.jar org.scalatest.tools.Runner -p compiled_tests</pre>
+<pre class="stGrayback">scala -classpath scalatest-&lt;version&gt;.jar org.scalatest.tools.<span class="stType">Runner</span> -p compiled_tests</pre>
 
 <p>
 Given the previous command, <code>Runner</code> will discover and execute all <code>Suite</code>s in the <code>compiled_tests</code> directory and its subdirectories,

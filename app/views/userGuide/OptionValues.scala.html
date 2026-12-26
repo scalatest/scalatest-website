@@ -210,9 +210,9 @@ Here's an example:
 </p>
 
 <pre class="stHighlighted">
-@@WrapWith(classOf[Specs1Runner])
+@@<span class="stType">WrapWith</span>(classOf[<span class="stType">Specs1Runner</span>])
 <span class="stReserved">class</span> <span class="stType">LegacySpec</span> <span class="stReserved">extends</span> <span class="stType">Specification</span> {
-  // ...
+  <span class="stLineComment">// ...</span>
 }
 </pre>
 
@@ -221,8 +221,8 @@ The <code>Specs1Runner</code> would need to have a public, no-arg constructor th
 </p>
 
 <pre class="stHighlighted">
-<span class="stReserved">class</span> <span class="stType">Specs1Runner</span>(clazz: Class[_ <: Specification]) {
-  // ...
+<span class="stReserved">class</span> <span class="stType">Specs1Runner</span>(clazz: <span class="stType">Class</span>[_ <: <span class="stType">Specification</span>]) {
+  <span class="stLineComment">// ...</span>
 }
 </pre>
 

@@ -70,7 +70,7 @@ to their default values. A good way to use the ScalaTest shell, therefore, is to
 </p>
 
 <pre class="stREPL">
-scala> import org.scalatest._
+scala> <span class="stReserved">import</span> org.scalatest._
 import org.scalatest._
 </pre>
 
@@ -80,17 +80,17 @@ names, for example:
 </p>
 
 <pre class="stREPL">
-scala> class ArithmeticSuite extends AnyFunSuite with matchers.should.Matchers {
-     |   test("addition works") { 
-     |     1 + 1 should equal (2)
+scala> <span class="stReserved">class</span> <span class="stType">ArithmeticSuite</span> <span class="stReserved">extends</span> <span class="stType">AnyFunSuite</span> <span class="stReserved">with</span> matchers.should.<span class="stType">Matchers</span> {
+     |   test(<span class="stQuotedString">"addition works"</span>) { 
+     |     <span class="stLiteral">1</span> + <span class="stLiteral">1</span> should equal (<span class="stLiteral">2</span>)
      |   } 
-     |   ignore("subtraction works") {
-     |     1 - 1 should equal (0)
+     |   ignore(<span class="stQuotedString">"subtraction works"</span>) {
+     |     <span class="stLiteral">1</span> - <span class="stLiteral">1</span> should equal (<span class="stLiteral">0</span>)
      |   }
-     |   test("multiplication works") {
-     |     1 * 1 should equal (2) 
+     |   test(<span class="stQuotedString">"multiplication works"</span>) {
+     |     <span class="stLiteral">1</span> * <span class="stLiteral">1</span> should equal (<span class="stLiteral">2</span>) 
      |   }
-     |   test("division works") (pending)
+     |   test(<span class="stQuotedString">"division works"</span>) (pending)
      | } 
 defined class ArithmeticSuite
 </pre>
@@ -101,7 +101,7 @@ example, invoke <code>run</code> without qualification:
 </p>
 
 <pre class="stREPL">
-scala> run(new ArithmeticSuite)
+scala> run(<span class="stReserved">new</span> <span class="stType">ArithmeticSuite</span>)
 <span class="stGreen">ArithmeticSuite:
 - addition works</span>
 <span class="stYellow">- subtraction works !!! IGNORED !!!</span>
@@ -118,7 +118,7 @@ durations during a single run, you would write:
 </p>
 
 <pre class="stREPL">
-scala> durations.run(new ArithmeticSuite)
+scala> durations.run(<span class="stReserved">new</span> <span class="stType">ArithmeticSuite</span>)
 <span class="stGreen">ArithmeticSuite:
 - addition works (102 milliseconds)</span>
 <span class="stYellow">- subtraction works !!! IGNORED !!!</span>
@@ -132,7 +132,7 @@ To enable statistics during a single run, you would write:
 </p>
 
 <pre class="stREPL">
-scala> stats.run(new ArithmeticSuite)
+scala> stats.run(<span class="stReserved">new</span> <span class="stType">ArithmeticSuite</span>)
 <span class="stCyan">Run starting. Expected test count is: 3</span>
 <span class="stGreen">ArithmeticSuite:
 - addition works</span>
@@ -152,7 +152,7 @@ And to enable both durations and statistics during a single run, you could write
 </p>
 
 <pre class="stREPL">
-scala> durations.stats.run(new ArithmeticSuite)
+scala> durations.stats.run(<span class="stReserved">new</span> <span class="stType">ArithmeticSuite</span>)
 <span class="stCyan">Run starting. Expected test count is: 3</span>
 <span class="stGreen">ArithmeticSuite:
 - addition works (102 milliseconds)</span>
@@ -177,7 +177,7 @@ To disable color, use <code>nocolor</code>:
 </p>
 
 <pre class="stREPL">
-scala> nocolor.run(new ArithmeticSuite)
+scala> nocolor.run(<span class="stReserved">new</span> <span class="stType">ArithmeticSuite</span>)
 ArithmeticSuite:
 - addition works
 - subtraction works !!! IGNORED !!!
@@ -191,7 +191,7 @@ To enable short stack traces during a single run, use <code>shortstacks</code>:
 </p>
 
 <pre class="stREPL">
-scala> shortstacks.run(new ArithmeticSuite)
+scala> shortstacks.run(<span class="stReserved">new</span> <span class="stType">ArithmeticSuite</span>)
 <span class="stGreen">ArithmeticSuite:
 - addition works (101 milliseconds)</span>
 <span class="stYellow">- subtraction works !!! IGNORED !!!</span>
@@ -218,7 +218,7 @@ if you <em>always</em> like to run with durations and statistics enabled, you co
 <p>
 
 <pre class="stREPL">
-scala> import stats.durations._
+scala> <span class="stReserved">import</span> stats.durations._
 import stats.durations._
 </pre>
 
@@ -227,7 +227,7 @@ Now anytime you run statistics and durations will, by default, be enabled:
 <p>
 
 <pre class="stREPL">
-scala> run(new ArithmeticSuite)
+scala> run(<span class="stReserved">new</span> <span class="stType">ArithmeticSuite</span>)
 <span class="stCyan">Run starting. Expected test count is: 3</span>
 <span class="stGreen">ArithmeticSuite:
 - addition works (9 milliseconds)</span>
@@ -254,7 +254,7 @@ suites to pass to <code>run</code>. Here's a (contrived) example in which <code>
 <p>
 
 <pre class="stREPL">
-scala> run(Suites(new ArithmeticSuite, new ArithmeticSuite, Suites(new ArithmeticSuite, new ArithmeticSuite)))
+scala> run(<span class="stType">Suites</span>(<span class="stReserved">new</span> <span class="stType">ArithmeticSuite</span>, <span class="stReserved">new</span> <span class="stType">ArithmeticSuite</span>, <span class="stType">Suites</span>(<span class="stReserved">new</span> <span class="stType">ArithmeticSuite</span>, <span class="stReserved">new</span> <span class="stType">ArithmeticSuite</span>)))
 <span class="stCyan">Run starting. Expected test count is: 12</span>
 <span class="stGreen">Suites:
 ArithmeticSuite:
@@ -297,7 +297,7 @@ a particular test in a suite, for example, by specifying the test name after the
 <p>
 
 <pre class="stREPL">
-scala> run(new ArithmeticSuite, "addition works")
+scala> run(<span class="stReserved">new</span> <span class="stType">ArithmeticSuite</span>, <span class="stQuotedString">"addition works"</span>)
 <span class="stGreen">ArithmeticSuite:
 - addition works</span>
 </pre>

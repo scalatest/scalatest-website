@@ -42,7 +42,7 @@
     </p>
 
     <pre class="stGrayback">
-libraryDependencies += "org.scalatestplus" %% "junit-@latestJUnit5Version" % "@latestJUnit5PlusVersion" % "test"
+libraryDependencies += <span class="stQuotedString">"org.scalatestplus"</span> %% <span class="stQuotedString">"junit-@latestJUnit5Version"</span> % <span class="stQuotedString">"@latestJUnit5PlusVersion"</span> % <span class="stQuotedString">"test"</span>
 </pre>
 
     <p>
@@ -50,12 +50,12 @@ libraryDependencies += "org.scalatestplus" %% "junit-@latestJUnit5Version" % "@l
     </p>
 
     <pre class="stGrayback">
-&lt;dependency&gt;
-    &lt;groupId&gt;org.scalatestplus&lt;/groupId&gt;
-    &lt;artifactId&gt;junit-@{latestJUnit5Version}_@{majorMinorScalaVersion}&lt;/artifactId&gt;
-    &lt;version&gt;@latestJUnit5PlusVersion&lt;/version&gt;
-    &lt;scope&gt;test&lt;/scope&gt;
-&lt;/dependency&gt;
+&lt;<span class="stReserved">dependency</span>&gt;
+    &lt;<span class="stReserved">groupId</span>&gt;org.scalatestplus&lt;/<span class="stReserved">groupId</span>&gt;
+    &lt;<span class="stReserved">artifactId</span>&gt;junit-@{latestJUnit5Version}_@{majorMinorScalaVersion}&lt;/<span class="stReserved">artifactId</span>&gt;
+    &lt;<span class="stReserved">version</span>&gt;@latestJUnit5PlusVersion&lt;/<span class="stReserved">version</span>&gt;
+    &lt;<span class="stReserved">scope</span>&gt;test&lt;/<span class="stReserved">scope</span>&gt;
+&lt;/<span class="stReserved">dependency</span>&gt;
 </pre>
 
     <p>
@@ -64,19 +64,19 @@ libraryDependencies += "org.scalatestplus" %% "junit-@latestJUnit5Version" % "@l
 
     <pre class="stGrayback">
 dependencies {
-    implementation "org.scala-lang:scala3-library_3:@baseScalaVersion"
+    implementation <span class="stQuotedString">"org.scala-lang:scala3-library_3:@baseScalaVersion"</span>
 
-    testImplementation "org.scalatest:scalatest_3:@latestVersion"
-    testImplementation "org.junit.platform:junit-platform-launcher:1.13.1"
-    testRuntimeOnly "org.junit.platform:junit-platform-engine:1.13.1"
-    testRuntimeOnly "org.scalatestplus:junit-@{latestJUnit5Version}_3:@latestJUnit5PlusVersion"
+    testImplementation <span class="stQuotedString">"org.scalatest:scalatest_3:@latestVersion"</span>
+    testImplementation <span class="stQuotedString">"org.junit.platform:junit-platform-launcher:1.13.1"</span>
+    testRuntimeOnly <span class="stQuotedString">"org.junit.platform:junit-platform-engine:1.13.1"</span>
+    testRuntimeOnly <span class="stQuotedString">"org.scalatestplus:junit-@{latestJUnit5Version}_3:@latestJUnit5PlusVersion"</span>
 }
 
 test {
     useJUnitPlatform {
-        includeEngines 'scalatest'
+        includeEngines <span class="stQuotedString">'scalatest'</span>
         testLogging {
-            events("passed", "skipped", "failed", "standard_error")
+            events(<span class="stQuotedString">"passed"</span>, <span class="stQuotedString">"skipped"</span>, <span class="stQuotedString">"failed"</span>, <span class="stQuotedString">"standard_error"</span>)
         }
     }
 }
@@ -88,20 +88,20 @@ test {
 
     <pre class="stGrayback">
 dependencies {
-    implementation("org.scala-lang:scala3-library_3:@baseScalaVersion")
+    implementation(<span class="stQuotedString">"org.scala-lang:scala3-library_3:@baseScalaVersion"</span>)
 
-    testImplementation("org.scalatest:scalatest_3:@latestVersion")
-    testRuntimeOnly("org.junit.platform:junit-platform-engine:1.13.1")
-    testRuntimeOnly("org.junit.platform:junit-platform-launcher:1.13.1")
-    testRuntimeOnly("org.scalatestplus:junit-@{latestJUnit5Version}_3:@latestJUnit5PlusVersion")
+    testImplementation(<span class="stQuotedString">"org.scalatest:scalatest_3:@latestVersion"</span>)
+    testRuntimeOnly(<span class="stQuotedString">"org.junit.platform:junit-platform-engine:1.13.1"</span>)
+    testRuntimeOnly(<span class="stQuotedString">"org.junit.platform:junit-platform-launcher:1.13.1"</span>)
+    testRuntimeOnly(<span class="stQuotedString">"org.scalatestplus:junit-@{latestJUnit5Version}_3:@latestJUnit5PlusVersion"</span>)
 }
 
 tasks {
     test{
         useJUnitPlatform {
-            includeEngines("scalatest")
+            includeEngines(<span class="stQuotedString">"scalatest"</span>)
             testLogging {
-                events("passed", "skipped", "failed")
+                events(<span class="stQuotedString">"passed"</span>, <span class="stQuotedString">"skipped"</span>, <span class="stQuotedString">"failed"</span>)
             }
         }
     }

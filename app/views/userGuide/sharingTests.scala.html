@@ -26,19 +26,19 @@ contain will be registered as tests in that <code>AnyFlatSpec</code>.  For examp
 <br /><span class="stReserved">class</span> <span class="stType">Stack[T]</span> {
 <br />  <span class="stReserved">val</span> MAX = <span class="stLiteral">10</span>
   <span class="stReserved">private</span> <span class="stReserved">val</span> buf = <span class="stReserved">new</span> <span class="stType">ListBuffer[T]</span>
-<br />  <span class="stReserved">def</span> push(o: T) {
+<br />  <span class="stReserved">def</span> push(o: <span class="stType">T</span>) {
     <span class="stReserved">if</span> (!full)
       buf.prepend(o)
     <span class="stReserved">else</span>
       <span class="stReserved">throw</span> <span class="stReserved">new</span> <span class="stType">IllegalStateException</span>(<span class="stQuotedString">&quot;can't push onto a full stack&quot;</span>)
   }
-<br />  <span class="stReserved">def</span> pop(): T = {
+<br />  <span class="stReserved">def</span> pop(): <span class="stType">T</span> = {
     <span class="stReserved">if</span> (!empty)
       buf.remove(<span class="stLiteral">0</span>)
     <span class="stReserved">else</span>
       <span class="stReserved">throw</span> <span class="stReserved">new</span> <span class="stType">IllegalStateException</span>(<span class="stQuotedString">&quot;can't pop an empty stack&quot;</span>)
   }
-<br />  <span class="stReserved">def</span> peek: T = {
+<br />  <span class="stReserved">def</span> peek: <span class="stType">T</span> = {
     <span class="stReserved">if</span> (!empty)
       buf(<span class="stLiteral">0</span>)
     <span class="stReserved">else</span>
@@ -155,7 +155,7 @@ it should behave like nonFullStack
 }
 </pre></p><p>If you load these classes into the Scala interpreter (with scalatest's JAR file on the class path), and execute it,
 you'll see:</p><p><pre class="stREPL">
-<span class="stGreen">scala&gt; (new SharedTestExampleSpec).execute()
+<span class="stGreen">scala&gt; (<span class="stReserved">new</span> <span class="stType">SharedTestExampleSpec</span>).execute()
 A Stack (when empty)
 - should be empty
 - should complain on peek

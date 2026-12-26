@@ -347,7 +347,7 @@ loan-fixture method. (In this example, the database is simulated with a <code>St
     <span class="stReserved">finally</span> removeDb(dbName) <span class="stLineComment">// clean up the fixture</span>
   }
 <br />  <span class="stReserved">def</span> withFile(testCode: (<span class="stType">File</span>, <span class="stType">FileWriter</span>) =&gt; <span class="stType">Any</span>) {
-    <span class="stReserved">val</span> file = File.createTempFile(<span class="stQuotedString">&quot;hello&quot;</span>, <span class="stQuotedString">&quot;world&quot;</span>) <span class="stLineComment">// create the fixture</span>
+    <span class="stReserved">val</span> file = <span class="stType">File</span>.createTempFile(<span class="stQuotedString">&quot;hello&quot;</span>, <span class="stQuotedString">&quot;world&quot;</span>) <span class="stLineComment">// create the fixture</span>
     <span class="stReserved">val</span> writer = <span class="stReserved">new</span> <span class="stType">FileWriter</span>(file)
     <span class="stReserved">try</span> {
       writer.write(<span class="stQuotedString">&quot;ScalaTest is &quot;</span>) <span class="stLineComment">// set up the fixture</span>
@@ -418,7 +418,7 @@ withFixture(test.toNoArgTest(theFixture))
 <br /><span class="stReserved">class</span> <span class="stType">ExampleSpec</span> <span class="stReserved">extends</span> <span class="stType">FixtureAnyFlatSpec</span> {
 <br />  <span class="stReserved">case</span> <span class="stReserved">class</span> <span class="stType">FixtureParam</span>(file: <span class="stType">File</span>, writer: <span class="stType">FileWriter</span>)
 <br />  <span class="stReserved">def</span> withFixture(test: <span class="stType">OneArgTest</span>) = {
-    <span class="stReserved">val</span> file = File.createTempFile(<span class="stQuotedString">&quot;hello&quot;</span>, <span class="stQuotedString">&quot;world&quot;</span>) <span class="stLineComment">// create the fixture</span>
+    <span class="stReserved">val</span> file = <span class="stType">File</span>.createTempFile(<span class="stQuotedString">&quot;hello&quot;</span>, <span class="stQuotedString">&quot;world&quot;</span>) <span class="stLineComment">// create the fixture</span>
     <span class="stReserved">val</span> writer = <span class="stReserved">new</span> <span class="stType">FileWriter</span>(file)
     <span class="stReserved">val</span> theFixture = <span class="stType">FixtureParam</span>(file, writer)
 <br />    <span class="stReserved">try</span> {

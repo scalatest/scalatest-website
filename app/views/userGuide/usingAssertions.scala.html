@@ -104,7 +104,7 @@ assert(<span class="stType">Some</span>(<span class="stLiteral">2</span>).isEmpt
 </pre></p><p>For expressions that are not recognized, the macro currently prints out a string
 representation of the (desugared) AST and adds <code>"was false"</code>. Here are some examples of
 error messages for unrecognized expressions:</p><p><pre class="stHighlighted">
-assert(None.isDefined)
+assert(<span class="stType">None</span>.isDefined)
 <span class="stLineComment">// Error message: scala.None.isDefined was false</span>
 
 assert(xs.exists(i =&gt; i &gt; <span class="stLiteral">10</span>))

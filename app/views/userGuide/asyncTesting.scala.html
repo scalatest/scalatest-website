@@ -86,41 +86,41 @@
         For clarity, here's the relevant code in a REPL session:
     </p>
 
-    <pre class="scala">scala&gt; import org.scalatest._
+    <pre class="scala">scala&gt; <span class="stReserved">import</span> org.scalatest._
 import org.scalatest._
 
-scala&gt; import Assertions._
+scala&gt; <span class="stReserved">import</span> Assertions._
 import Assertions._
 
-scala&gt; import scala.concurrent.Future
+scala&gt; <span class="stReserved">import</span> scala.concurrent.Future
 import scala.concurrent.Future
 
-scala&gt; import scala.concurrent.ExecutionContext
+scala&gt; <span class="stReserved">import</span> scala.concurrent.ExecutionContext
 import scala.concurrent.ExecutionContext
 
-scala&gt; implicit val executionContext = ExecutionContext.Implicits.global
+scala&gt; <span class="stReserved">implicit</span> <span class="stReserved">val</span> executionContext = <span class="stType">ExecutionContext</span>.<span class="stType">Implicits</span>.global
 executionContext: scala.concurrent.ExecutionContextExecutor = scala.concurrent.impl.ExecutionContextImpl@@26141c5b
 
-scala&gt; def addSoon(addends: Int*): Future[Int] = Future { addends.sum }
+scala&gt; <span class="stReserved">def</span> addSoon(addends: <span class="stType">Int</span>*): <span class="stType">Future</span>[<span class="stType">Int</span>] = <span class="stType">Future</span> { addends.sum }
 addSoon: (addends: Int*)scala.concurrent.Future[Int]
 
-scala&gt; val futureSum: Future[Int] = addSoon(1, 2)
+scala&gt; <span class="stReserved">val</span> futureSum: <span class="stType">Future</span>[<span class="stType">Int</span>] = addSoon(<span class="stLiteral">1</span>, <span class="stLiteral">2</span>)
 futureSum: scala.concurrent.Future[Int] = scala.concurrent.impl.Promise$DefaultPromise@@721f47b2
 
-scala&gt; futureSum map { sum => assert(sum == 3) }
+scala&gt; futureSum map { sum => assert(sum == <span class="stLiteral">3</span>) }
 res0: scala.concurrent.Future[org.scalatest.Assertion] = scala.concurrent.impl.Promise$DefaultPromise@@3955cfcb</pre>
 
     <p>
         The second test has result type <code>Assertion</code>:
     </p>
 
-    <pre class="scala">scala&gt; def addNow(addends: Int*): Int = addends.sum
+    <pre class="scala">scala&gt; <span class="stReserved">def</span> addNow(addends: <span class="stType">Int</span>*): <span class="stType">Int</span> = addends.sum
 addNow: (addends: Int*)Int
 
-scala&gt; val sum: Int = addNow(1, 2)
+scala&gt; <span class="stReserved">val</span> sum: <span class="stType">Int</span> = addNow(<span class="stLiteral">1</span>, <span class="stLiteral">2</span>)
 sum: Int = 3
 
-scala&gt; assert(sum == 3)
+scala&gt; assert(sum == <span class="stLiteral">3</span>)
 res1: org.scalatest.Assertion = Succeeded</pre>
 
     <p>
@@ -233,7 +233,7 @@ res2: org.scalatest.Assertion = Succeeded</pre>
         parallel execution is the default, but to be explicit you can write:
     </p>
 
-    <pre class="stHighlighted">parallelExecution in Test := <span class="stReserved">true</span> <span class="stLineComment">// the default in sbt</span></pre>
+    <pre class="stHighlighted">parallelExecution in <span class="stType">Test</span> := <span class="stReserved">true</span> <span class="stLineComment">// the default in sbt</span></pre>
 
     <p>
         On the JVM, if both <code>ParallelTestExecution</code> is mixed in and parallel execution is enabled in the build, tests in an async-style suite will be started in parallel, using threads
@@ -278,17 +278,17 @@ res2: org.scalatest.Assertion = Succeeded</pre>
         The <code>recoverToSucceededIf</code> method performs a job similar to <code>assertThrows</code>, except in the context of a future. It transforms a <code>Future</code> of any type into a <code>Future[Assertion]</code> that succeeds only if the original future fails with the specified exception. Here's an example in the REPL:
     </p>
 
-    <pre class="scala">scala&gt; import org.scalatest.RecoverMethods._
+    <pre class="scala">scala&gt; <span class="stReserved">import</span> org.scalatest.RecoverMethods._
 import org.scalatest.RecoverMethods._
 
-scala&gt; import scala.concurrent.Future
+scala&gt; <span class="stReserved">import</span> scala.concurrent.Future
 import scala.concurrent.Future
 
-scala&gt; import scala.concurrent.ExecutionContext.Implicits.global
+scala&gt; <span class="stReserved">import</span> scala.concurrent.ExecutionContext.Implicits.global
 import scala.concurrent.ExecutionContext.Implicits.global
 
-scala&gt; recoverToSucceededIf[IllegalStateException] {
-|   Future { throw new IllegalStateException }
+scala&gt; recoverToSucceededIf[<span class="stType">IllegalStateException</span>] {
+|   <span class="stType">Future</span> { <span class="stReserved">throw</span> <span class="stReserved">new</span> <span class="stType">IllegalStateException</span> }
 | }
 res0: scala.concurrent.Future[org.scalatest.Assertion] = ...
 
@@ -299,8 +299,8 @@ res1: Option[scala.util.Try[org.scalatest.Assertion]] = Some(Success(Succeeded))
         Otherwise it fails with an error message similar to those given by <code>assertThrows</code>:
     </p>
 
-    <pre class="scala">scala&gt; recoverToSucceededIf[IllegalStateException] {
-|   Future { throw new RuntimeException }
+    <pre class="scala">scala&gt; recoverToSucceededIf[<span class="stType">IllegalStateException</span>] {
+|   <span class="stType">Future</span> { <span class="stReserved">throw</span> <span class="stReserved">new</span> <span class="stType">RuntimeException</span> }
 | }
 res2: scala.concurrent.Future[org.scalatest.Assertion] = ...
 
@@ -310,8 +310,8 @@ Some(Failure(org.scalatest.exceptions.TestFailedException: Expected exception
 java.lang.IllegalStateException to be thrown, but java.lang.RuntimeException
 was thrown))
 
-scala&gt; recoverToSucceededIf[IllegalStateException] {
-|   Future { 42 }
+scala&gt; recoverToSucceededIf[<span class="stType">IllegalStateException</span>] {
+|   <span class="stType">Future</span> { <span class="stLiteral">42</span> }
 | }
 res4: scala.concurrent.Future[org.scalatest.Assertion] = ...
 
@@ -335,9 +335,9 @@ java.lang.IllegalStateException to be thrown, but no exception was thrown))</pre
         in the REPL:
     </p>
 
-    <pre class="scala">scala&gt; val futureEx =
-|   recoverToExceptionIf[IllegalStateException] {
-|     Future { throw new IllegalStateException("hello") }
+    <pre class="scala">scala&gt; <span class="stReserved">val</span> futureEx =
+|   recoverToExceptionIf[<span class="stType">IllegalStateException</span>] {
+|     <span class="stType">Future</span> { <span class="stReserved">throw</span> <span class="stReserved">new</span> <span class="stType">IllegalStateException</span>(<span class="stQuotedString">"hello"</span>) }
 |   }
 futureEx: scala.concurrent.Future[IllegalStateException] = ...
 
@@ -345,7 +345,7 @@ scala&gt; futureEx.value
 res6: Option[scala.util.Try[IllegalStateException]] =
 Some(Success(java.lang.IllegalStateException: hello))
 
-scala&gt; futureEx map { ex => assert(ex.getMessage == "world") }
+scala&gt; futureEx map { ex => assert(ex.getMessage == <span class="stQuotedString">"world"</span>) }
 res7: scala.concurrent.Future[org.scalatest.Assertion] = ...
 
 scala&gt; res7.value
@@ -381,7 +381,7 @@ Some(Failure(org.scalatest.exceptions.TestFailedException: "[hello]" did not equ
   <span class="stLineComment">// Perform setup here</span>
 
   complete {
-    super.withFixture(test) <span class="stLineComment">// Invoke the test function</span>
+    <span class="stReserved">super</span>.withFixture(test) <span class="stLineComment">// Invoke the test function</span>
   } lastly {
     <span class="stLineComment">// Perform cleanup here</span>
   }
@@ -396,7 +396,7 @@ Some(Failure(org.scalatest.exceptions.TestFailedException: "[hello]" did not equ
 
   <span class="stLineComment">// Perform setup here</span>
 
-  super.withFixture(test) // Invoke the test function
+  <span class="stReserved">super</span>.withFixture(test) <span class="stLineComment">// Invoke the test function</span>
 }</pre>
 
     <p>
@@ -409,7 +409,7 @@ Some(Failure(org.scalatest.exceptions.TestFailedException: "[hello]" did not equ
         Here's an example in which <code>withFixture(NoArgAsyncTest)</code> is used to take a snapshot of the working directory if a test fails, and send that information to the standard output stream:
     </p>
 
-    <pre class="stHighlighted">package org.scalatest.examples.asyncflatspec.noargasynctest
+    <pre class="stHighlighted"><span class="stReserved">package</span> org.scalatest.examples.asyncflatspec.noargasynctest
 
 <span class="stReserved">import</span> java.io.<span class="stType">File</span>
 <span class="stReserved">import</span> org.scalatest._
@@ -441,7 +441,7 @@ Some(Failure(org.scalatest.exceptions.TestFailedException: "[hello]" did not equ
         Running this version of <code>ExampleSpec</code> in the interpreter in a directory with two files, hello.txt and world.txt would give the following output:
     </p>
 
-    <pre class="scala">scala> org.scalatest.run(new ExampleSpec)
+    <pre class="scala">scala> org.scalatest.run(<span class="stReserved">new</span> <span class="stType">ExampleSpec</span>)
 <span class="stGreen">ExampleSpec:
 This test
 - should succeed</span>
@@ -462,7 +462,7 @@ This test
 
   <span class="stLineComment">// Perform setup here</span>
 
-  <span class="stReserved">val</span> futureOutcome = <span class="stReserved">super</span>.withFixture(test) // Invoke the test function
+  <span class="stReserved">val</span> futureOutcome = <span class="stReserved">super</span>.withFixture(test) <span class="stLineComment">// Invoke the test function</span>
 
   futureOutcome change { outcome =>
     <span class="stLineComment">// transform the outcome into a new outcome here</span>
@@ -505,7 +505,7 @@ This test
 <span class="stLineComment">// Defining actor messages</span>
 <span class="stReserved">sealed abstract class</span> <span class="stType">StringOp</span>
 <span class="stReserved">case object</span> <span class="stType">Clear</span> <span class="stReserved">extends</span> <span class="stType">StringOp</span>
-<span class="stReserved">case class</span> Append(value: <span class="stType">String</span>) <span class="stReserved">extends</span> <span class="stType">StringOp</span>
+<span class="stReserved">case class</span> <span class="stType">Append</span>(value: <span class="stType">String</span>) <span class="stReserved">extends</span> <span class="stType">StringOp</span>
 <span class="stReserved">case object</span> <span class="stType">GetValue</span>
 
 <span class="stReserved">class</span> <span class="stType">StringActor</span> { <span class="stLineComment">// Simulating an actor</span>
@@ -548,7 +548,7 @@ This test
 
   it should <span class="stLiteral">"be fun"</span> in { actor =>
     actor ! <span class="stType">Append</span>(<span class="stLiteral">"fun!"</span>)
-    val futureString = actor ? <span class="stType">GetValue</span>
+    <span class="stReserved">val</span> futureString = actor ? <span class="stType">GetValue</span>
     futureString map { s =>
       assert(s == <span class="stLiteral">"ScalaTest is fun!"</span>)
     }

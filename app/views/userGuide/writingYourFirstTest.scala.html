@@ -32,7 +32,7 @@
 <pre class="stHighlighted">
 <span class="stReserved">import</span> org.scalatest.flatspec.AnyFlatSpec
 <br /><span class="stReserved">class</span> <span class="stType">FirstSpec</span> <span class="stReserved">extends</span> <span class="stType">AnyFlatSpec</span> {
-  // tests go here...
+  <span class="stLineComment">// tests go here...</span>
 }
 </pre>
 
@@ -115,10 +115,10 @@ Tests: succeeded 2, failed 0, ignored 0, pending 0</span>
 <pre class="stExamples">
 $ scala -cp .:scalatest-app_@{majorMinorScalaVersion}-@{latestVersion}.jar:scala-xml_2.13-2.1.0.jar
 
-scala&gt; import org.scalatest._
+scala&gt; <span class="stReserved">import</span> org.scalatest._
 import org.scalatest._
 
-scala&gt; run(new StackSpec)
+scala&gt; run(<span class="stReserved">new</span> <span class="stType">StackSpec</span>)
 <span class="stGreen">StackSpec:
 A Stack 
 - should pop values in last-in-first-out order

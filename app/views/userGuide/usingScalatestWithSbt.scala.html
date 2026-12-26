@@ -67,7 +67,7 @@ Just add this to your sbt build:
 </p>
 
 <pre class="stGrayback">
-logBuffered in Test := false
+logBuffered in <span class="stType">Test</span> := <span class="stReserved">false</span>
 </pre>
 
 <h2>Running Tests</h2>
@@ -117,7 +117,7 @@ runs suites in parallel, using its own thread pool.  In case you need to run you
 </p>
 
 <pre class="stGrayback">
-parallelExecution in Test := false
+parallelExecution in <span class="stType">Test</span> := <span class="stReserved">false</span>
 </pre>
 
 <p>
@@ -145,7 +145,7 @@ You can pass arguments to ScalaTest by using <code>testOptions</code> and <code>
 </p>
 
 <pre class="stGrayback">
-testOptions in Test += Tests.Argument(TestFrameworks.ScalaTest, "-oD")
+testOptions in <span class="stType">Test</span> += <span class="stType">Tests</span>.<span class="stType">Argument</span>(<span class="stType">TestFrameworks</span>.<span class="stType">ScalaTest</span>, <span class="stQuotedString">"-oD"</span>)
 </pre>
 
 <p>
@@ -242,7 +242,7 @@ For example, to run a suite using two reporters, the file reporter configured to
 </p>
 
 <pre class="stGrayback">
-testOptions in Test += Tests.Argument(TestFrameworks.ScalaTest, "-f", "result.txt", "-eNDXEHLO")
+testOptions in <span class="stType">Test</span> += <span class="stType">Tests</span>.<span class="stType">Argument</span>(<span class="stType">TestFrameworks</span>.<span class="stType">ScalaTest</span>, <span class="stQuotedString">"-f"</span>, <span class="stQuotedString">"result.txt"</span>, <span class="stQuotedString">"-eNDXEHLO"</span>)
 </pre>
 
 <p>
@@ -272,7 +272,7 @@ You can specify tag names of tests to include or exclude from a run. To specify 
 </p>
 
 <pre class="stGrayback">
-testOptions in Test += Tests.Argument(TestFrameworks.ScalaTest, "-y", "org.scalatest.funspec.AnyFunSpec")
+testOptions in <span class="stType">Test</span> += <span class="stType">Tests</span>.<span class="stType">Argument</span>(<span class="stType">TestFrameworks</span>.<span class="stType">ScalaTest</span>, <span class="stQuotedString">"-y"</span>, <span class="stQuotedString">"org.scalatest.funspec.AnyFunSpec"</span>)
 </pre>
 
 <p>
@@ -280,8 +280,8 @@ If you wanted <code>org.scalatest.funspec.AnyFunSpec</code> as your main unit te
 </p>
 
 <pre class="stGrayback">
-testOptions in Test += Tests.Argument(TestFrameworks.ScalaTest, "-y", "org.scalatest.funspec.AnyFunSpec",
-    "-y", "org.scalatest.propspec.AnyPropSpec", "-y", "org.scalatest.featurespec.AnyFeatureSpec")
+testOptions in <span class="stType">Test</span> += <span class="stType">Tests</span>.<span class="stType">Argument</span>(<span class="stType">TestFrameworks</span>.<span class="stType">ScalaTest</span>, <span class="stQuotedString">"-y"</span>, <span class="stQuotedString">"org.scalatest.funspec.AnyFunSpec"</span>,
+    <span class="stQuotedString">"-y"</span>, <span class="stQuotedString">"org.scalatest.propspec.AnyPropSpec"</span>, <span class="stQuotedString">"-y"</span>, <span class="stQuotedString">"org.scalatest.featurespec.AnyFeatureSpec"</span>)
 </pre>
 
 <p>
@@ -289,8 +289,8 @@ testOptions in Test += Tests.Argument(TestFrameworks.ScalaTest, "-y", "org.scala
 </p>
 
 <pre class="stGrayback">
-testOptions in Test += Tests.Argument(TestFrameworks.ScalaTest, "-y", "org.scalatest.flatspec.AnyFlatSpec",
-    "-y", "org.scalatest.fixture.AnyFlatSpec")
+testOptions in <span class="stType">Test</span> += <span class="stType">Tests</span>.<span class="stType">Argument</span>(<span class="stType">TestFrameworks</span>.<span class="stType">ScalaTest</span>, <span class="stQuotedString">"-y"</span>, <span class="stQuotedString">"org.scalatest.flatspec.AnyFlatSpec"</span>,
+    <span class="stQuotedString">"-y"</span>, <span class="stQuotedString">"org.scalatest.fixture.AnyFlatSpec"</span>)
 </pre>
 
 <p>
@@ -314,7 +314,7 @@ You can request to receive periodic notifications of slowpokes, tests that have 
 </p>
 
 <pre class="stGrayback">
-testOptions in Test += Tests.Argument(TestFrameworks.ScalaTest, "-W", "120", "60")
+testOptions in <span class="stType">Test</span> += <span class="stType">Tests</span>.<span class="stType">Argument</span>(<span class="stType">TestFrameworks</span>.<span class="stType">ScalaTest</span>, <span class="stQuotedString">"-W"</span>, <span class="stQuotedString">"120"</span>, <span class="stQuotedString">"60"</span>)
 </pre>
 
 <p>Slowpoke notifications will be sent via <a href="/scaladoc/3.0.1/index.html#org.scalatest.events.AlertProvided"><code>AlertProvided</code></a> events. The standard out reporter, for example, will report such notifications like:</p>

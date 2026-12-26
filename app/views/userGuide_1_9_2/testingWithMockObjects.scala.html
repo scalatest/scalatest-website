@@ -119,15 +119,15 @@ m expects 'getPosition returning (<span class="stLiteral">15.0</span>, <span cla
 <p>By default, an expectation accepts any arguments and a single call. The following two statements are equivalent:</p>
 
 <pre class="stHighlighted">
-m expects 'forward withArgs (*) once
-m expects 'forward
+m expects <span class="stLiteral">'forward</span> withArgs (*) once
+m expects <span class="stLiteral">'forward</span>
 </pre>
 
 <p>As a convenience, proxy mocks also support the <code>stubs</code> method. The following two statements are equivalent:</p>
 
 <pre class="stHighlighted">
-m expects 'forward anyNumberOfTimes
-m stubs 'forward
+m expects <span class="stLiteral">'forward</span> anyNumberOfTimes
+m stubs <span class="stLiteral">'forward</span>
 </pre>
 
 <a name="generatedMocks"></a>
@@ -546,7 +546,7 @@ would also be needed if you wanted that functionality as well:
 </p>
 
 <pre class="stHighlighted">
-context.setImposteriser(ClassImposteriser.INSTANCE)
+context.setImposteriser(<span class="stType">ClassImposteriser</span>.INSTANCE)
 </pre>
 
 <p>

@@ -166,7 +166,7 @@ If you want to inspect the thrown exception, you can do so like this:
 
 <pre class="stHighlighted">
 <span class="stReserved">val</span> s = <span class="stQuotedString">"hi"</span>
-val thrown = intercept[<span class="stType">IndexOutOfBoundsException</span>] {
+<span class="stReserved">val</span> thrown = intercept[<span class="stType">IndexOutOfBoundsException</span>] {
   s.charAt(-<span class="stLiteral">1</span>)
 }
 assert(thrown.getMessage === <span class="stLiteral">"String index out of range: -1"</span>)

@@ -42,7 +42,7 @@ scala&gt; <span class="reserved">import</span> org.scalatest._
 scala&gt; <span class="reserved">import</span> Assertions._
 <span class="lineComment">import Assertions._</span>
 
-scala&gt; val x = <span class="type">Some</span>(<span class="literal">1</span>)
+scala&gt; <span class="stReserved">val</span> x = <span class="type">Some</span>(<span class="literal">1</span>)
 <span class="lineComment">x: Some[Int] = Some(1)</span>
 
 scala&gt; assert(x === <span class="literal">1</span>)
@@ -54,7 +54,7 @@ http://www.artima.com/supersafe_user_guide.html#safer-equality
        assert(x === 1)
              ^</span>
 
-scala&gt; assert(x !== <span class="literal">1</span>) // Note this assertion would have succeeded
+scala&gt; assert(x !== <span class="literal">1</span>) <span class="stLineComment">// Note this assertion would have succeeded</span>
 <span class="lineComment">&lt;console&gt;:18: error: [Artima SuperSafe] Values of type Some[Int] and Int may
 not be compared with the !== operator. If you really want to compare them for
 inequality, configure Artima SuperSafe to allow those types to be compared for
@@ -77,7 +77,7 @@ http://www.artima.com/supersafe_user_guide.html#safer-equality
        x should equal (<span class="literal">1</span>)
                        ^</span>
 
-scala&gt; x should not equal 1 // Note this assertion would have succeeded
+scala&gt; x should not equal <span class="stLiteral">1</span> <span class="stLineComment">// Note this assertion would have succeeded</span>
 <span class="lineComment">&lt;console&gt;:21: error: [Artima SuperSafe] Values of type Some[Int] and Int may
 not be compared for equality with ScalaTest's not equal matcher syntax. If you
 really want this expression to compile, configure Artima SuperSafe to allow
@@ -107,7 +107,7 @@ http://www.artima.com/supersafe_user_guide.html#safer-equality
        x should === ("hi")
                      ^</span>
 
-scala&gt; List(<span class="literal">1</span>, <span class="literal">2</span>, <span class="literal">3</span>) should contain (<span class="quotedString">"hi"</span>)
+scala&gt; <span class="stType">List</span>(<span class="literal">1</span>, <span class="literal">2</span>, <span class="literal">3</span>) should contain (<span class="quotedString">"hi"</span>)
 <span class="lineComment">&lt;console&gt;:20: error: [Artima SuperSafe] Values of type Int and String may not
 be compared for equality with ScalaTest's contain matcher syntax. If you
 really want this expression to compile, configure Artima SuperSafe to allow
@@ -117,7 +117,7 @@ http://www.artima.com/supersafe_user_guide.html#safer-equality
        List(1, 2, 3) should contain ("hi")
                                      ^</span>
 
-scala&gt; List(<span class="literal">1</span>, <span class="literal">2</span>, <span class="literal">3</span>) should not contain (<span class="quotedString">"ho"</span>)
+scala&gt; <span class="stType">List</span>(<span class="literal">1</span>, <span class="literal">2</span>, <span class="literal">3</span>) should not contain (<span class="quotedString">"ho"</span>)
 <span class="lineComment">&lt;console&gt;:20: error: [Artima SuperSafe] Values of type Int and String may not
 be compared for equality with ScalaTest's contain matcher syntax. If you
 really want this expression to compile, configure Artima SuperSafe to allow
@@ -127,7 +127,7 @@ http://www.artima.com/supersafe_user_guide.html#safer-equality
        List(1, 2, 3) should not contain ("ho")
                                          ^</span>
 
-scala&gt; List(<span class="literal">1</span>, <span class="literal">2</span>, <span class="literal">3</span>) should contain oneOf (<span class="quotedString">"hi"</span>, <span class="quotedString">"ho"</span>)
+scala&gt; <span class="stType">List</span>(<span class="literal">1</span>, <span class="literal">2</span>, <span class="literal">3</span>) should contain oneOf (<span class="quotedString">"hi"</span>, <span class="quotedString">"ho"</span>)
 <span class="lineComment"><console>:20: error: [Artima SuperSafe] Values of type List[Int] and String may not be
 compared for equality with ScalaTest's oneOf matcher syntax. If you really
 want this expression to compile, configure Artima SuperSafe to allow Int and
@@ -150,7 +150,7 @@ If you are using sbt as your build tool, you can install the SuperSafe Community
 </p>
 
 <pre class="stGrayback">
-resolvers += "Artima Maven Repository" at "https://repo.artima.com/releases"
+resolvers += <span class="stQuotedString">"Artima Maven Repository"</span> at <span class="stQuotedString">"https://repo.artima.com/releases"</span>
 </pre>
 
 <p>
@@ -158,7 +158,7 @@ resolvers += "Artima Maven Repository" at "https://repo.artima.com/releases"
 </p>
 
 <pre class="stGrayback">
-addSbtPlugin("com.artima.supersafe" % "sbtplugin" % "@{latestSuperSafeVersion}")
+addSbtPlugin(<span class="stQuotedString">"com.artima.supersafe"</span> % <span class="stQuotedString">"sbtplugin"</span> % <span class="stQuotedString">"@{latestSuperSafeVersion}"</span>)
 </pre>
 
 <p>
@@ -171,22 +171,22 @@ If you are using Maven as your build tool, you can install the community edition
 </p>
 
 <pre class="stGrayback">
-&lt;plugin&gt;
-    &lt;groupId&gt;net.alchim31.maven&lt;/groupId&gt;
-    &lt;artifactId&gt;scala-maven-plugin&lt;/artifactId&gt;
-    &lt;configuration&gt;
-        &lt;compilerPlugins&gt;
-            <b>&lt;compilerPlugin&gt;
-                &lt;groupId&gt;com.artima.supersafe&lt;/groupId&gt;
-                &lt;artifactId&gt;supersafe_@{supersafeScalaVersion}&lt;/artifactId&gt;
-                &lt;version&gt;@{latestSuperSafeVersion}&lt;/version&gt;
-            &lt;/compilerPlugin&gt;</b>
-        &lt;/compilerPlugins&gt;
-    &lt;/configuration&gt;
-    &lt;executions&gt;
+&lt;<span class="stReserved">plugin</span>&gt;
+    &lt;<span class="stReserved">groupId</span>&gt;net.alchim31.maven&lt;/<span class="stReserved">groupId</span>&gt;
+    &lt;<span class="stReserved">artifactId</span>&gt;scala-maven-plugin&lt;/<span class="stReserved">artifactId</span>&gt;
+    &lt;<span class="stReserved">configuration</span>&gt;
+        &lt;<span class="stReserved">compilerPlugins</span>&gt;
+            <b>&lt;<span class="stReserved">compilerPlugin</span>&gt;
+                &lt;<span class="stReserved">groupId</span>&gt;com.artima.supersafe&lt;/<span class="stReserved">groupId</span>&gt;
+                &lt;<span class="stReserved">artifactId</span>&gt;supersafe_@{supersafeScalaVersion}&lt;/<span class="stReserved">artifactId</span>&gt;
+                &lt;<span class="stReserved">version</span>&gt;@{latestSuperSafeVersion}&lt;/<span class="stReserved">version</span>&gt;
+            &lt;/<span class="stReserved">compilerPlugin</span>&gt;</b>
+        &lt;/<span class="stReserved">compilerPlugins</span>&gt;
+    &lt;/<span class="stReserved">configuration</span>&gt;
+    &lt;<span class="stReserved">executions</span>&gt;
         ...
-    &lt;/executions&gt;
-&lt;/plugin&gt;
+    &lt;/<span class="stReserved">executions</span>&gt;
+&lt;/<span class="stReserved">plugin</span>&gt;
 </pre>
 
 <p>

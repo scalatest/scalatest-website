@@ -58,7 +58,7 @@ will be run. Thus to run all tests in a suite from the Scala interpreter, you ca
 </p>
 
 <pre class="stREPL">
-scala> (new ExampleSuite).execute()
+scala> (<span class="stReserved">new</span> <span class="stType">ExampleSuite</span>).execute()
 </pre>
 
 <p>
@@ -66,7 +66,7 @@ To run just the test named <code>"my favorite test"</code> in a suite from the S
 </p>
 
 <pre class="stREPL">
-scala> (new ExampleSuite).execute("my favorite test")
+scala> (<span class="stReserved">new</span> <span class="stType">ExampleSuite</span>).execute(<span class="stQuotedString">"my favorite test"</span>)
 </pre>
 
 <p>
@@ -74,7 +74,7 @@ Or:
 </p>
 
 <pre class="stREPL">
-scala> (new ExampleSuite).execute(testName = "my favorite test")
+scala> (<span class="stReserved">new</span> <span class="stType">ExampleSuite</span>).execute(testName = <span class="stQuotedString">"my favorite test"</span>)
 </pre>
 
 <p>
@@ -89,7 +89,7 @@ a run with the name of an input file:
 </p>
 
 <pre class="stREPL">
-scala> (new ExampleSuite).execute(configMap = Map("inputFileName" -> "in.txt")
+scala> (<span class="stReserved">new</span> <span class="stType">ExampleSuite</span>).execute(configMap = <span class="stType">Map</span>(<span class="stQuotedString">"inputFileName"</span> -> <span class="stQuotedString">"in.txt"</span>)
 </pre>
 
 <p>
@@ -102,7 +102,7 @@ to the standard output in color (via ansi escape characters). If you don't want 
 </p>
 
 <pre class="stREPL">
-scala> (new ExampleSuite).execute(color = false)
+scala> (<span class="stReserved">new</span> <span class="stType">ExampleSuite</span>).execute(color = <span class="stReserved">false</span>)
 </pre>
 
 <p>
@@ -116,7 +116,7 @@ like this:
 </p>
 
 <pre class="stREPL">
-scala> (new ExampleSuite).execute(durations = true)
+scala> (<span class="stReserved">new</span> <span class="stType">ExampleSuite</span>).execute(durations = <span class="stReserved">true</span>)
 </pre>
 
 <p>
@@ -131,7 +131,7 @@ line of test code. If you prefer a short stack trace (10 to 15 stack frames) to 
 </p>
 
 <pre class="stREPL">
-scala> (new ExampleSuite).execute(shortstacks = true)
+scala> (<span class="stReserved">new</span> <span class="stType">ExampleSuite</span>).execute(shortstacks = <span class="stReserved">true</span>)
 </pre>
 
 <p>
@@ -139,7 +139,7 @@ For full stack traces, set <code>fullstacks</code> to true:
 </p>
 
 <pre class="stREPL">
-scala> (new ExampleSuite).execute(fullstacks = true)
+scala> (<span class="stReserved">new</span> <span class="stType">ExampleSuite</span>).execute(fullstacks = <span class="stReserved">true</span>)
 </pre>
 
 <p>
@@ -159,7 +159,7 @@ succeeded, failed, were ignored or marked pending. Here's how you get the stats:
 </p>
 
 <pre class="stREPL">
-scala> (new ExampleSuite).execute(stats = true)
+scala> (<span class="stReserved">new</span> <span class="stType">ExampleSuite</span>).execute(stats = <span class="stReserved">true</span>)
 </pre>
 
 <p>

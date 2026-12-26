@@ -70,7 +70,7 @@ to their default values. A good way to use the ScalaTest shell, therefore, is to
 </p>
 
 <pre class="stREPL">
-scala> import org.scalatest._
+scala> <span class="stReserved">import</span> org.scalatest._
 import org.scalatest._
 </pre>
 
@@ -80,17 +80,17 @@ names, for example:
 </p>
 
 <pre class="stREPL">
-scala> class ArithmeticSuite extends FunSuite with matchers.ShouldMatchers {
-     |   test("addition works") { 
-     |     1 + 1 should equal (2)
+scala> <span class="stReserved">class</span> <span class="stType">ArithmeticSuite</span> <span class="stReserved">extends</span> <span class="stType">FunSuite</span> <span class="stReserved">with</span> matchers.<span class="stType">ShouldMatchers</span> {
+     |   test(<span class="stQuotedString">"addition works"</span>) { 
+     |     <span class="stLiteral">1</span> + <span class="stLiteral">1</span> should equal (<span class="stLiteral">2</span>)
      |   } 
-     |   ignore("subtraction works") {
-     |     1 - 1 should equal (0)
+     |   ignore(<span class="stQuotedString">"subtraction works"</span>) {
+     |     <span class="stLiteral">1</span> - <span class="stLiteral">1</span> should equal (<span class="stLiteral">0</span>)
      |   }
-     |   test("multiplication works") {
-     |     1 * 1 should equal (2) 
+     |   test(<span class="stQuotedString">"multiplication works"</span>) {
+     |     <span class="stLiteral">1</span> * <span class="stLiteral">1</span> should equal (<span class="stLiteral">2</span>) 
      |   }
-     |   test("division works") (pending)
+     |   test(<span class="stQuotedString">"division works"</span>) (pending)
      | } 
 defined class ArithmeticSuite
 </pre>
@@ -177,7 +177,7 @@ To disable color, use <code>nocolor</code>:
 </p>
 
 <pre class="stREPL">
-scala> nocolor.run(new ArithmeticSuite)
+scala> nocolor.run(<span class="stReserved">new</span> <span class="stType">ArithmeticSuite</span>)
 ArithmeticSuite:
 - addition works
 - subtraction works !!! IGNORED !!!
@@ -218,7 +218,7 @@ if you <em>always</em> like to run with durations and statistics enabled, you co
 <p>
 
 <pre class="stREPL">
-scala> import stats.durations._
+scala> <span class="stReserved">import</span> stats.durations._
 import stats.durations._
 </pre>
 

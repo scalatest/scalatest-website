@@ -32,20 +32,20 @@ Here's an example:
 </p>
 
 <pre class="stGrayback">
- &lt;path id="scalatest.classpath"&gt;
-   &lt;pathelement location="${lib}/scalatest.jar"/&gt;
-   &lt;pathelement location="${lib}/scala-library.jar"/&gt;
+ &lt;<span class="stReserved">path</span> id=<span class="stQuotedString">"scalatest.classpath"</span>&gt;
+   &lt;<span class="stReserved">pathelement</span> location=<span class="stQuotedString">"${lib}/scalatest.jar"</span>/&gt;
+   &lt;<span class="stReserved">pathelement</span> location=<span class="stQuotedString">"${lib}/scala-library.jar"</span>/&gt;
    &lt;-- scala-actors.jar needed only for ScalaTest <= 1.9.1 on Scala >= 2.10.0 --&gt;
-   &lt;pathelement location="${lib}/scala-actors.jar"/&gt;
- &lt;/path&gt;
+   &lt;<span class="stReserved">pathelement</span> location=<span class="stQuotedString">"${lib}/scala-actors.jar"</span>/&gt;
+ &lt;/<span class="stReserved">path</span>&gt;
 
- &lt;target name="main" depends="dist"&gt;
-   &lt;taskdef name="scalatest" classname="org.scalatest.tools.ScalaTestAntTask"&gt;
-     &lt;classpath refid="scalatest.classpath"/&gt;
-   &lt;/taskdef&gt;
+ &lt;<span class="stReserved">target</span> name=<span class="stQuotedString">"main"</span> depends=<span class="stQuotedString">"dist"</span>&gt;
+   &lt;<span class="stReserved">taskdef</span> name=<span class="stQuotedString">"scalatest"</span> classname=<span class="stQuotedString">"org.scalatest.tools.ScalaTestAntTask"</span>&gt;
+     &lt;<span class="stReserved">classpath</span> refid=<span class="stQuotedString">"scalatest.classpath"</span>/&gt;
+   &lt;/<span class="stReserved">taskdef</span>&gt;
 
    &lt;scalatest ...
- &lt;/target&gt;
+ &lt;/<span class="stReserved">target</span>&gt;
 </pre>
 
 <p>
@@ -55,9 +55,9 @@ Once defined, you use the task by specifying information in a <code>scalatest</c
 </p>
 
 <pre class="stGrayback">
-  &lt;scalatest ...&gt;
+  &lt;<span class="stReserved">scalatest</span> ...&gt;
     ...
-  &lt;/scalatest&gt;
+  &lt;/<span class="stReserved">scalatest</span>&gt;
 </pre>
 
 <p>
@@ -66,9 +66,9 @@ like this:
 </p>
 
 <pre class="stGrayback">
-  &lt;scalatest&gt;
-    &lt;config name="dbname" value="testdb"/&gt;
-    &lt;config name="server" value="192.168.1.188"/&gt;
+  &lt;<span class="stReserved">scalatest</span>&gt;
+    &lt;<span class="stReserved">config</span> name=<span class="stQuotedString">"dbname"</span> value=<span class="stQuotedString">"testdb"</span>/&gt;
+    &lt;<span class="stReserved">config</span> name=<span class="stQuotedString">"server"</span> value=<span class="stQuotedString">"192.168.1.188"</span>/&gt;
 </pre>
 
 <p>
@@ -77,7 +77,7 @@ You can specify a <a href='@scaladocsPageUrl("org.scalatest.tools.Runner$")#spec
 </p>
 
 <pre class="stGrayback">
-  &lt;scalatest runpath="serviceuitest-1.1beta4.jar:myjini"&gt;
+  &lt;<span class="stReserved">scalatest</span> runpath=<span class="stQuotedString">"serviceuitest-1.1beta4.jar:myjini"</span>&gt;
 </pre>
 
 <p>
@@ -85,11 +85,11 @@ or
 </p>
 
 <pre class="stGrayback">
-  &lt;scalatest&gt;
-    &lt;runpath&gt;
-      &lt;pathelement location="serviceuitest-1.1beta4.jar"/&gt;
-      &lt;pathelement location="myjini"/&gt;
-    &lt;/runpath&gt;
+  &lt;<span class="stReserved">scalatest</span>&gt;
+    &lt;<span class="stReserved">runpath</span>&gt;
+      &lt;<span class="stReserved">pathelement</span> location=<span class="stQuotedString">"serviceuitest-1.1beta4.jar"</span>/&gt;
+      &lt;<span class="stReserved">pathelement</span> location=<span class="stQuotedString">"myjini"</span>/&gt;
+    &lt;/<span class="stReserved">runpath</span>&gt;
 </pre>
 
 <p>
@@ -98,8 +98,8 @@ To add a URL to your runpath, use a <code>&lt;runpathurl&gt;</code> element
 </p>
 
 <pre class="stGrayback">
-  &lt;scalatest&gt;
-    &lt;runpathurl url="http://foo.com/bar.jar"/&gt;
+  &lt;<span class="stReserved">scalatest</span>&gt;
+    &lt;<span class="stReserved">runpathurl</span> url=<span class="stQuotedString">"http://foo.com/bar.jar"</span>/&gt;
 </pre>
 
 <p>
@@ -125,13 +125,13 @@ require additional attributes (the css attribute is optional for the html report
 </p>
 
 <pre class="stGrayback">
-  &lt;scalatest&gt;
-    &lt;reporter type="stdout" config="FD"/&gt;
-    &lt;reporter type="file" filename="test.out"/&gt;
-    &lt;reporter type="memory" filename="target/memory.out"/&gt;
-    &lt;reporter type="junitxml" directory="target"/&gt;
-    &lt;reporter type="html" directory="target" css="src/main/html/mystylesheet.css"/&gt;
-    &lt;reporter type="reporterclass" classname="my.ReporterClass"/&gt;
+  &lt;<span class="stReserved">scalatest</span>&gt;
+    &lt;<span class="stReserved">reporter</span> type=<span class="stQuotedString">"stdout"</span> config=<span class="stQuotedString">"FD"</span>/&gt;
+    &lt;<span class="stReserved">reporter</span> type=<span class="stQuotedString">"file"</span> filename=<span class="stQuotedString">"test.out"</span>/&gt;
+    &lt;<span class="stReserved">reporter</span> type=<span class="stQuotedString">"memory"</span> filename=<span class="stQuotedString">"target/memory.out"</span>/&gt;
+    &lt;<span class="stReserved">reporter</span> type=<span class="stQuotedString">"junitxml"</span> directory=<span class="stQuotedString">"target"</span>/&gt;
+    &lt;<span class="stReserved">reporter</span> type=<span class="stQuotedString">"html"</span> directory=<span class="stQuotedString">"target"</span> css=<span class="stQuotedString">"src/main/html/mystylesheet.css"</span>/&gt;
+    &lt;<span class="stReserved">reporter</span> type=<span class="stQuotedString">"reporterclass"</span> classname=<span class="stQuotedString">"my.ReporterClass"</span>/&gt;
 </pre>
 
 <a name="filtering"></a>
@@ -141,16 +141,16 @@ Specify <a href='@scaladocsPageUrl("org.scalatest.tools.Runner$")#specifyingTags
 </p>
 
 <pre class="stGrayback">
-  &lt;scalatest&gt;
-    &lt;tagsToInclude&gt;
+  &lt;<span class="stReserved">scalatest</span>&gt;
+    &lt;<span class="stReserved">tagsToInclude</span>&gt;
         CheckinTests
         FunctionalTests
-    &lt;/tagsToInclude&gt;
+    &lt;/<span class="stReserved">tagsToInclude</span>&gt;
 
-    &lt;tagsToExclude&gt;
+    &lt;<span class="stReserved">tagsToExclude</span>&gt;
         SlowTests
         NetworkTests
-    &lt;/tagsToExclude&gt;
+    &lt;/<span class="stReserved">tagsToExclude</span>&gt;
 </pre>
 
 <p>
@@ -165,7 +165,7 @@ To specify <a href='@scaladocsPageUrl("org.scalatest.tools.Runner$")#selectingSu
 </p>
 
 <pre class="stGrayback">
-  &lt;scalatest suite="com.artima.serviceuitest.ServiceUITestkit"&gt;
+  &lt;<span class="stReserved">scalatest</span> suite=<span class="stQuotedString">"com.artima.serviceuitest.ServiceUITestkit"</span>&gt;
 </pre>
 
 <p>
@@ -173,8 +173,8 @@ or
 </p>
 
 <pre class="stGrayback">
-  &lt;scalatest&gt;
-    &lt;suite classname="com.artima.serviceuitest.ServiceUITestkit"/&gt;
+  &lt;<span class="stReserved">scalatest</span>&gt;
+    &lt;<span class="stReserved">suite</span> classname=<span class="stQuotedString">"com.artima.serviceuitest.ServiceUITestkit"</span>/&gt;
 </pre>
 
 <!--
@@ -184,9 +184,9 @@ either a 'name' or 'substring' attribute:
 </p>
 
 <pre>
-  &lt;scalatest&gt;
-    &lt;test name="hello test"/&gt;
-    &lt;test substring="hello"/&gt;
+  &lt;<span class="stReserved">scalatest</span>&gt;
+    &lt;<span class="stReserved">test</span> name=<span class="stQuotedString">"hello test"</span>/&gt;
+    &lt;<span class="stReserved">test</span> substring=<span class="stQuotedString">"hello"</span>/&gt;
 </pre>
 -->
 
@@ -197,7 +197,7 @@ either the <code>membersonly</code> or <code>wildcard</code> attributes, or nest
 </p>
 
 <pre class="stGrayback">
-  &lt;scalatest membersonly="com.artima.serviceuitest"&gt;
+  &lt;<span class="stReserved">scalatest</span> membersonly=<span class="stQuotedString">"com.artima.serviceuitest"</span>&gt;
 </pre>
 
 <p>
@@ -205,7 +205,7 @@ or
 </p>
 
 <pre class="stGrayback">
-  &lt;scalatest wildcard="com.artima.joker"&gt;
+  &lt;<span class="stReserved">scalatest</span> wildcard=<span class="stQuotedString">"com.artima.joker"</span>&gt;
 </pre>
 
 <p>
@@ -213,9 +213,9 @@ or
 </p>
 
 <pre class="stGrayback">
-  &lt;scalatest&gt;
-    &lt;membersonly package="com.artima.serviceuitest"/&gt;
-    &lt;wildcard package="com.artima.joker"/&gt;
+  &lt;<span class="stReserved">scalatest</span>&gt;
+    &lt;<span class="stReserved">membersonly</span> package=<span class="stQuotedString">"com.artima.serviceuitest"</span>/&gt;
+    &lt;<span class="stReserved">wildcard</span> package=<span class="stQuotedString">"com.artima.joker"</span>/&gt;
 </pre>
 
 <p>
@@ -226,7 +226,7 @@ be used to improve discovery time or to limit the scope of a test. E.g.:
 </p>
 
 <pre class="stGrayback">
-  &lt;scalatest suffixes="Spec|Suite"&gt;
+  &lt;<span class="stReserved">scalatest</span> suffixes=<span class="stQuotedString">"Spec|Suite"</span>&gt;
 </pre>
 
 <p>
@@ -237,7 +237,7 @@ listed in files written by the memory reporter.  E.g.:
 </p>
 
 <pre class="stGrayback">
-  &lt;scalatest testsfile="target/memory.out"&gt;
+  &lt;<span class="stReserved">scalatest</span> testsfile=<span class="stQuotedString">"target/memory.out"</span>&gt;
 </pre>
 
 <p>
@@ -245,8 +245,8 @@ or
 </p>
 
 <pre class="stGrayback">
-  &lt;scalatest&gt;
-    &lt;testsfile filename="target/memory.out"/&gt;
+  &lt;<span class="stReserved">scalatest</span>&gt;
+    &lt;<span class="stReserved">testsfile</span> filename=<span class="stQuotedString">"target/memory.out"</span>/&gt;
 </pre>
 
 <p>
@@ -276,7 +276,7 @@ run the tests.
 </p>
 
 <pre class="stGrayback">
-  &lt;scalatest maxmemory="1280M"&gt;
+  &lt;<span class="stReserved">scalatest</span> maxmemory=<span class="stQuotedString">"1280M"</span>&gt;
 </pre>
 
 <p>
@@ -287,7 +287,7 @@ you could add the following <code>jvmarg</code> to bump up the JVM's <code>MaxPe
 </p>
 
 <pre class="stGrayback">
-  &lt;jvmarg value="-XX:MaxPermSize=128m"/&gt;
+  &lt;<span class="stReserved">jvmarg</span> value=<span class="stQuotedString">"-XX:MaxPermSize=128m"</span>/&gt;
 </pre>
 
 }

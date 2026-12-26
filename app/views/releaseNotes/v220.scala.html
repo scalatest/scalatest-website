@@ -79,7 +79,7 @@ would need to change:
 </p>
 
 <pre>
-libraryDependencies += "org.scalautils" % "scalautils" % "2.1.7" % "test"
+libraryDependencies += <span class="stQuotedString">"org.scalautils"</span> % <span class="stQuotedString">"scalautils"</span> % <span class="stQuotedString">"2.1.7"</span> % <span class="stQuotedString">"test"</span>
 </pre>
 
 <p>
@@ -87,7 +87,7 @@ to:
 </p>
 
 <pre>
-libraryDependencies += "org.scalactic" % "scalactic" % "2.2.0" % "test"
+libraryDependencies += <span class="stQuotedString">"org.scalactic"</span> % <span class="stQuotedString">"scalactic"</span> % <span class="stQuotedString">"2.2.0"</span> % <span class="stQuotedString">"test"</span>
 </pre>
 
 <a name="enhancedAssertionsErrorMessages"></a>
@@ -97,25 +97,25 @@ libraryDependencies += "org.scalactic" % "scalactic" % "2.2.0" % "test"
 Here are some examples:</p>
 
 <pre>
-scala&gt; import org.scalatest._
+scala&gt; <span class="stReserved">import</span> org.scalatest._
 import org.scalatest._
 
-scala&gt; import Assertions._
+scala&gt; <span class="stReserved">import</span> Assertions._
 import Assertions._
 
-scala&gt; val a = 1
+scala&gt; <span class="stReserved">val</span> a = <span class="stLiteral">1</span>
 a: Int = 1
 
-scala&gt; val b = 2
+scala&gt; <span class="stReserved">val</span> b = <span class="stLiteral">2</span>
 b: Int = 2
 
-scala&gt; val c = 3
+scala&gt; <span class="stReserved">val</span> c = <span class="stLiteral">3</span>
 c: Int = 3
 
-scala&gt; val d = 4
+scala&gt; <span class="stReserved">val</span> d = <span class="stLiteral">4</span>
 d: Int = 4
 
-scala&gt; val num = 1.0
+scala&gt; <span class="stReserved">val</span> num = <span class="stLiteral">1.0</span>
 num: Double = 1.0
 
 scala&gt; assert(a == b || c &gt;= d)
@@ -123,25 +123,25 @@ org.scalatest.exceptions.TestFailedException: <strong>1 did not equal 2, and 3 w
 	at org.scalatest.Assertions$class.newAssertionFailedException(Assertions.scala:422)
 	...
 
-scala&gt; val xs = List(1, 2, 3)
+scala&gt; <span class="stReserved">val</span> xs = <span class="stType">List</span>(<span class="stLiteral">1</span>, <span class="stLiteral">2</span>, <span class="stLiteral">3</span>)
 xs: List[Int] = List(1, 2, 3)
 
-scala&gt; assert(xs.exists(_ == 4))
+scala&gt; assert(xs.exists(_ == <span class="stLiteral">4</span>))
 org.scalatest.exceptions.TestFailedException: <strong>List(1, 2, 3) did not contain 4</strong>
 	at org.scalatest.Assertions$class.newAssertionFailedException(Assertions.scala:422)
 	...
 
-scala&gt; assert("hello".startsWith("h") &amp;&amp; "goodbye".endsWith("y"))
+scala&gt; assert(<span class="stQuotedString">"hello"</span>.startsWith(<span class="stQuotedString">"h"</span>) &amp;&amp; <span class="stQuotedString">"goodbye"</span>.endsWith(<span class="stQuotedString">"y"</span>))
 org.scalatest.exceptions.TestFailedException: <strong>"hello" started with "h", but "goodbye" did not end with "y"</strong>
 	at org.scalatest.Assertions$class.newAssertionFailedException(Assertions.scala:422)
 	...
 
-scala&gt; assert(num.isInstanceOf[Int])
+scala&gt; assert(num.isInstanceOf[<span class="stType">Int</span>])
 org.scalatest.exceptions.TestFailedException: <strong>1.0 was not instance of scala.Int</strong>
 	at org.scalatest.Assertions$class.newAssertionFailedException(Assertions.scala:422)
 	...
 
-scala&gt; assert(Some(2).isEmpty)
+scala&gt; assert(<span class="stType">Some</span>(<span class="stLiteral">2</span>).isEmpty)
 org.scalatest.exceptions.TestFailedException: <strong>Some(2) was not empty</strong>
 	at org.scalatest.Assertions$class.newAssertionFailedException(Assertions.scala:422)
 	...
@@ -156,12 +156,12 @@ error messages for unrecognized expressions:
 </p>
 
 <pre>
-scala&gt; assert(None.isDefined)
+scala&gt; assert(<span class="stType">None</span>.isDefined)
 org.scalatest.exceptions.TestFailedException: <strong>scala.None.isDefined was false</strong>
 	at org.scalatest.Assertions$class.newAssertionFailedException(Assertions.scala:422)
 	...
 
-scala&gt; assert(xs.exists(i =&gt; i &gt; 10))
+scala&gt; assert(xs.exists(i =&gt; i &gt; <span class="stLiteral">10</span>))
 org.scalatest.exceptions.TestFailedException: <strong>xs.exists(((i: Int) =&gt; i.&gt;(10))) was false</strong>
 	at org.scalatest.Assertions$class.newAssertionFailedException(Assertions.scala:422)
         ...
@@ -178,13 +178,13 @@ Note that if a clue string is supplied in the assertion, it will be appended to 
 </p>
 
 <pre>
-scala&gt; val p = true
+scala&gt; <span class="stReserved">val</span> p = <span class="stReserved">true</span>
 p: Boolean = true
 
-scala&gt; val q = false
+scala&gt; <span class="stReserved">val</span> q = <span class="stReserved">false</span>
 q: Boolean = false
 
-scala&gt; assert(p == q, s", though now that I think of it, $p has never equaled $q!")
+scala&gt; assert(p == q, <span class="stQuotedString">s", though now that I think of it, $p has never equaled $q!"</span>)
 org.scalatest.exceptions.TestFailedException: <strong>true did not equal false, though now that I
           think of it, true has never equaled false!</strong>
 	at org.scalatest.Assertions$class.newAssertionFailedException(Assertions.scala:422)
@@ -198,7 +198,7 @@ Here's an example:
 </p>
 
 <pre>
-scala&gt; assume(a + 1 == b &amp;&amp; c != d - 1)
+scala&gt; assume(a + <span class="stLiteral">1</span> == b &amp;&amp; c != d - <span class="stLiteral">1</span>)
 org.scalatest.exceptions.TestCanceledException: <strong>2 equaled 2, but 3 equaled 3</strong>
 	at org.scalatest.Assertions$class.newTestCanceledException(Assertions.scala:433)
         ...
@@ -210,7 +210,7 @@ org.scalatest.exceptions.TestCanceledException: <strong>2 equaled 2, but 3 equal
 <p>Building on work that Peter Niederwieser has done in <a href="https://spockframework.org/">Spock</a> and <a href="https://github.com/pniederw/expecty">Expecty</a>, ScalaTest 2.2.0 introduces trait <a href='@scaladocsPageUrl("org.scalatest.DiagrammedAssertions", "2.2.0")'><code>DiagrammedAssertions</code></a>. This trait extends <a href='@scaladocsPageUrl("org.scalatest.Assertions")'>><code>Assertions</code></a> and overrides its <code>assert</code> methods, modifying the default macro to give error messages that show the original line of code and a value for each part of the expression. Here are some examples:</p>
 
 <pre>
-scala&gt; import DiagrammedAssertions._
+scala&gt; <span class="stReserved">import</span> DiagrammedAssertions._
 import DiagrammedAssertions._
 
 scala&gt; assert(a == b || c &gt;= d) 
@@ -226,7 +226,7 @@ org.scalatest.exceptions.TestFailedException:
 	at org.scalatest.Assertions$class.newAssertionFailedException(Assertions.scala:422)
 	...
 
-scala&gt; assert(xs.exists(_ == 4))
+scala&gt; assert(xs.exists(_ == <span class="stLiteral">4</span>))
 org.scalatest.exceptions.TestFailedException: 
 
 <strong>assert(xs.exists(_ == 4))
@@ -237,7 +237,7 @@ org.scalatest.exceptions.TestFailedException:
 	at org.scalatest.Assertions$class.newAssertionFailedException(Assertions.scala:422)
 	...
 
-scala&gt; assert("hello".startsWith("h") &amp;&amp; "goodbye".endsWith("y"))
+scala&gt; assert(<span class="stQuotedString">"hello"</span>.startsWith(<span class="stQuotedString">"h"</span>) &amp;&amp; <span class="stQuotedString">"goodbye"</span>.endsWith(<span class="stQuotedString">"y"</span>))
 org.scalatest.exceptions.TestFailedException: 
 
 <strong>assert("hello".startsWith("h") &amp;&amp; "goodbye".endsWith("y"))
@@ -248,7 +248,7 @@ org.scalatest.exceptions.TestFailedException:
 	at org.scalatest.Assertions$class.newAssertionFailedException(Assertions.scala:422)
 	...
 
-scala&gt; assert(num.isInstanceOf[Int])
+scala&gt; assert(num.isInstanceOf[<span class="stType">Int</span>])
 org.scalatest.exceptions.TestFailedException: 
 
 <strong>assert(num.isInstanceOf[Int])
@@ -258,7 +258,7 @@ org.scalatest.exceptions.TestFailedException:
 	at org.scalatest.Assertions$class.newAssertionFailedException(Assertions.scala:422)
 	...
 
-scala&gt; assert(Some(2).isEmpty)
+scala&gt; assert(<span class="stType">Some</span>(<span class="stLiteral">2</span>).isEmpty)
 org.scalatest.exceptions.TestFailedException: 
 
 <strong>assert(Some(2).isEmpty)
@@ -269,7 +269,7 @@ org.scalatest.exceptions.TestFailedException:
 	at org.scalatest.Assertions$class.newAssertionFailedException(Assertions.scala:422)
 	...
 
-scala&gt; assert(None.isDefined)
+scala&gt; assert(<span class="stType">None</span>.isDefined)
 org.scalatest.exceptions.TestFailedException: 
 
 <strong>assert(None.isDefined)
@@ -279,7 +279,7 @@ org.scalatest.exceptions.TestFailedException:
 	at org.scalatest.Assertions$class.newAssertionFailedException(Assertions.scala:422)
 	...
 
-scala&gt; assert(xs.exists(i =&gt; i &gt; 10))
+scala&gt; assert(xs.exists(i =&gt; i &gt; <span class="stLiteral">10</span>))
 org.scalatest.exceptions.TestFailedException: 
 
 <strong>assert(xs.exists(i =&gt; i &gt; 10))
@@ -298,8 +298,8 @@ back to the default style of error message, since drawing a diagram would be dif
 </p>
 
 <pre>
-scala&gt; assert("hello".startsWith("h") &amp;&amp;
-     |   "goodbye".endsWith("y"))
+scala&gt; assert(<span class="stQuotedString">"hello"</span>.startsWith(<span class="stQuotedString">"h"</span>) &amp;&amp;
+     |   <span class="stQuotedString">"goodbye"</span>.endsWith(<span class="stQuotedString">"y"</span>))
 org.scalatest.exceptions.TestFailedException: <strong>"hello" started with "h", but "goodbye" did not end with "y"</strong>
 	at org.scalatest.Assertions$class.newAssertionFailedException(Assertions.scala:422)
 	...
@@ -310,7 +310,7 @@ Also, since an expression diagram essentially represents multi-line ascii art, i
 </p>
 
 <pre>
-scala&gt; assert(None.isDefined, "Don't do this at home")
+scala&gt; assert(<span class="stType">None</span>.isDefined, <span class="stQuotedString">"Don't do this at home"</span>)
 org.scalatest.exceptions.TestFailedException: <strong>Don't do this at home
 
 assert(None.isDefined, "Don't do this at home")
@@ -320,8 +320,8 @@ assert(None.isDefined, "Don't do this at home")
 	at org.scalatest.Assertions$class.newAssertionFailedException(Assertions.scala:422)
 	...
 
-scala&gt; assert(None.isDefined,
-     |   "Don't do this at home")
+scala&gt; assert(<span class="stType">None</span>.isDefined,
+     |   <span class="stQuotedString">"Don't do this at home"</span>)
 org.scalatest.exceptions.TestFailedException: <strong>Don't do this at home
 
 assert(None.isDefined,
@@ -338,13 +338,13 @@ assert(None.isDefined,
 <p>Scalactic includes a new trait that was not in ScalaUtils called <a href='@scaladocsPageUrl("org.scalactic.Requirements", "2.2.0")'><code>Requirements</code></a>. This trait applies macros to the task of pre-condition checking through methods named <code>require</code>, <code>requireState</code>, and <code>requireNonNull</code>. These three methods aim to improve error messages provided when a pre-condition check fails at runtime in production code. Although it is recommended practice to supply helpful error messages when doing pre-condition checks, often people don't. Instead of this:
 
 <pre>
-scala&gt; val length = 5
+scala&gt; <span class="stReserved">val</span> length = <span class="stLiteral">5</span>
 length: Int = 5
 
-scala&gt; val idx = 6
+scala&gt; <span class="stReserved">val</span> idx = <span class="stLiteral">6</span>
 idx: Int = 6
 
-scala&gt; require(idx &gt;= 0 &amp;&amp; idx &lt;= length, "index, " + idx + ", was less than zero or greater than or equal to length, " + length)
+scala&gt; require(idx &gt;= <span class="stLiteral">0</span> &amp;&amp; idx &lt;= length, <span class="stQuotedString">"index, "</span> + idx + <span class="stQuotedString">", was less than zero or greater than or equal to length, "</span> + length)
 java.lang.IllegalArgumentException: <strong>requirement failed: index, 6, was less than zero or greater than or equal to length, 5</strong>
 	at scala.Predef$.require(Predef.scala:233)
 	...
@@ -355,7 +355,7 @@ People write simply:
 </p>
 
 <pre>
-scala&gt; require(idx &gt;= 0 &amp;&amp; idx &lt;= length)
+scala&gt; require(idx &gt;= <span class="stLiteral">0</span> &amp;&amp; idx &lt;= length)
 java.lang.IllegalArgumentException: <strong>requirement failed</strong>
 	at scala.Predef$.require(Predef.scala:221)
 	...
@@ -369,18 +369,18 @@ a clue message is provided:
 </p>
 
 <pre>
-scala&gt; import org.scalactic._
+scala&gt; <span class="stReserved">import</span> org.scalactic._
 import org.scalactic._
 
-scala&gt; import Requirements._
+scala&gt; <span class="stReserved">import</span> Requirements._
 import Requirements._
 
-scala&gt; require(idx &gt;= 0 &amp;&amp; idx &lt;= length)
+scala&gt; require(idx &gt;= <span class="stLiteral">0</span> &amp;&amp; idx &lt;= length)
 java.lang.IllegalArgumentException: <strong>6 was greater than or equal to 0, but 6 was not less than or equal to 5</strong>
 	at org.scalactic.Requirements$RequirementsHelper.macroRequire(Requirements.scala:56)
 	...
 
-scala&gt; require(idx &gt;= 0 &amp;&amp; idx &lt;= length, "(hopefully that helps)")
+scala&gt; require(idx &gt;= <span class="stLiteral">0</span> &amp;&amp; idx &lt;= length, <span class="stQuotedString">"(hopefully that helps)"</span>)
 java.lang.IllegalArgumentException: <strong>6 was greater than or equal to 0, but 6 was not less than or equal to 5 (hopefully that helps)</strong>
 	at org.scalactic.Requirements$RequirementsHelper.macroRequire(Requirements.scala:56)
 	...
@@ -391,7 +391,7 @@ The <code>requireState</code> method provides identical error messages to <code>
 </p>
 
 <pre>
-scala&gt; val connectionOpen = false
+scala&gt; <span class="stReserved">val</span> connectionOpen = <span class="stReserved">false</span>
 connectionOpen: Boolean = false
 
 scala&gt; requireState(connectionOpen)
@@ -409,10 +409,10 @@ The <code>requireNonNull</code> method takes one or more variables as arguments 
 </p>
 
 <pre>
-scala&gt; val e: String = null
+scala&gt; <span class="stReserved">val</span> e: <span class="stType">String</span> = <span class="stReserved">null</span>
 e: String = null
 
-scala&gt; val f: java.util.Date = null
+scala&gt; <span class="stReserved">val</span> f: java.util.<span class="stType">Date</span> = <span class="stReserved">null</span>
 f: java.util.Date = null
 
 scala&gt; requireNonNull(a, b, c, d, e, f)
@@ -431,7 +431,7 @@ Although trait <code>Requirements</code> can help you debug problems that occur 
 <p>Scalactic also includes a new trait named <a href='@scaladocsPageUrl("org.scalactic.Snapshots", "2.2.0")'><code>Snapshots</code></a> that was not part of ScalaUtils. <code>Snapshots</code> provides a <code>snap</code> method that takes one or more arguments and results in a <a href='@scaladocsPageUrl("org.scalactic.SnapshotSeq", "2.2.0")'><code>SnapshotSeq</code></a>, whose <code>toString</code> lists the names and values of each argument. Its intended use case is to help you write debug and log messages that give a "snapshot")'> of program state. Here's an example:</p>
 
 <pre>
-scala&gt; import Snapshots._
+scala&gt; <span class="stReserved">import</span> Snapshots._
 import Snapshots._
 
 scala&gt; snap(a, b, c, d, e, f)
@@ -456,7 +456,7 @@ Or, because a <code>SnapshotSeq</code> is a <code>IndexedSeq[Snapshot]</code>, y
 </p>
 
 <pre>
-scala&gt; snap(a, b, c, d, e, f).mkString("Wow! ", ", and ", ". That's so awesome!")
+scala&gt; snap(a, b, c, d, e, f).mkString(<span class="stQuotedString">"Wow! "</span>, <span class="stQuotedString">", and "</span>, <span class="stQuotedString">". That's so awesome!"</span>)
 res6: String = <strong>Wow! a was 1, and b was 2, and c was 3, and d was 4, and e was null, and f was null. That's so awesome!</strong>
 </pre>
 
@@ -467,23 +467,23 @@ res6: String = <strong>Wow! a was 1, and b was 2, and c was 3, and d was 4, and 
 <code>inside</code> construct that allows you to perform assertions on values obtained via a pattern match. Here's an example:</p>
 
 <pre>
-scala&gt; import org.scalatest._
+scala&gt; <span class="stReserved">import</span> org.scalatest._
 import org.scalatest._
 
-scala&gt; import Matchers._
+scala&gt; <span class="stReserved">import</span> Matchers._
 import Matchers._
 
-scala&gt; import Inside._
+scala&gt; <span class="stReserved">import</span> Inside._
 import Inside._
 
-scala&gt; case class Name(first: String, middle: String, last: String)
+scala&gt; <span class="stReserved">case</span> <span class="stReserved">class</span> <span class="stType">Name</span>(first: <span class="stType">String</span>, middle: <span class="stType">String</span>, last: <span class="stType">String</span>)
 defined class Name
 
-scala&gt; val name = Name("Jane", "Q", "Programmer")
+scala&gt; <span class="stReserved">val</span> name = <span class="stType">Name</span>(<span class="stQuotedString">"Jane"</span>, <span class="stQuotedString">"Q"</span>, <span class="stQuotedString">"Programmer"</span>)
 name: Name = Name(Jane,Q,Programmer)
 
-scala&gt; inside(name) { case Name(first, _, _) =>
-     |   first should startWith ("S")
+scala&gt; inside(name) { <span class="stReserved">case</span> <span class="stType">Name</span>(first, _, _) =>
+     |   first should startWith (<span class="stQuotedString">"S"</span>)
      | }
 org.scalatest.exceptions.TestFailedException: "Jane" did not start with substring "S",
 inside Name(Jane,Q,Programmer)
@@ -496,7 +496,7 @@ This <code>inside</code> construct can also be used simply to ensure a value mat
 </p>
 
 <pre>
-scala&gt; inside(name) { case Name("Sandra", _, _) =&gt; }
+scala&gt; inside(name) { <span class="stReserved">case</span> <span class="stType">Name</span>(<span class="stQuotedString">"Sandra"</span>, _, _) =&gt; }
 org.scalatest.exceptions.TestFailedException: The partial function passed as the second parameter
     to inside was not defined at the value passed as the first parameter to inside, which was: Name(Jane,Q,Programmer)
 	at org.scalatest.Inside$class.inside(Inside.scala:126)
@@ -510,7 +510,7 @@ Here's what it looks like:
 </p>
 
 <pre>
-scala&gt; name should matchPattern { case Name("Sandra", _, _) =&gt; }
+scala&gt; name should matchPattern { <span class="stReserved">case</span> <span class="stType">Name</span>(<span class="stQuotedString">"Sandra"</span>, _, _) =&gt; }
 org.scalatest.exceptions.TestFailedException: Name(Jane,Q,Programmer) did not match the given pattern
 	at org.scalatest.MatchersHelper$.newTestFailedException(MatchersHelper.scala:160)
 	...
@@ -522,8 +522,8 @@ of usage:
 </p>
 
 <pre>
-name should matchPattern { case Name(first, _, _) =&gt;
-  first should startWith ("S")
+name should matchPattern { <span class="stReserved">case</span> <span class="stType">Name</span>(first, _, _) =&gt;
+  first should startWith (<span class="stQuotedString">"S"</span>)
 }
 </pre>
 
@@ -533,8 +533,8 @@ only a pattern is provided--no code is allowed to the right of the rocket. Here'
 </p>
 
 <pre>
-scala&gt; name should matchPattern { case Name(first, _, _) =&gt;
-     |   first should startWith ("S")
+scala&gt; name should matchPattern { <span class="stReserved">case</span> <span class="stType">Name</span>(first, _, _) =&gt;
+     |   first should startWith (<span class="stQuotedString">"S"</span>)
      | }
 &lt;console&gt;:21: error: No code is allowed to the right of rocket symbols (=&gt;) in a partial function
     passed to matchPattern, because matchPattern is intended only for ensuring that an expression matches a

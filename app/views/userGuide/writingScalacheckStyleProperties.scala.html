@@ -216,7 +216,7 @@ in case you want to configure ScalaCheck that way.
 <span class="stReserved">import</span> org.scalacheck.Prop
 <span class="stReserved">import</span> org.scalacheck.Test.Params
 <span class="stReserved">import</span> org.scalatestplus.scalacheck.Checkers._
-<br />check(Prop.forAll((n: <span class="stType">Int</span>) => n + <span class="stLiteral">0</span> == n), <span class="stType">Params</span>(minSuccessfulTests = <span class="stLiteral">5</span>))
+<br />check(<span class="stType">Prop</span>.forAll((n: <span class="stType">Int</span>) => n + <span class="stLiteral">0</span> == n), <span class="stType">Params</span>(minSuccessfulTests = <span class="stLiteral">5</span>))
 </pre>
 
 <p>
@@ -241,8 +241,8 @@ testing more consistent with the other styles of testing that ScalaTest supports
 </p>
 
 <pre>
-check { (n: Int) =>
-  n > 1 ==> n / 2 > 0
+check { (n: <span class="stType">Int</span>) =>
+  n > <span class="stLiteral">1</span> ==> n / <span class="stLiteral">2</span> > <span class="stLiteral">0</span>
 }
 </pre>
 
@@ -251,8 +251,8 @@ This is the native ScalaCheck style: you write a function that takes some data, 
 </p>
 
 <pre>
-forAll { (n: Int) =>
-  whenever (n > 1) { n / 2 should be > 0 }
+forAll { (n: <span class="stType">Int</span>) =>
+  whenever (n > <span class="stLiteral">1</span>) { n / <span class="stLiteral">2</span> should be > <span class="stLiteral">0</span> }
 }
 </pre>
 
@@ -265,13 +265,13 @@ Clarity is a general goal I have when I make design decisions for ScalaTest. Whe
 </p>
 
 <pre>
-def myMagicFunction(n: Int, m: Int) = n + m
+<span class="stReserved">def</span> myMagicFunction(n: <span class="stType">Int</span>, m: <span class="stType">Int</span>) = n + m
 
-check { (m: Int, n: Int) =>
-  val res = myMagicFunction(n, m)
-  (res >= m)    :| "result > #1" &&
-  (res >= n)    :| "result > #2" &&
-  (res < m + n) :| "result not sum"
+check { (m: <span class="stType">Int</span>, n: <span class="stType">Int</span>) =>
+  <span class="stReserved">val</span> res = myMagicFunction(n, m)
+  (res >= m)    :| <span class="stQuotedString">"result > #1"</span> &&
+  (res >= n)    :| <span class="stQuotedString">"result > #2"</span> &&
+  (res < m + n) :| <span class="stQuotedString">"result not sum"</span>
 }
 </pre>
 
@@ -284,8 +284,8 @@ By contrast, the equivalent property in the ScalaTest style might look like this
 </p>
 
 <pre>
-forAll { (m: Int, n: Int) =>
-  val res = myMagicFunction(n, m)
+forAll { (m: <span class="stType">Int</span>, n: <span class="stType">Int</span>) =>
+  <span class="stReserved">val</span> res = myMagicFunction(n, m)
   res should be >= m
   res should be >= n
   res should be < m + n
@@ -298,8 +298,8 @@ I think this style is easier to both write and read. When it fails, it tells you
 
 
 <pre>
-forAll { (m: Int, n: Int) =>
-  val res = myMagicFunction(n, m)
+forAll { (m: <span class="stType">Int</span>, n: <span class="stType">Int</span>) =>
+  <span class="stReserved">val</span> res = myMagicFunction(n, m)
   res should (be >= m and be >= n and be < m + n)
 }
 </pre>

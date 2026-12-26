@@ -29,7 +29,7 @@
 in your sbt build you might add:</p>
 
 <pre class="stGrayback">
-libraryDependencies += "org.scalatestplus" %% "selenium-@latestSeleniumVersion" % "@{latestVersion}.0" % "test"
+libraryDependencies += <span class="stQuotedString">"org.scalatestplus"</span> %% <span class="stQuotedString">"selenium-@latestSeleniumVersion"</span> % <span class="stQuotedString">"@{latestVersion}.0"</span> % <span class="stQuotedString">"test"</span>
 </pre>
 
 <p>Note, that the selected selenium version for the sclatestplus library should reflect the version you have used for selenium-java
@@ -38,8 +38,8 @@ and the version itself is derived from the scalatest core library being used.</p
 For following examples illustration purpose, we'll add in another two scalatest dependencies for FlatSpec style trait and Should Matchers DSL: 
 
 <pre class="stGrayback">
-libraryDependencies += "org.scalatest" %% "scalatest-flatspec" % "@{latestVersion}" % "test"
-libraryDependencies += "org.scalatest" %% "scalatest-shouldmatchers" % "@{latestVersion}" % "test"
+libraryDependencies += <span class="stQuotedString">"org.scalatest"</span> %% <span class="stQuotedString">"scalatest-flatspec"</span> % <span class="stQuotedString">"@{latestVersion}"</span> % <span class="stQuotedString">"test"</span>
+libraryDependencies += <span class="stQuotedString">"org.scalatest"</span> %% <span class="stQuotedString">"scalatest-shouldmatchers"</span> % <span class="stQuotedString">"@{latestVersion}"</span> % <span class="stQuotedString">"test"</span>
 </pre>
 
 <p>Then mix trait <a href="@routes.Assets.at("/public/scaladoc", latestPlusSeleniumDoc + "/org/scalatestplus/selenium/WebBrowser.html")"><code>WebBrowser</code></a> into your test class. This trait provides the DSL in its
@@ -152,9 +152,9 @@ textField(<span class="stQuotedString">&quot;q&quot;</span>).value should be (<s
 textArea(<span class="stQuotedString">&quot;body&quot;</span>).value = <span class="stQuotedString">&quot;I saw something cool today!&quot;</span>
 textArea(<span class="stQuotedString">&quot;body&quot;</span>).value should be (<span class="stQuotedString">&quot;I saw something cool today!&quot;</span>)
 </pre></p><h5> Radio buttons </h5><p>Radio buttons work together in groups. For example, you could have a group of radio buttons, like this:</p><p><pre>
-&lt;input type="radio" name="group1" value="Option 1"&gt; Option 1&lt;/input&gt;
-&lt;input type="radio" name="group1" value="Option 2"&gt; Option 2&lt;/input&gt;
-&lt;input type="radio" name="group1" value="Option 3"&gt; Option 3&lt;/input&gt;
+&lt;<span class="stReserved">input</span> type=<span class="stQuotedString">"radio"</span> name=<span class="stQuotedString">"group1"</span> value=<span class="stQuotedString">"Option 1"</span>&gt; Option 1&lt;/<span class="stReserved">input</span>&gt;
+&lt;<span class="stReserved">input</span> type=<span class="stQuotedString">"radio"</span> name=<span class="stQuotedString">"group1"</span> value=<span class="stQuotedString">"Option 2"</span>&gt; Option 2&lt;/<span class="stReserved">input</span>&gt;
+&lt;<span class="stReserved">input</span> type=<span class="stQuotedString">"radio"</span> name=<span class="stQuotedString">"group1"</span> value=<span class="stQuotedString">"Option 3"</span>&gt; Option 3&lt;/<span class="stReserved">input</span>&gt;
 </pre></p><p>You can select an option in either of two ways:</p><p><pre class="stHighlighted">
 radioButtonGroup(<span class="stQuotedString">&quot;group1&quot;</span>).value = <span class="stQuotedString">&quot;Option 2&quot;</span>
 radioButtonGroup(<span class="stQuotedString">&quot;group1&quot;</span>).selection = <span class="stType">Some</span>(<span class="stQuotedString">&quot;Option 2&quot;</span>)
@@ -170,11 +170,11 @@ checkbox(<span class="stQuotedString">&quot;cbx1&quot;</span>).clear()
 </pre></p><p>You can access the current state of a checkbox with <code>isSelected</code>:</p><p><pre class="stHighlighted">
 checkbox(<span class="stQuotedString">&quot;cbx1&quot;</span>).isSelected should be (<span class="stReserved">true</span>)
 </pre></p><h5> Single-selection dropdown lists </h5><p>Given the following single-selection dropdown list:</p><p><pre>
-&lt;select id="select1"&gt;
- &lt;option value="option1"&gt;Option 1&lt;/option&gt;
- &lt;option value="option2"&gt;Option 2&lt;/option&gt;
- &lt;option value="option3"&gt;Option 3&lt;/option&gt;
-&lt;/select&gt;
+&lt;<span class="stReserved">select</span> id=<span class="stQuotedString">"select1"</span>&gt;
+ &lt;<span class="stReserved">option</span> value=<span class="stQuotedString">"option1"</span>&gt;Option 1&lt;/<span class="stReserved">option</span>&gt;
+ &lt;<span class="stReserved">option</span> value=<span class="stQuotedString">"option2"</span>&gt;Option 2&lt;/<span class="stReserved">option</span>&gt;
+ &lt;<span class="stReserved">option</span> value=<span class="stQuotedString">"option3"</span>&gt;Option 3&lt;/<span class="stReserved">option</span>&gt;
+&lt;/<span class="stReserved">select</span>&gt;
 </pre></p><p>You could select <code>Option 2</code> in either of two ways:</p><p><pre class="stHighlighted">
 singleSel(<span class="stQuotedString">&quot;select1&quot;</span>).value = <span class="stQuotedString">&quot;option2&quot;</span>
 singleSel(<span class="stQuotedString">&quot;select1&quot;</span>).selection = <span class="stType">Some</span>(<span class="stQuotedString">&quot;option2&quot;</span>)
@@ -187,11 +187,11 @@ singleSel(<span class="stQuotedString">&quot;select1&quot;</span>).selection sho
 </pre></p><p>If the single-selection list has no selection at all, <code>selection</code> will return <code>None</code> whereas <code>value</code>
 will throw a <code>TestFailedException</code>. By using <code>value</code>, you are indicating you expect a selection, and if there
 isn't a selection that should result in a failed test.</p><h5> Multiple-selection lists </h5><p>Given the following multiple-selection list:</p><p><pre>
-&lt;select name="select2" multiple="multiple"&gt;
- &lt;option value="option4"&gt;Option 4&lt;/option&gt;
- &lt;option value="option5"&gt;Option 5&lt;/option&gt;
- &lt;option value="option6"&gt;Option 6&lt;/option&gt;
-&lt;/select&gt;
+&lt;<span class="stReserved">select</span> name=<span class="stQuotedString">"select2"</span> multiple=<span class="stQuotedString">"multiple"</span>&gt;
+ &lt;<span class="stReserved">option</span> value=<span class="stQuotedString">"option4"</span>&gt;Option 4&lt;/<span class="stReserved">option</span>&gt;
+ &lt;<span class="stReserved">option</span> value=<span class="stQuotedString">"option5"</span>&gt;Option 5&lt;/<span class="stReserved">option</span>&gt;
+ &lt;<span class="stReserved">option</span> value=<span class="stQuotedString">"option6"</span>&gt;Option 6&lt;/<span class="stReserved">option</span>&gt;
+&lt;/<span class="stReserved">select</span>&gt;
 </pre></p><p>You could select <code>Option 5</code> and <code>Option 6</code> like this:</p><p><pre class="stHighlighted">
 multiSel(<span class="stQuotedString">&quot;select2&quot;</span>).values = <span class="stType">Seq</span>(<span class="stQuotedString">&quot;option5&quot;</span>, <span class="stQuotedString">&quot;option6&quot;</span>)
 </pre></p><p>The previous command would essentially clear all selections first, then select <code>Option 5</code> and <code>Option 6</code>.

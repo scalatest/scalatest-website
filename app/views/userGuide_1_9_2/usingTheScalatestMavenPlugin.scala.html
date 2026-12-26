@@ -42,33 +42,33 @@ Here's an example of how to do this in your pom.xml:
 
 <pre>
 &lt;!-- disable surefire -- &gt;
-&lt;plugin&gt;
-  &lt;groupId&gt;org.apache.maven.plugins&lt;/groupId&gt;
-  &lt;artifactId&gt;maven-surefire-plugin&lt;/artifactId&gt;
-  &lt;version&gt;2.7&lt;/version&gt;
-  &lt;configuration&gt;
-    &lt;skipTests&gt;true&lt;/skipTests&gt;
-  &lt;/configuration&gt;
-&lt;/plugin&gt;
+&lt;<span class="stReserved">plugin</span>&gt;
+  &lt;<span class="stReserved">groupId</span>&gt;org.apache.maven.plugins&lt;/<span class="stReserved">groupId</span>&gt;
+  &lt;<span class="stReserved">artifactId</span>&gt;maven-surefire-plugin&lt;/<span class="stReserved">artifactId</span>&gt;
+  &lt;<span class="stReserved">version</span>&gt;2.7&lt;/<span class="stReserved">version</span>&gt;
+  &lt;<span class="stReserved">configuration</span>&gt;
+    &lt;<span class="stReserved">skipTests</span>&gt;true&lt;/<span class="stReserved">skipTests</span>&gt;
+  &lt;/<span class="stReserved">configuration</span>&gt;
+&lt;/<span class="stReserved">plugin</span>&gt;
 &lt;!-- enable scalatest -- &gt;
-&lt;plugin&gt;
-  &lt;groupId&gt;org.scalatest&lt;/groupId&gt;
-  &lt;artifactId&gt;scalatest-maven-plugin&lt;/artifactId&gt;
-  &lt;version&gt;1.0-RC1&lt;/version&gt;
-  &lt;configuration&gt;
-    &lt;reportsDirectory&gt;${project.build.directory}/surefire-reports&lt;/reportsDirectory&gt;
-    &lt;junitxml&gt;.&lt;/junitxml&gt;
-    &lt;filereports&gt;WDF TestSuite.txt&lt;/filereports&gt;
-  &lt;/configuration&gt;
-  &lt;executions&gt;
-    &lt;execution&gt;
-      &lt;id&gt;test&lt;/id&gt;
-      &lt;goals&gt;
-        &lt;goal&gt;test&lt;/goal&gt;
-      &lt;/goals&gt;
-    &lt;/execution&gt;
-  &lt;/executions&gt;
-&lt;/plugin&gt;
+&lt;<span class="stReserved">plugin</span>&gt;
+  &lt;<span class="stReserved">groupId</span>&gt;org.scalatest&lt;/<span class="stReserved">groupId</span>&gt;
+  &lt;<span class="stReserved">artifactId</span>&gt;scalatest-maven-plugin&lt;/<span class="stReserved">artifactId</span>&gt;
+  &lt;<span class="stReserved">version</span>&gt;1.0-RC1&lt;/<span class="stReserved">version</span>&gt;
+  &lt;<span class="stReserved">configuration</span>&gt;
+    &lt;<span class="stReserved">reportsDirectory</span>&gt;${project.build.directory}/surefire-reports&lt;/<span class="stReserved">reportsDirectory</span>&gt;
+    &lt;<span class="stReserved">junitxml</span>&gt;.&lt;/<span class="stReserved">junitxml</span>&gt;
+    &lt;<span class="stReserved">filereports</span>&gt;WDF TestSuite.txt&lt;/<span class="stReserved">filereports</span>&gt;
+  &lt;/<span class="stReserved">configuration</span>&gt;
+  &lt;<span class="stReserved">executions</span>&gt;
+    &lt;<span class="stReserved">execution</span>&gt;
+      &lt;<span class="stReserved">id</span>&gt;test&lt;/<span class="stReserved">id</span>&gt;
+      &lt;<span class="stReserved">goals</span>&gt;
+        &lt;<span class="stReserved">goal</span>&gt;test&lt;/<span class="stReserved">goal</span>&gt;
+      &lt;/<span class="stReserved">goals</span>&gt;
+    &lt;/<span class="stReserved">execution</span>&gt;
+  &lt;/<span class="stReserved">executions</span>&gt;
+&lt;/<span class="stReserved">plugin</span>&gt;
 </pre>
 
 <p>
