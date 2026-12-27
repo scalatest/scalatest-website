@@ -15,8 +15,7 @@
  *@
 
 @import controllers.Application.scaladocsPageUrl
-@import controllers.Application.latestVersion
-@import controllers.Application.majorMinorScalaVersion
+@import controllers.Application.quickStartClasspath
 
 @userGuidePage("Using the Runner") {
 
@@ -29,11 +28,11 @@ To run a suite of tests from the command line, you can use the <code>org.scalate
 <p>Note: this application offers the full range of ScalaTest features via command line arguments described below. If you just want
 to run a suite of tests from the command line and see results on the standard output, you may prefer to use <a href='@scaladocsPageUrl("org.scalatest.run$")'>ScalaTest's simple runner</a>.</p>
 
-<p>The basic form of a <code>Runner</code> invocation is:</p>
+<p>With the two JARs from <a href="/quick_start">Quick Start</a> in the current directory, invoke <code>Runner</code> with Scala CLI as follows:</p>
 
 <p><pre class="stExamples">
-$ CLASSPATH=scalatest-app_@{majorMinorScalaVersion}-@{latestVersion}.jar:scala-xml_3-2.1.0.jar
-$ scala -cp $CLASSPATH --main-class org.scalatest.tools.Runner -- [arguments]
+$ CLASSPATH=@quickStartClasspath
+$ scala run -cp "$CLASSPATH" --main-class org.scalatest.tools.Runner -- [arguments]
 </pre></p>
 
 <p>The arguments <code>Runner</code> accepts are described in the following table:</p>
@@ -74,7 +73,7 @@ $ scala -cp $CLASSPATH --main-class org.scalatest.tools.Runner -- [arguments]
 <p>The simplest way to start <code>Runner</code> is to specify the directory containing your compiled tests as the sole element of the runpath, for example:</p>
 
 <p><pre class="stExamples">
-scala -cp $CLASSPATH org.scalatest.tools.Runner -R compiled_tests
+scala run -cp "$CLASSPATH" --main-class org.scalatest.tools.Runner -- -R compiled_tests
 </pre></p>
 
 <p>Given the previous command, <code>Runner</code> will discover and execute all <code>Suite</code>s in the <code>compiled_tests</code> directory and its subdirectories,
@@ -156,7 +155,7 @@ using two reporters, the graphical reporter and a file reporter
 writing to a file named <code>"test.out"</code>, you would type:</p>
 
 <p><pre class="stExamples">
-$ scala -cp $CLASSPATH org.scalatest.tools.Runner -R mydir <b>-g -f test.out</b> -s MySuite
+$ scala run -cp "$CLASSPATH" --main-class org.scalatest.tools.Runner -- -R mydir <b>-g -f test.out</b> -s MySuite
 </pre></p>
 
 <p>The <code><b>-g</b></code>, <code><b>-o</b></code>, or <code><b>-e</b></code> options can

@@ -14,75 +14,69 @@
 * limitations under the License.
 *@
 
-@import controllers.Application.scaladocsPageUrl
 @import controllers.Application.latestVersion
-@import controllers.Application.latestSeleniumVersion
 
-@userGuidePage("Using Scala-js") {
+@userGuidePage("Using Scala.js") {
 
-        <h1>Using Scala-js</h1>
+<h1>Using Scala.js</h1>
 
-        <p>
-            ScalaTest @latestVersion includes support for <a href="https://www.scala-js.org/">Scala-js</a>.  Following the steps in the <a href="https://www.scala-js.org/tutorial/basic/">Scala-js Basic Tutorial</a>,
-            you'll add the following to sbt build file to use ScalaTest:
-        </p>
+<p>
+Follow the <a href="https://www.scala-js.org/tutorial/basic/">Scala.js basic tutorial</a>
+through the setup of <code>TutorialApp.setupUI()</code> and the jsdom test environment.
+Keep the tutorial's <code>scalajs-dom</code> dependency. To use ScalaTest as your test
+framework, add this line to <code>build.sbt</code>:
+</p>
 
-        <pre class="stHighlighted">libraryDependencies += <span class="stLiteral">"org.scalatest"</span> %%% <span class="stLiteral">"scalatest"</span> % <span class="stLiteral">"3.0.0"</span> % <span class="stLiteral">"test"</span></pre>
+<pre class="stHighlighted">libraryDependencies += <span class="stLiteral">"org.scalatest"</span> %%% <span class="stLiteral">"scalatest"</span> % <span class="stLiteral">"@latestVersion"</span> % <span class="stLiteral">"test"</span></pre>
 
-        <p>
-            The following is an example test suite written using ScalaTest:
-        </p>
+<p>Save this suite as <code>src/test/scala/tutorial/webapp/TutorialTestWithScalaTest.scala</code>:</p>
 
-        <pre class="stHighlighted"><span class="stReserved">package</span> tutorial.webapp
+<pre class="stHighlighted"><span class="stReserved">package</span> tutorial.webapp
 
-<span class="stReserved">import</span> org.scalatest._
-<span class="stReserved">import</span> org.scalajs.jquery.<span class="stType">jQuery</span>
+<span class="stReserved">import</span> org.scalajs.dom
+<span class="stReserved">import</span> org.scalajs.dom.document
+<span class="stReserved">import</span> org.scalajs.dom.ext._
+<span class="stReserved">import</span> org.scalatest.funspec.AnyFunSpec
 
 <span class="stReserved">class</span> <span class="stType">TutorialTestWithScalaTest</span> <span class="stReserved">extends</span> <span class="stType">AnyFunSpec</span> {
+  TutorialApp.setupUI()
 
-  <span class="stLineComment">// Initialize App</span>
-  <span class="stType">TutorialApp</span>.setupUI()
+  <span class="stReserved">def</span> paragraphCount(text: String): Int =
+    document.querySelectorAll(<span class="stLiteral">"p"</span>).count(_.textContent == text)
 
   describe(<span class="stLiteral">"TutorialApp"</span>) {
-    it(<span class="stLiteral">"should contain 'Hello World' text in its body"</span>) {
-      assert(jQuery(<span class="stLiteral">"p:contains('Hello World')"</span>).length == <span class="stLiteral">1</span>)
+    it(<span class="stLiteral">"should display Hello World once"</span>) {
+      assert(paragraphCount(<span class="stLiteral">"Hello World"</span>) == <span class="stLiteral">1</span>)
     }
 
-    it(<span class="stLiteral">"should append 'You clicked the button!' text when the user clicks on the 'Click me!' button"</span>) {
-      <span class="stReserved">def</span> messageCount =
-        jQuery(<span class="stLiteral">"p:contains('You clicked the button!')"</span>).length
+    it(<span class="stLiteral">"should append one message per click"</span>) {
+      <span class="stReserved">val</span> button = document.querySelector(<span class="stLiteral">"button"</span>).asInstanceOf[dom.html.Button]
+      assert(button != <span class="stLiteral">null</span> &amp;&amp; button.textContent == <span class="stLiteral">"Click me!"</span>)
 
-      <span class="stReserved">val</span> button = jQuery(<span class="stLiteral">"button:contains('Click me!')"</span>)
-      assert(button.length == <span class="stLiteral">1</span>)
-      assert(messageCount == <span class="stLiteral">0</span>)
-
-      <span class="stReserved">for</span> (c <- <span class="stLiteral">1</span> to <span class="stLiteral">5</span>) {
+      <span class="stReserved">val</span> message = <span class="stLiteral">"You clicked the button!"</span>
+      assert(paragraphCount(message) == <span class="stLiteral">0</span>)
+      <span class="stReserved">for</span> (clicks &lt;- <span class="stLiteral">1</span> to <span class="stLiteral">5</span>) {
         button.click()
-        assert(messageCount == c)
+        assert(paragraphCount(message) == clicks)
       }
     }
-
   }
 }</pre>
 
-        <p>
-            The first test uses <code>jQuery</code> to verify that the page contains exactly one &lt;p&gt; element containing the text <code>“Hello World”</code> after the UI has been set up.  The second test checks the behavior that
-            when 'Click me!' button is clicked, it will append a new &lt;p&gt; element containing the text <code>“Hello World”</code> in
-            the body of the page.
-        </p>
+<p>
+The first test checks that exactly one paragraph says “Hello World” after setup.
+The second clicks the button five times, checking after each click that the page
+has gained one more paragraph saying “You clicked the button!”
+</p>
 
-        <p>
-            You can run the test by issuing <code>test</code> command in the sbt:
-        </p>
+<p>Run <code>test</code> in the sbt shell:</p>
 
-        <pre class="scala">&gt; test
+<pre class="scala">&gt; test
 [info] <span class="stGreen">TutorialTestWithScalaTest:</span>
 [info] <span class="stGreen">TutorialApp</span>
-[info] <span class="stGreen">- should contain 'Hello World' text in its body</span>
-[info] <span class="stGreen">- should append 'You clicked the button!' text when the user clicks on the 'Click me!' button</span></pre>
+[info] <span class="stGreen">- should display Hello World once</span>
+[info] <span class="stGreen">- should append one message per click</span></pre>
 
-        <p>
-            Now we can take a look at some goodies ScalaTest has that can help you address specific problems, starting with <a href="/user_guide/using_inside">using Inside</a>.
-        </p>
+<p>Next, learn about <a href="/user_guide/using_inside">using Inside</a>.</p>
 
 }

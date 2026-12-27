@@ -14,7 +14,7 @@
  * limitations under the License.
  *@
 
-@import controllers.Application.latestVersion
+@import controllers.Application.latestJUnit4PlusVersion
 @import controllers.Application.latestJUnitVersion
 @import controllers.Application.majorMinorScalaVersion
 
@@ -28,7 +28,7 @@ To use ScalaTest + JUnit 4, please add the following to your SBT project depende
 </p>
 
 <pre class="stGrayback">
-libraryDependencies += <span class="stQuotedString">"org.scalatestplus"</span> %% <span class="stQuotedString">"junit-@latestJUnitVersion"</span> % <span class="stQuotedString">"@latestVersion.1"</span> % <span class="stQuotedString">"test"</span>
+libraryDependencies += <span class="stQuotedString">"org.scalatestplus"</span> %% <span class="stQuotedString">"junit-@latestJUnitVersion"</span> % <span class="stQuotedString">"@latestJUnit4PlusVersion"</span> % <span class="stQuotedString">"test"</span>
 </pre>
 
 <p>
@@ -39,7 +39,7 @@ For maven you can use:
 &lt;<span class="stReserved">dependency</span>&gt;
     &lt;<span class="stReserved">groupId</span>&gt;org.scalatestplus&lt;/<span class="stReserved">groupId</span>&gt;
     &lt;<span class="stReserved">artifactId</span>&gt;junit-@{latestJUnitVersion}_@{majorMinorScalaVersion}&lt;/<span class="stReserved">artifactId</span>&gt;
-    &lt;<span class="stReserved">version</span>&gt;@latestVersion.1&lt;/<span class="stReserved">version</span>&gt;
+    &lt;<span class="stReserved">version</span>&gt;@latestJUnit4PlusVersion&lt;/<span class="stReserved">version</span>&gt;
     &lt;<span class="stReserved">scope</span>&gt;test&lt;/<span class="stReserved">scope</span>&gt;
 &lt;/<span class="stReserved">dependency</span>&gt;    
 </pre>

@@ -15,7 +15,7 @@
 *@
 
 @(selectedStyle: examples.StyleTraitExamples)
-@import controllers.Application.milestoneScaladoc
+@import controllers.Application.scaladocsPageUrl
 
 <tr>
 <th colspan="4"><a name="matchers_boolean_be"></a>Matchers - Checking boolean properties with <code>be</code></th>
@@ -39,7 +39,7 @@ keyEvent should be an (<span class="stQuotedString">'actionKey</span>)
 
 <span class="stImport">import org.scalatest._</span>
 
-<span class="stReserved">class</span> <span class="stType">FileBePropertyMatcher</span> <span class="stReserved">extends</span>             <span class="stExplain">// For static checking, a <a href="@milestoneScaladoc/#org.scalatest.matchers.BePropertyMatcher">BePropertyMatcher</a> can be defined.</span>
+<span class="stReserved">class</span> <span class="stType">FileBePropertyMatcher</span> <span class="stReserved">extends</span>             <span class="stExplain">// For static checking, a <a href='@scaladocsPageUrl("org.scalatest.matchers.BePropertyMatcher")'>BePropertyMatcher</a> can be defined.</span>
     <span class="stType">BePropertyMatcher</span>[<span class="stType">java.io.File</span>] {
   <span class="stReserved">def</span> apply(left: <span class="stType">File</span>) =
     <span class="stType">BePropertyMatchResult</span>(left.isFile, <span class="stType">"file"</span>)
