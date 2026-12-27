@@ -231,6 +231,9 @@ th { background: var(--code-bg); font-weight: 600; }
 td code { overflow-wrap: anywhere; }
 td pre { margin: 0; padding: 0; border: 0; background: none; }
 
+/* One column of text with examples: as wide as the page, so that only an example is scrolled */
+table.styles { display: table; table-layout: fixed; width: 100%; }
+
 /* Two columns of text */
 table.columns { display: table; width: 100%; font-size: inherit; }
 table.columns td { width: 50%; padding: 0 2rem 0 0; border: 0; }
