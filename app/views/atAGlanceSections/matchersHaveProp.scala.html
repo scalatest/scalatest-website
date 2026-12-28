@@ -15,7 +15,7 @@
 *@
 
 @(selectedStyle: examples.StyleTraitExamples)
-@import controllers.Application.milestoneScaladoc
+@import controllers.Application.scaladocsPageUrl
 
 <tr>
 <th colspan="4"><a name="matchers_have_prop"></a>Matchers - Checking arbitrary properties with <code>have</code></th>
@@ -29,12 +29,12 @@
 val book = Book("A Book", "Sally", 2008)</span>
 
 book should have (                                 <span class="stExplain">// check arbitrary properties dynamically (via reflection)</span>
-  <span class="stQuotedString">'title</span> (<span class="stQuotedString">"A Book"</span>),                               <span class="stExplain">// see <a href="@milestoneScaladoc/#org.scalatest.Matchers$HavePropertyMatcherGenerator">HavePropertyMatcherGenerator</a></span>
+  <span class="stQuotedString">'title</span> (<span class="stQuotedString">"A Book"</span>),                               <span class="stExplain">// see <a href='@scaladocsPageUrl("org.scalatest.matchers.should.Matchers$HavePropertyMatcherGenerator")'>HavePropertyMatcherGenerator</a></span>
   <span class="stQuotedString">'author</span> (<span class="stQuotedString">"Sally"</span>),
   <span class="stQuotedString">'pubYear</span> (<span class="stLiteral">2008</span>)
 )
 
-<span class="stImport">import org.scalatest._                             <span class="stExplain">// check arbitrary properties statically with <a href="@milestoneScaladoc/#org.scalatest.matchers.HavePropertyMatcher">HavePropertyMatchers</a></span>
+<span class="stImport">import org.scalatest._                             <span class="stExplain">// check arbitrary properties statically with <a href='@scaladocsPageUrl("org.scalatest.matchers.HavePropertyMatcher")'>HavePropertyMatchers</a></span>
 import Matchers._
 import matchers._</span>
 <span class="stReserved">case</span> <span class="stReserved">class</span> <span class="stType">Book</span>(title: <span class="stType">String</span>, author: <span class="stType">String</span>)

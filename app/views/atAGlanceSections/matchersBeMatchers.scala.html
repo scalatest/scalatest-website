@@ -15,7 +15,7 @@
 *@
 
 @(selectedStyle: examples.StyleTraitExamples)
-@import controllers.Application.milestoneScaladoc
+@import controllers.Application.scaladocsPageUrl
 
 <tr>
 <th colspan="4"><a name="matchers_be_matchers"></a>Matchers - Using arbitrary <code>be</code> matchers</th>
@@ -23,7 +23,7 @@
 
 <tr>
 <td colspan="4">
-<pre class="stTight"><span class="stImport">import org.scalatest._                          <span class="stExplain">// To place an arbitrary token after <code>be</code>, use a <a href="@milestoneScaladoc/#org.scalatest.matchers.BeMatcher">BeMatcher</a>.</span>
+<pre class="stTight"><span class="stImport">import org.scalatest._                          <span class="stExplain">// To place an arbitrary token after <code>be</code>, use a <a href='@scaladocsPageUrl("org.scalatest.matchers.BeMatcher")'>BeMatcher</a>.</span>
 import Matchers._
 import matchers._</span>
 <span class="stReserved">class</span> <span class="stType">OddMatcher</span> <span class="stReserved">extends</span> <span class="stType">BeMatcher</span>[<span class="stType">Int</span>] {

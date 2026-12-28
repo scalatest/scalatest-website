@@ -15,10 +15,9 @@
  *@
 
 @import controllers.Application.scaladocsPageUrl
-@import controllers.Application.latestVersion
-@import controllers.Application.latestSuperSafeVersion
+@import controllers.Application.quickStartClasspath
 @import controllers.Application.latestJar
-@import controllers.Application.majorMinorScalaVersion
+@import controllers.Application.latestJarName
 @import controllers.Application.quickStartXmlJar
 
 @nonHomePage("Quick Start") {
@@ -59,22 +58,23 @@ named <code>ExampleSpec.scala</code>:
 </pre>
 
 <p>
-You can compile this <code>FlatSpec</code> (using <a href="@{latestJar}">this Jar file</a>) like this:
+Save <a href="@latestJar">the ScalaTest JAR</a> alongside <code>ExampleSpec.scala</code>.
+From that directory, compile the suite with Scala CLI (the <code>scala</code> command in Scala 3.5 and later):
 </p>
 
 <pre class="scala">
-$ scalac -cp scalatest-app_@{majorMinorScalaVersion}-@{latestVersion}.jar ExampleSpec.scala
+$ scala compile -d . -cp @latestJarName ExampleSpec.scala
 </pre>
 
 <p>
 To run it, you will need one more artifact,
 <a href="@{quickStartXmlJar}">the Jar file for Scala's XML module</a>.
-Once you've downloaded that Jar file, you can run <code>ExampleSpec</code> like this:
+Once you've saved it in the same directory, you can run <code>ExampleSpec</code> like this:
 </p>
 
 <pre class="scala">
-$ CLASSPATH=scalatest-app_@{majorMinorScalaVersion}-@{latestVersion}.jar:scala-xml_3-2.3.0.jar
-$ scala -cp $CLASSPATH org.scalatest.run ExampleSpec
+$ CLASSPATH=@quickStartClasspath
+$ scala run -cp "$CLASSPATH" --main-class org.scalatest.run -- ExampleSpec
 <span class="cyanincolor">Run starting. Expected test count is: 2</span>
 <span class="greenincolor">ExampleSpec:
 A Stack

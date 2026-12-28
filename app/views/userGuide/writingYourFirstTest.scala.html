@@ -15,9 +15,9 @@
  *@
 
 @import controllers.Application.scaladocsPageUrl
-@import controllers.Application.latestVersion
-@import controllers.Application.majorMinorScalaVersion
+@import controllers.Application.quickStartClasspath
 @import controllers.Application.latestJar
+@import controllers.Application.latestJarName
 @import controllers.Application.quickStartXmlJar
 
 @userGuidePage("Writing your first test") {
@@ -79,23 +79,23 @@ After the sentence you put the word <code>in</code> followed by the body of the 
 </pre>
 
 <p>
-3. Place this in a file called <code>StackSpec.scala</code> and compile it using <a href="@{latestJar}">this Jar file</a>:
+3. Save this code as <code>StackSpec.scala</code> and download <a href="@latestJar">the ScalaTest JAR</a> to the same directory.
+From that directory, compile the suite with Scala CLI (the <code>scala</code> command in Scala 3.5 and later):
 </p>
 
 <pre class="stExamples">
-$ scalac -cp scalatest-app_@{majorMinorScalaVersion}-@{latestVersion}.jar StackSpec.scala
+$ scala compile -d . -cp @latestJarName StackSpec.scala
 </pre>
 
 <p>
-r. To run it, you will need one more artifact,
+4. To run it, you will need one more artifact,
 <a href="@{quickStartXmlJar}">the Jar file for Scala's XML module</a>.
-Once you've downloaded that Jar file, you can run <code>StackSpec</code> using ScalaTest's <a href="using_the_runner">Runner</a> like this:
+Once you've saved it in the same directory, you can run <code>StackSpec</code> using ScalaTest's <a href="using_the_runner">Runner</a> like this:
 </p>
 
 <pre class="stExamples">
-$ CLASSPATH=scalatest-app_@{majorMinorScalaVersion}-@{latestVersion}.jar:scala-xml_2.13-2.1.0.jar
-
-$ scala -cp $CLASSPATH org.scalatest.run StackSpec
+$ CLASSPATH=@quickStartClasspath
+$ scala run -cp "$CLASSPATH" --main-class org.scalatest.run -- StackSpec
 <span class="stCyan">Run starting. Expected test count is: 2</span>
 <span class="stGreen">StackSpec:
 A Stack 
@@ -109,11 +109,11 @@ Tests: succeeded 2, failed 0, ignored 0, pending 0</span>
 </pre>
 
 <p>
-5. Or you can run it from the Scala interpreter using the <a href="using_the_scalatest_shell">ScalaTest shell</a>: 
+5. With the same <code>CLASSPATH</code>, try the <a href="using_the_scalatest_shell">ScalaTest shell</a> in the Scala interpreter:
 </p>
 
 <pre class="stExamples">
-$ scala -cp .:scalatest-app_@{majorMinorScalaVersion}-@{latestVersion}.jar:scala-xml_2.13-2.1.0.jar
+$ scala repl -cp "$CLASSPATH"
 
 scala&gt; <span class="stReserved">import</span> org.scalatest._
 import org.scalatest._
